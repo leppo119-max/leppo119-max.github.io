@@ -385,6 +385,12 @@ hideDiscordTile();
         <option value="confetti">Confetti</option>
         <option value="none">None</option>
     </select></label>
+    <label>Effect amount <input type="range" id="nsAmount" min="20" max="250" value="100"></label>
+    <label>Effect speed <input type="range" id="nsSpeed" min="30" max="300" value="100"></label>
+    <label style="display:block">Background picture link
+        <input type="url" id="nsBg" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px"></label>
+    <div id="nsBgMsg" style="font-size:.8rem"></div>
+    <button id="nsBgClear">Remove picture</button>
     <button id="nsFull">Fullscreen</button>
     <button id="nsTop">Back to top</button>
     <button id="nsReset">Reset settings</button>
@@ -655,6 +661,34 @@ hideDiscordTile();
     show();
 })();
 </script>
+<style id="noraBg"></style>
+<script>
+// your own background picture, from a link
+(function () {
+    var input = document.getElementById('nsBg'), msg = document.getElementById('nsBgMsg');
+    var style = document.getElementById('noraBg'), latest = 0;
+    function show(url) {
+        style.textContent = url ? 'html::before { background:linear-gradient(rgba(18,3,43,.45), rgba(18,3,43,.45)), url(' +
+            JSON.stringify(url) + ') center / cover no-repeat !important; }' : '';
+    }
+    function remember(url) { try { localStorage.setItem('noraBg', url); } catch (e) {} }
+    function clear() { latest++; input.value = ''; msg.textContent = ''; show(''); remember(''); }
+    input.onchange = function () {
+        var turn = ++latest, url = input.value.trim().replace(/[<>\s]/g, encodeURIComponent);
+        if (!url) return clear();
+        if (!/^https?:\/\//i.test(url)) { msg.textContent = 'The link has to start with https://'; return; }
+        msg.textContent = 'Loading...';
+        var test = new Image();
+        test.onload = function () { if (turn !== latest) return; msg.textContent = ''; show(url); remember(url); };
+        test.onerror = function () { if (turn !== latest) return; msg.textContent = 'That link did not load a picture.'; };
+        test.src = url;
+    };
+    document.getElementById('nsBgClear').onclick = clear;
+    document.getElementById('nsReset').addEventListener('click', clear);
+    try { input.value = localStorage.getItem('noraBg') || ''; } catch (e) {}
+    show(input.value);
+})();
+</script>
 <script>
 // background effects, picked in settings
 (function () {
@@ -669,13 +703,18 @@ hideDiscordTile();
         none:     { n: 0 }
     };
     var pick = document.getElementById('nsEffect');
+    var amount = document.getElementById('nsAmount'), speed = document.getElementById('nsSpeed');
+    try {
+        amount.value = localStorage.getItem('noraAmount') || 100;
+        speed.value = localStorage.getItem('noraSpeed') || 100;
+    } catch (e) {}
     function any(list) { return list[Math.floor(Math.random() * list.length)]; }
     function apply(name) {
         if (!effects[name]) name = 'snow';
         var e = effects[name];
         pick.value = name;
         document.querySelectorAll('.nora-flake').forEach(function (f) { f.remove(); });
-        for (var i = 0; i < e.n; i++) {
+        for (var i = 0; i < Math.round(e.n * amount.value / 100); i++) {
             var f = document.createElement('span');
             f.className = 'nora-flake' + (e.cls ? ' ' + e.cls : '');
             f.textContent = any(e.text);
@@ -684,7 +723,7 @@ hideDiscordTile();
             if (e.colors) f.style.color = any(e.colors);
             f.style.fontSize = 8 + Math.random() * 12 + 'px';
             f.style.opacity = 0.4 + Math.random() * 0.5;
-            var time = e.time[0] + Math.random() * e.time[1];
+            var time = (e.time[0] + Math.random() * e.time[1]) * 100 / speed.value;
             f.style.animationDuration = time + 's';
             f.style.animationDelay = -Math.random() * time + 's';
             document.body.appendChild(f);
@@ -697,7 +736,15 @@ hideDiscordTile();
         apply(pick.value);
         try { localStorage.setItem('noraEffect', pick.value); } catch (e) {}
     };
+    [[amount, 'noraAmount'], [speed, 'noraSpeed']].forEach(function (pair) {
+        pair[0].onchange = function () {
+            apply(pick.value);
+            try { localStorage.setItem(pair[1], pair[0].value); } catch (e) {}
+        };
+    });
     document.getElementById('nsReset').addEventListener('click', function () {
+        amount.value = speed.value = 100;
+        try { localStorage.removeItem('noraAmount'); localStorage.removeItem('noraSpeed'); } catch (e) {}
         apply('snow');
         try { localStorage.removeItem('noraEffect'); localStorage.removeItem('noraSnow'); } catch (e) {}
     });
