@@ -1,6 +1,6 @@
 <html lang="en">
     <head>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23a3155f'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231257ad'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
 		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
 		<link rel="robots" type="text/plain" href="/robots.txt" />
 		<!-- Google tag (gtag.js) -->
@@ -120,25 +120,25 @@ window.coi = {
 <style>
 /* Dark pink theme */
 html, body, body.dark-mode {
-    background: #5c0a35 !important;
+    background: #062a5c !important;
     color: #ffffff !important;
 }
 header, footer, .zone-header, .popup, .popup-header, #zoneViewer {
-    background: #7a0f47 !important;
+    background: #0a3d80 !important;
     color: #ffffff !important;
 }
 input, select, button, .control-button, .zone-item, .footer-dropdown summary {
-    background-color: #a3155f !important;
+    background-color: #1257ad !important;
     color: #ffffff !important;
-    border-color: #d63384 !important;
+    border-color: #3b8ff0 !important;
 }
-input::placeholder { color: #ffd1e6 !important; }
+input::placeholder { color: #cfe6ff !important; }
 a, summary, h2, h3, p { color: #ffffff !important; }
-hr { border-color: #d63384 !important; }
+hr { border-color: #3b8ff0 !important; }
 .rainbow-container {
     animation: none !important;
     background: none !important;
-    border-color: #d63384 !important;
+    border-color: #3b8ff0 !important;
 }
 .rainbow-text {
     display: inline-block;
@@ -158,33 +158,33 @@ hr { border-color: #d63384 !important; }
 /* Polish */
 html { scroll-behavior: smooth; }
 html, body, body.dark-mode {
-    background: linear-gradient(160deg, #3d0624 0%, #5c0a35 50%, #7a0f47 100%) fixed !important;
+    background: linear-gradient(160deg, #031a3d 0%, #062a5c 50%, #0a3d80 100%) fixed !important;
 }
 header { box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
-.logo-text { text-shadow: 0 0 10px #ff4da6, 0 0 22px #d63384; }
+.logo-text { text-shadow: 0 0 10px #4db8ff, 0 0 22px #3b8ff0; }
 input, select, button, .footer-dropdown summary {
     border-radius: 999px !important;
-    border: 1px solid #d63384 !important;
+    border: 1px solid #3b8ff0 !important;
 }
 input:focus, select:focus, button:focus-visible {
     outline: 2px solid #ffffff !important;
 }
 button { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
-button:hover { transform: scale(1.05); box-shadow: 0 0 12px #ff4da6; }
+button:hover { transform: scale(1.05); box-shadow: 0 0 12px #4db8ff; }
 .zone-item {
     border-radius: 16px !important;
     overflow: hidden;
-    border: 2px solid #d63384 !important;
+    border: 2px solid #3b8ff0 !important;
     transition: transform 0.2s, box-shadow 0.2s !important;
 }
 .zone-item:hover {
     transform: translateY(-6px) scale(1.04) !important;
-    box-shadow: 0 8px 24px rgba(255,77,166,0.6) !important;
+    box-shadow: 0 8px 24px rgba(77,184,255,0.6) !important;
 }
 .zone-item button { border: none !important; box-shadow: none !important; transform: none !important; }
 ::-webkit-scrollbar { width: 12px; }
-::-webkit-scrollbar-track { background: #3d0624; }
-::-webkit-scrollbar-thumb { background: #d63384; border-radius: 999px; }
+::-webkit-scrollbar-track { background: #031a3d; }
+::-webkit-scrollbar-thumb { background: #3b8ff0; border-radius: 999px; }
 </style>
 </head>
 <body class=" dark-mode">
@@ -370,7 +370,7 @@ hideDiscordTile();
 .zone-item button { border-radius: 0 !important; }
 #noraTab { position:fixed; right:0; top:45%; z-index:100000; border-radius:14px 0 0 14px !important; padding:14px 10px; font-size:1.4rem; }
 #noraPanel { position:fixed; top:0; right:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
-    padding:16px; background:#1a0a14; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,.6); transform:translateX(110%); transition:transform .25s; font-family:sans-serif; }
+    padding:16px; background:#0a1220; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,.6); transform:translateX(110%); transition:transform .25s; font-family:sans-serif; }
 #noraPanel.open { transform:none; }
 #noraPanel label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:16px 0; }
 #noraPanel button { width:100%; margin:6px 0; padding:9px; }
@@ -382,11 +382,11 @@ hideDiscordTile();
 <button id="noraTab" title="Settings">&#9881;</button>
 <div id="noraPanel">
     <h2>Settings</h2>
-    <label>Site color <input type="color" id="nsColor" value="#5c0a35"></label>
+    <label>Site color <input type="color" id="nsColor" value="#062a5c"></label>
     <div>
+        <button data-color="#062a5c">Blue</button>
         <button data-color="#5c0a35">Dark pink</button>
         <button data-color="#2a0a5e">Purple</button>
-        <button data-color="#062a5c">Blue</button>
         <button data-color="#08401f">Green</button>
         <button data-color="#111111">Black</button>
     </div>
@@ -403,9 +403,9 @@ hideDiscordTile();
 <script>
 (function () {
     var $ = function (id) { return document.getElementById(id); };
-    var defaults = { color: '#5c0a35', size: 100, text: true, feat: true, fx: true };
+    var defaults = { color: '#062a5c', size: 100, text: true, feat: true, fx: true };
     var set = Object.assign({}, defaults);
-    try { Object.assign(set, JSON.parse(localStorage.getItem('noraSettings'))); } catch (e) {}
+    try { Object.assign(set, JSON.parse(localStorage.getItem('noraSettingsBlue'))); } catch (e) {}
 
     function apply() {
         var c = set.color;
@@ -420,7 +420,7 @@ hideDiscordTile();
         document.body.classList.toggle('nora-nofx', !set.fx);
         $('nsColor').value = c; $('nsSize').value = set.size;
         $('nsText').checked = set.text; $('nsFeat').checked = set.feat; $('nsFx').checked = set.fx;
-        try { localStorage.setItem('noraSettings', JSON.stringify(set)); } catch (e) {}
+        try { localStorage.setItem('noraSettingsBlue', JSON.stringify(set)); } catch (e) {}
     }
     function change(key, value) { set[key] = value; apply(); }
 
@@ -446,7 +446,7 @@ hideDiscordTile();
 <style>
 #gamesTab { position:fixed; left:0; top:45%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
 #gamesPanel { position:fixed; top:0; left:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
-    padding:16px; background:#1a0a14; color:#fff; box-shadow:6px 0 24px rgba(0,0,0,.6); transform:translateX(-110%); transition:transform .25s; font-family:sans-serif; }
+    padding:16px; background:#0a1220; color:#fff; box-shadow:6px 0 24px rgba(0,0,0,.6); transform:translateX(-110%); transition:transform .25s; font-family:sans-serif; }
 #gamesPanel.open { transform:none; }
 #gamesPanel button, #gamesPanel input { width:100%; margin:5px 0; padding:9px; box-sizing:border-box; }
 </style>
