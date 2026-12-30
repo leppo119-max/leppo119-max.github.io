@@ -367,5 +367,122 @@ hideDiscordTile();
     addTile();
 })();
 </script>
+<style>
+.zone-item button { border-radius: 0 !important; }
+#noraTab { position:fixed; right:0; top:45%; z-index:100000; border-radius:14px 0 0 14px !important; padding:14px 10px; font-size:1.4rem; }
+#noraPanel { position:fixed; top:0; right:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
+    padding:16px; background:#1a0a14; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,.6); transform:translateX(110%); transition:transform .25s; font-family:sans-serif; }
+#noraPanel.open { transform:none; }
+#noraPanel label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:16px 0; }
+#noraPanel button { width:100%; margin:6px 0; padding:9px; }
+.nora-nofx .zone-item, .nora-nofx button { transition:none !important; }
+.nora-nofx .zone-item:hover, .nora-nofx button:hover { transform:none !important; box-shadow:none !important; }
+.nora-notext .rainbow-container { display:none !important; }
+.nora-nofeat #featuredZonesWrapper { display:none !important; }
+</style>
+<button id="noraTab" title="Settings">&#9881;</button>
+<div id="noraPanel">
+    <h2>Settings</h2>
+    <label>Site color <input type="color" id="nsColor" value="#5c0a35"></label>
+    <div>
+        <button data-color="#5c0a35">Dark pink</button>
+        <button data-color="#2a0a5e">Purple</button>
+        <button data-color="#062a5c">Blue</button>
+        <button data-color="#08401f">Green</button>
+        <button data-color="#111111">Black</button>
+    </div>
+    <label>Game box size <input type="range" id="nsSize" min="70" max="130" value="100"></label>
+    <label>Brainrot text <input type="checkbox" id="nsText" checked></label>
+    <label>Featured games <input type="checkbox" id="nsFeat" checked></label>
+    <label>Hover effects <input type="checkbox" id="nsFx" checked></label>
+    <button id="nsFull">Fullscreen</button>
+    <button id="nsTop">Back to top</button>
+    <button id="nsReset">Reset settings</button>
+    <button id="nsClose">Close</button>
+</div>
+<style id="noraTheme"></style>
+<script>
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var defaults = { color: '#5c0a35', size: 100, text: true, feat: true, fx: true };
+    var set = Object.assign({}, defaults);
+    try { Object.assign(set, JSON.parse(localStorage.getItem('noraSettings'))); } catch (e) {}
+
+    function apply() {
+        var c = set.color;
+        var light = 'color-mix(in srgb, ' + c + ', #ffffff 18%)';
+        $('noraTheme').textContent =
+            'html, body, body.dark-mode { background:' + c + ' !important; }' +
+            'header, footer, .zone-header, .popup, .popup-header, #zoneViewer { background:' + c + ' !important; }' +
+            'input:not([type=color]):not([type=range]):not([type=checkbox]), select, button, .zone-item, .footer-dropdown summary { background-color:' + light + ' !important; }' +
+            '.zone-item { zoom:' + set.size / 100 + '; }';
+        document.body.classList.toggle('nora-notext', !set.text);
+        document.body.classList.toggle('nora-nofeat', !set.feat);
+        document.body.classList.toggle('nora-nofx', !set.fx);
+        $('nsColor').value = c; $('nsSize').value = set.size;
+        $('nsText').checked = set.text; $('nsFeat').checked = set.feat; $('nsFx').checked = set.fx;
+        try { localStorage.setItem('noraSettings', JSON.stringify(set)); } catch (e) {}
+    }
+    function change(key, value) { set[key] = value; apply(); }
+
+    $('noraTab').onclick = function () { $('noraPanel').classList.toggle('open'); };
+    $('nsClose').onclick = function () { $('noraPanel').classList.remove('open'); };
+    $('nsColor').oninput = function () { change('color', this.value); };
+    $('nsSize').oninput = function () { change('size', +this.value); };
+    $('nsText').onchange = function () { change('text', this.checked); };
+    $('nsFeat').onchange = function () { change('feat', this.checked); };
+    $('nsFx').onchange = function () { change('fx', this.checked); };
+    document.querySelectorAll('[data-color]').forEach(function (b) {
+        b.onclick = function () { change('color', b.dataset.color); };
+    });
+    $('nsFull').onclick = function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+    };
+    $('nsTop').onclick = function () { window.scrollTo(0, 0); };
+    $('nsReset').onclick = function () { set = Object.assign({}, defaults); apply(); };
+    apply();
+})();
+</script>
+<style>
+#gamesTab { position:fixed; left:0; top:45%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
+#gamesPanel { position:fixed; top:0; left:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
+    padding:16px; background:#1a0a14; color:#fff; box-shadow:6px 0 24px rgba(0,0,0,.6); transform:translateX(-110%); transition:transform .25s; font-family:sans-serif; }
+#gamesPanel.open { transform:none; }
+#gamesPanel button, #gamesPanel input { width:100%; margin:5px 0; padding:9px; box-sizing:border-box; }
+</style>
+<button id="gamesTab" title="Games">&#127918;</button>
+<div id="gamesPanel">
+    <h2>Games</h2>
+    <button id="gpClose">Close</button>
+    <button id="gpHoops">&#127936; Crew Hoops 2K26</button>
+    <input id="gpSearch" type="text" placeholder="Find a game...">
+    <div id="gpList"></div>
+</div>
+<script>
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function fill() {
+        var find = $('gpSearch').value.toLowerCase(), seen = {};
+        $('gpList').textContent = '';
+        document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
+            var btn = tile.querySelector('button');
+            if (!btn || tile.id === 'myDiscordTile') return;
+            var name = btn.textContent.trim();
+            if (!name || name[0] === '[' || seen[name] || name.toLowerCase().indexOf(find) < 0) return;
+            seen[name] = true;
+            var item = document.createElement('button');
+            item.textContent = name;
+            item.onclick = function () { $('gamesPanel').classList.remove('open'); btn.click(); };
+            $('gpList').appendChild(item);
+        });
+        if (!$('gpList').firstChild) $('gpList').textContent = 'No games found yet.';
+    }
+    $('gamesTab').onclick = function () { fill(); $('gamesPanel').classList.toggle('open'); };
+    $('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
+    $('gpHoops').onclick = function () { window.open('hoops.html', '_blank'); };
+    $('gpSearch').oninput = fill;
+})();
+</script>
 </body>
 </html>
