@@ -355,6 +355,8 @@ hideDiscordTile();
 #noraPanel { position:fixed; top:0; right:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
     padding:16px; background:#160a2b; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,.6); transform:translateX(110%); transition:transform .25s; font-family:sans-serif; }
 #noraPanel.open { transform:none; }
+#noraPanel details { border-top:1px solid #a855f7; padding:4px 0; }
+#noraPanel summary { cursor:pointer; padding:10px 0; font-size:1.15rem; font-weight:bold; }
 #noraPanel label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:16px 0; }
 #noraPanel button { width:100%; margin:6px 0; padding:9px; }
 .nora-nofx .zone-item, .nora-nofx button { transition:none !important; }
@@ -364,6 +366,8 @@ hideDiscordTile();
 <button id="noraTab" title="Settings">&#9881;</button>
 <div id="noraPanel">
     <h2>Settings</h2>
+    <button id="nsClose">Close</button>
+    <details open><summary>Look</summary>
     <div>Themes
         <button data-theme="#2a0a5e snow">Nora Purple</button>
         <button data-theme="#0a2a66 snow">Winter</button>
@@ -379,9 +383,14 @@ hideDiscordTile();
         <button data-color="#08401f">Green</button>
         <button data-color="#111111">Black</button>
     </div>
+    <label style="display:block">Background picture link
+        <input type="url" id="nsBg" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px"></label>
+    <div id="nsBgMsg" style="font-size:.8rem"></div>
+    <button id="nsBgClear">Remove picture</button>
     <label>Game box size <input type="range" id="nsSize" min="70" max="130" value="100"></label>
     <label>Featured games <input type="checkbox" id="nsFeat" checked></label>
-    <label>Hover effects <input type="checkbox" id="nsFx" checked></label>
+    </details>
+    <details><summary>Effects</summary>
     <label>Effect <select id="nsEffect">
         <option value="snow">Snow</option>
         <option value="rain">Rain</option>
@@ -394,15 +403,14 @@ hideDiscordTile();
     </select></label>
     <label>Effect amount <input type="range" id="nsAmount" min="20" max="250" value="100"></label>
     <label>Effect speed <input type="range" id="nsSpeed" min="30" max="300" value="100"></label>
-    <label style="display:block">Background picture link
-        <input type="url" id="nsBg" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px"></label>
-    <div id="nsBgMsg" style="font-size:.8rem"></div>
-    <button id="nsBgClear">Remove picture</button>
+    <label>Hover effects <input type="checkbox" id="nsFx" checked></label>
+    </details>
+    <details><summary>Controls</summary>
     <label>Panic key <button id="nsPanic" style="width:auto;min-width:80px"></button></label>
     <button id="nsFull">Fullscreen</button>
     <button id="nsTop">Back to top</button>
     <button id="nsReset">Reset settings</button>
-    <button id="nsClose">Close</button>
+    </details>
 </div>
 <style id="noraTheme"></style>
 <script>
@@ -617,7 +625,6 @@ hideDiscordTile();
                 $('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
                 data.items.forEach(function (item) {
                     var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
-                    img.crossOrigin = 'anonymous';
                     img.src = item.snippet.thumbnails.medium.url;
                     img.alt = '';
                     // titles arrive with HTML codes like &amp;
