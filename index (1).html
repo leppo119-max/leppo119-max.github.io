@@ -1,0 +1,257 @@
+<html lang="en">
+    <head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
+		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
+		<link rel="robots" type="text/plain" href="/robots.txt" />
+    <script>
+        window.addEventListener('beforeunload', function (event) {
+            event.preventDefault();
+            event.returnValue = '';
+            return 'Are you sure you want to leave? Any unsaved changes will be lost.';
+        });
+    </script>
+		<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6KD91N6Q1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G6KD91N6Q1');
+</script>
+<script>
+window.coi = {
+    shouldRegister: () => true,
+    shouldDeregister: () => false,
+    coepCredentialless: () => true,
+    coepDegrade: () => false,
+    quiet: false
+};
+</script>
+<script src="/coi-serviceworker.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora Games</title>
+    <meta name="title" content="Nora Games">
+    <meta name="description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://daknux.github.io/">
+    <meta property="og:title" content="Nora Games">
+    <meta property="og:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://daknux.github.io/">
+    <meta name="twitter:title" content="Nora Games">
+    <meta name="twitter:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daknux/egg-shell@master/new-gal.css" />
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daknux/assets@master/rgb-alt-b.css" />
+<style>
+    body {
+    overflow-x: hidden;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo p {
+    margin: 0;
+}
+.logo-text {
+    font-family: 'Staatliches', sans-serif;
+    font-size: 2.2rem;
+    line-height: 40px;
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .logo img {
+        max-width: 150px;
+        height: auto;
+    }
+
+    .search-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+    }
+
+    #searchBar {
+        grid-column: 1 / -1;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #sortOptions,
+    #filterOptions {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .control-buttons {
+        justify-content: center;
+    }
+}
+.footer-dropdown summary {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+}
+
+.footer-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.footer-dropdown[open] .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+
+.footer-links a {
+    font-size: 0.8rem;
+}
+</style>
+<style>
+/* Dark pink theme */
+html, body, body.dark-mode {
+    background: #5c0a35 !important;
+    color: #ffffff !important;
+}
+header, footer, .zone-header, .popup, .popup-header, #zoneViewer {
+    background: #7a0f47 !important;
+    color: #ffffff !important;
+}
+input, select, button, .control-button, .zone-item, .footer-dropdown summary {
+    background-color: #a3155f !important;
+    color: #ffffff !important;
+    border-color: #d63384 !important;
+}
+input::placeholder { color: #ffd1e6 !important; }
+a, summary, h2, h3, p { color: #ffffff !important; }
+hr { border-color: #d63384 !important; }
+.rainbow-container, .rainbow-text {
+    animation: none !important;
+    background: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #d63384 !important;
+}
+</style>
+</head>
+<body class=" dark-mode">
+    <header>
+        <div class="header-content">
+<div class="logo">
+            <span class="logo-text">NORA GAMES</span>  <p>PLUS</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchBar" placeholder="Search zones..." oninput="filterZones()">
+                <select id="sortOptions" onchange="sortZones()">
+                    <option value="name">Name</option>
+                    <option value="id">ID (Date)</option>
+                    <option value="popular">Popular</option>
+                    <option value="trendingDay">Trending (Day)</option>
+                    <option value="trendingWeek">Trending (Week)</option>
+                    <option value="trendingMonth">Trending (Month)</option>
+                </select>
+                <select id="filterOptions" onchange="filterZones2()">
+                    <option value="none">(SELECT TAG)</option>
+                </select>
+            </div>
+            <div class="control-buttons">
+                <button id="refresh" class="control-button" title="Refresh all the zones" onclick="listZones()">
+                    <img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/refresh-icon.png" alt="refresh">
+                </button>
+
+                <button id="settings" class="control-button" title="Settings!">
+                    <img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/settings-icon.png" alt="settings">
+                </button>
+
+				<button class="control-button" onclick="randomZone()">
+<img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/rng-button.png" alt="random game">
+</button>
+
+            </div>
+        </div>
+    </header>
+	<main>
+    <br>
+     <div class="rainbow-container">
+    <h3 class="rainbow-text" id="rainbowText"> WELCOME TO NORA GAMES </h3>
+    <script src="https://cdn.jsdelivr.net/gh/daknux/assets@master/rng-quotes.js"></script>
+    </div>
+        <details id="featuredZonesWrapper" open>
+            <summary id="allZonesSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Featured Zones</summary>
+            <div id="featuredZones" class="zone-container"></div>
+        </details>
+        <br><hr><br>
+        <details id="allZonesWrapper" open>
+            <summary id="allSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">All Zones</summary>
+            <div id="container">Loading...</div>
+        </details>
+    </main>
+
+     <div id="zoneViewer">
+        <div class="zone-header">
+            <div class="zone-title">
+                <h2 id="zoneName">zone</h2>
+                <button class="info-button" onclick="showZoneInfo()" title="Zone Information">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </button>
+                <span id="zoneId" style="display: none;"></span>
+                <a id="zoneAuthor" href="#" target="_blank">by Author</a>
+            </div>
+            <div class="zone-controls">
+                <button onclick="fullscreenZone()">Fullscreen</button>
+                <button onclick="aboutBlank()">Open in New Tab</button>
+                <button onclick="downloadZone()">Download</button>
+                <button onclick="closeZone()">Close</button>
+            </div>
+        </div> <iframe id="zoneFrame"></iframe></div>
+
+    <div id="popupOverlay">
+        <div class="popup">
+            <div class="popup-header">
+                <h3 id="popupTitle">Title</h3>
+                <button id="popupClose" onclick="closePopup()">×</button>
+            </div>
+            <div id="popupBody">
+                Content will be here
+            </div>
+        </div>
+    </div>
+
+<footer>
+    <details class="footer-dropdown">
+        <summary>EXTRAS</summary>
+        <div class="footer-links">
+            <a href="#" onclick="loadDisclaimer(); return false;">CREDITS AND STUFF</a>
+            <a href="#" onclick="showContact(); return false;">Contact</a>
+            <a href="#" onclick="loadPrivacy(); return false;">Privacy Policy</a>
+            <a href="javascript:saveData()">Export Data</a>
+            <a href="#" onclick="document.getElementById('importData').click(); return false;">Import Data</a>
+            <input type="file" id="importData" style="display: none;" onchange="loadData(event)">
+        </div>
+    </details>
+</footer>
+  
+<script src="https://cdn.jsdelivr.net/gh/daknux/egg-shell@main/scrooge.js"></script>
+</body>
+</html>
