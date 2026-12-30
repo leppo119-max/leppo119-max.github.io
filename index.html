@@ -198,6 +198,20 @@ header .control-buttons { display:flex; gap:8px; }
 </style>
 </head>
 <body class=" dark-mode">
+    <script>
+// ===== WHAT'S NEW =====
+// Every time you update the site, add a line at the TOP of this list.
+// The pop-up then shows again to everyone on their next visit.
+window.NORA_NEWS = [
+    'Dec 30: Welcome message with your nickname',
+    'Dec 30: New clock design',
+    'Dec 30: 20 new tools in the game menu (\uD83C\uDFAE then Tools)',
+    'Dec 30: 10 new options in Settings',
+    'Dec 30: 2048, Memory Match and Reaction Test',
+    'Dec 30: Gold snowflakes and pause in Frost Snake',
+    'Dec 30: Random favorite, Most Played, visit streak, break reminder and share button'
+];
+</script>
     <div id="noraLoader">NORA GAMES<div></div></div>
     <header>
         <div style="width:100%;text-align:center;padding:6px 0;font-family:'Staatliches',sans-serif;font-size:1.3rem;letter-spacing:1px;color:#ffffff;">Made by Zane</div>
@@ -1262,11 +1276,11 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
     // 10. what's new pop-up, shown once per update
     function news() {
         var screen = open("What's New");
-        ['2048, Memory Match and Reaction Test', 'Gold snowflakes and pause in Frost Snake', 'Random favorite and Most Played',
-         'Clock, visit streak, snake colors, break reminder and share button'].forEach(function (t) { make('p', t, screen); });
+        (window.NORA_NEWS || []).forEach(function (t) { make('p', t, screen); });
     }
     panelButton('\ud83d\udcf0 What\'s New', news);
-    if (load('noraNews', 0) !== 1) { save('noraNews', 1); setTimeout(news, 1600); }
+    var version = JSON.stringify(window.NORA_NEWS || []);
+    if (load('noraNews', '') !== version) { save('noraNews', version); setTimeout(news, 1600); }
 })();
 </script>
 <style>
@@ -1543,6 +1557,39 @@ html.mx-large { font-size:120%; }
         e.preventDefault(); $('searchBar').focus();
     });
     $('nsReset').addEventListener('click', function () { looks.forEach(function (f) { f(); }); });
+})();
+</script>
+<style>
+#nwHello { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:16px 12px 0; font-family:'Staatliches',sans-serif; font-size:1.8rem; letter-spacing:1px; text-align:center; }
+#nwHello input, #nwHello button { font-size:1rem; padding:8px 14px; }
+</style>
+<script>
+// welcome message with a nickname, saved only on this device
+(function () {
+    var hello = document.createElement('div'), name = '';
+    hello.id = 'nwHello';
+    try { name = localStorage.getItem('noraName') || ''; } catch (e) {}
+    function add(tag, text) { var el = document.createElement(tag); el.textContent = text || ''; hello.appendChild(el); return el; }
+    function greet(text) {
+        hello.textContent = '';
+        add('span', text);
+        add('button', name ? 'Change name' : 'Add nickname').onclick = ask;
+    }
+    function ask() {
+        hello.textContent = '';
+        var form = add('form'), input = document.createElement('input'), ok = document.createElement('button');
+        input.type = 'text'; input.maxLength = 20; input.placeholder = 'Your nickname'; input.value = name;
+        ok.textContent = 'Save';
+        form.append(input, ok);
+        form.onsubmit = function (e) {
+            e.preventDefault();
+            name = input.value.trim();
+            try { localStorage.setItem('noraName', name); } catch (err) {}
+            greet(name ? 'Hey ' + name + ', welcome!' : 'Welcome!');
+        };
+    }
+    greet(name ? 'Hey ' + name + ', welcome back!' : 'Welcome!');
+    document.getElementById('favWrapper').before(hello);
 })();
 </script>
 </body>
