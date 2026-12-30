@@ -1,15 +1,8 @@
 <html lang="en">
     <head>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23a3155f'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
 		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
 		<link rel="robots" type="text/plain" href="/robots.txt" />
-    <script>
-        window.addEventListener('beforeunload', function (event) {
-            event.preventDefault();
-            event.returnValue = '';
-            return 'Are you sure you want to leave? Any unsaved changes will be lost.';
-        });
-    </script>
 		<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G6KD91N6Q1"></script>
 <script>
@@ -160,6 +153,38 @@ hr { border-color: #d63384 !important; }
     transition: opacity 0.6s ease;
 }
 @keyframes noraRainbow { to { background-position: -200% center; } }
+</style>
+<style>
+/* Polish */
+html { scroll-behavior: smooth; }
+html, body, body.dark-mode {
+    background: linear-gradient(160deg, #3d0624 0%, #5c0a35 50%, #7a0f47 100%) fixed !important;
+}
+header { box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+.logo-text { text-shadow: 0 0 10px #ff4da6, 0 0 22px #d63384; }
+input, select, button, .footer-dropdown summary {
+    border-radius: 999px !important;
+    border: 1px solid #d63384 !important;
+}
+input:focus, select:focus, button:focus-visible {
+    outline: 2px solid #ffffff !important;
+}
+button { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+button:hover { transform: scale(1.05); box-shadow: 0 0 12px #ff4da6; }
+.zone-item {
+    border-radius: 16px !important;
+    overflow: hidden;
+    border: 2px solid #d63384 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.zone-item:hover {
+    transform: translateY(-6px) scale(1.04) !important;
+    box-shadow: 0 8px 24px rgba(255,77,166,0.6) !important;
+}
+.zone-item button { border: none !important; box-shadow: none !important; transform: none !important; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #3d0624; }
+::-webkit-scrollbar-thumb { background: #d63384; border-radius: 999px; }
 </style>
 </head>
 <body class=" dark-mode">
