@@ -191,7 +191,25 @@ hr { border-color: #d63384 !important; }
     <br>
      <div class="rainbow-container">
     <h3 class="rainbow-text" id="rainbowText"> WELCOME TO NORA GAMES </h3>
-    <script src="https://cdn.jsdelivr.net/gh/daknux/assets@master/rng-quotes.js"></script>
+    <script>
+    (function () {
+        var quotes = [
+            "TUNG TUNG TUNG SAHUR",
+            "TRALALERO TRALALA",
+            "BOMBARDIRO CROCODILO",
+            "BALLERINA CAPPUCCINA",
+            "SKIBIDI",
+            "SIX SEVEN",
+            "ONLY IN OHIO",
+            "THE RIZZLER HAS ARRIVED",
+            "BRR BRR PATAPIM",
+            "CHIMPANZINI BANANINI",
+            "SIGMA GRINDSET",
+            "FANUM TAX"
+        ];
+        document.getElementById('rainbowText').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    })();
+    </script>
     </div>
         <details id="featuredZonesWrapper" open>
             <summary id="allZonesSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Featured Zones</summary>
