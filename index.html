@@ -142,17 +142,29 @@ input, select, button, .control-button, .zone-item, .footer-dropdown summary {
 input::placeholder { color: #ffd1e6 !important; }
 a, summary, h2, h3, p { color: #ffffff !important; }
 hr { border-color: #d63384 !important; }
-.rainbow-container, .rainbow-text {
+.rainbow-container {
     animation: none !important;
     background: none !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
     border-color: #d63384 !important;
 }
+.rainbow-text {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff4d4d, #ffa64d, #ffff4d, #4dff88, #4dd2ff, #b366ff, #ff4d4d) !important;
+    background-size: 200% auto !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    animation: noraRainbow 3s linear infinite !important;
+    transition: opacity 0.6s ease;
+}
+@keyframes noraRainbow { to { background-position: -200% center; } }
 </style>
 </head>
 <body class=" dark-mode">
     <header>
+        <div style="width:100%;text-align:center;padding:6px 0;font-family:'Staatliches',sans-serif;font-size:1.3rem;letter-spacing:1px;color:#ffffff;">Made by Zane</div>
         <div class="header-content">
 <div class="logo">
             <span class="logo-text">NORA GAMES</span>  <p>PLUS</p>
@@ -207,7 +219,17 @@ hr { border-color: #d63384 !important; }
             "SIGMA GRINDSET",
             "FANUM TAX"
         ];
-        document.getElementById('rainbowText').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        var el = document.getElementById('rainbowText');
+        var i = Math.floor(Math.random() * quotes.length);
+        el.textContent = quotes[i];
+        setInterval(function () {
+            el.style.opacity = 0;
+            setTimeout(function () {
+                i = (i + 1) % quotes.length;
+                el.textContent = quotes[i];
+                el.style.opacity = 1;
+            }, 600);
+        }, 3000);
     })();
     </script>
     </div>
