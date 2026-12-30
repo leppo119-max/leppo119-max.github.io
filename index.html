@@ -181,7 +181,12 @@ header .control-buttons { display:flex; gap:8px; }
 /* snow */
 .nora-flake { position:fixed; top:-20px; z-index:99999; color:#fff; pointer-events:none; animation:noraFall linear infinite; }
 @keyframes noraFall { to { transform:translateY(110vh) rotate(360deg); } }
-.nora-nosnow .nora-flake { display:none; }
+.nora-rise { top:auto; bottom:-40px; animation-name:noraRise; }
+@keyframes noraRise { to { transform:translateY(-110vh) translateX(30px); } }
+.nora-rain { width:2px; height:18px; background:linear-gradient(transparent,#cdb4ff); animation-name:noraRain; }
+@keyframes noraRain { to { transform:translateY(110vh); } }
+.nora-twinkle { animation-name:noraTwinkle; animation-timing-function:ease-in-out; }
+@keyframes noraTwinkle { 0%,100% { opacity:.1; transform:scale(.6); } 50% { opacity:1; transform:scale(1.2); } }
 /* phones */
 @media (max-width:600px) {
     #featuredZones, #container .zone-container, #favZones, #container.zone-container { display:grid !important; grid-template-columns:repeat(2, 1fr) !important; gap:10px !important; padding:6px !important; }
@@ -370,7 +375,16 @@ hideDiscordTile();
     <label>Game box size <input type="range" id="nsSize" min="70" max="130" value="100"></label>
     <label>Featured games <input type="checkbox" id="nsFeat" checked></label>
     <label>Hover effects <input type="checkbox" id="nsFx" checked></label>
-    <label>Snow <input type="checkbox" id="nsSnow" checked></label>
+    <label>Effect <select id="nsEffect">
+        <option value="snow">Snow</option>
+        <option value="rain">Rain</option>
+        <option value="stars">Twinkle stars</option>
+        <option value="bubbles">Bubbles</option>
+        <option value="hearts">Hearts</option>
+        <option value="leaves">Falling leaves</option>
+        <option value="confetti">Confetti</option>
+        <option value="none">None</option>
+    </select></label>
     <button id="nsFull">Fullscreen</button>
     <button id="nsTop">Back to top</button>
     <button id="nsReset">Reset settings</button>
@@ -524,29 +538,27 @@ hideDiscordTile();
 })();
 </script>
 <script>
-// noraDrag: the settings and games tabs can be dragged anywhere
+// noraDrag: the settings and games tabs slide up and down along their edge
 ['noraTab', 'gamesTab'].forEach(function (id) {
     var el = document.getElementById(id), start = null, moved = false;
     el.style.touchAction = 'none';
-    function place(x, y) {
-        el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth - 16, x)) + 'px';
+    function place(y) {
         el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, y)) + 'px';
-        el.style.right = 'auto';
     }
     el.addEventListener('pointerdown', function (e) {
         var r = el.getBoundingClientRect();
-        start = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top };
+        start = { y: e.clientY, dy: e.clientY - r.top };
         moved = false;
         el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', function (e) {
         if (!start) return;
-        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) moved = true;
-        if (moved) place(e.clientX - start.dx, e.clientY - start.dy);
+        if (Math.abs(e.clientY - start.y) > 6) moved = true;
+        if (moved) place(e.clientY - start.dy);
     });
     function stop() {
         if (start && moved) {
-            try { localStorage.setItem(id + 'Pos', JSON.stringify([parseFloat(el.style.left), parseFloat(el.style.top)])); } catch (e) {}
+            try { localStorage.setItem(id + 'Pos', JSON.stringify(parseFloat(el.style.top))); } catch (e) {}
         }
         start = null;
     }
@@ -558,7 +570,7 @@ hideDiscordTile();
     }, true);
     try {
         var saved = JSON.parse(localStorage.getItem(id + 'Pos'));
-        if (saved) place(saved[0], saved[1]);
+        if (saved !== null) place(Array.isArray(saved) ? saved[1] : saved);
     } catch (e) {}
 });
 </script>
@@ -644,31 +656,50 @@ hideDiscordTile();
 })();
 </script>
 <script>
-// falling snow with an on/off switch in settings
+// background effects, picked in settings
 (function () {
-    for (var i = 0; i < 30; i++) {
-        var f = document.createElement('span');
-        f.className = 'nora-flake';
-        f.textContent = '\u2744';
-        f.style.left = Math.random() * 98 + 'vw';
-        f.style.fontSize = 8 + Math.random() * 12 + 'px';
-        f.style.opacity = 0.4 + Math.random() * 0.5;
-        f.style.animationDuration = 7 + Math.random() * 9 + 's';
-        f.style.animationDelay = -Math.random() * 16 + 's';
-        document.body.appendChild(f);
+    var effects = {
+        snow:     { n: 30, text: ['\u2744'], time: [7, 9] },
+        rain:     { n: 70, text: [''], time: [0.7, 0.6], cls: 'nora-rain' },
+        stars:    { n: 45, text: ['\u2726'], time: [2, 3], cls: 'nora-twinkle', anywhere: true },
+        bubbles:  { n: 25, text: ['\u25ef'], time: [8, 9], cls: 'nora-rise' },
+        hearts:   { n: 22, text: ['\u2665'], time: [8, 8], cls: 'nora-rise', colors: ['#ff7ac8', '#d9a6ff', '#ff5f8f'] },
+        leaves:   { n: 22, text: ['\ud83c\udf42', '\ud83c\udf41'], time: [8, 8] },
+        confetti: { n: 50, text: ['\u25a0', '\u25cf', '\u25b2'], time: [4, 5], colors: ['#ff5fd2', '#ffd84d', '#4dd2ff', '#7dff9b', '#c77dff'] },
+        none:     { n: 0 }
+    };
+    var pick = document.getElementById('nsEffect');
+    function any(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function apply(name) {
+        if (!effects[name]) name = 'snow';
+        var e = effects[name];
+        pick.value = name;
+        document.querySelectorAll('.nora-flake').forEach(function (f) { f.remove(); });
+        for (var i = 0; i < e.n; i++) {
+            var f = document.createElement('span');
+            f.className = 'nora-flake' + (e.cls ? ' ' + e.cls : '');
+            f.textContent = any(e.text);
+            f.style.left = Math.random() * 98 + 'vw';
+            if (e.anywhere) f.style.top = Math.random() * 98 + 'vh';
+            if (e.colors) f.style.color = any(e.colors);
+            f.style.fontSize = 8 + Math.random() * 12 + 'px';
+            f.style.opacity = 0.4 + Math.random() * 0.5;
+            var time = e.time[0] + Math.random() * e.time[1];
+            f.style.animationDuration = time + 's';
+            f.style.animationDelay = -Math.random() * time + 's';
+            document.body.appendChild(f);
+        }
     }
-    var box = document.getElementById('nsSnow');
-    function apply(on) { box.checked = on; document.body.classList.toggle('nora-nosnow', !on); }
-    var on = true;
-    try { on = localStorage.getItem('noraSnow') !== 'off'; } catch (e) {}
-    apply(on);
-    box.onchange = function () {
-        apply(box.checked);
-        try { localStorage.setItem('noraSnow', box.checked ? 'on' : 'off'); } catch (e) {}
+    var saved = 'snow';
+    try { saved = localStorage.getItem('noraEffect') || (localStorage.getItem('noraSnow') === 'off' ? 'none' : 'snow'); } catch (e) {}
+    apply(saved);
+    pick.onchange = function () {
+        apply(pick.value);
+        try { localStorage.setItem('noraEffect', pick.value); } catch (e) {}
     };
     document.getElementById('nsReset').addEventListener('click', function () {
-        apply(true);
-        try { localStorage.removeItem('noraSnow'); } catch (e) {}
+        apply('snow');
+        try { localStorage.removeItem('noraEffect'); localStorage.removeItem('noraSnow'); } catch (e) {}
     });
 })();
 </script>
