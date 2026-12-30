@@ -253,5 +253,17 @@ hr { border-color: #d63384 !important; }
 </footer>
   
 <script src="https://cdn.jsdelivr.net/gh/daknux/egg-shell@main/scrooge.js"></script>
+<script>
+// Hide the Discord "suggest your games" tile
+function hideDiscordTile() {
+    document.querySelectorAll('.zone-item').forEach(function (tile) {
+        if (/suggest your games|\.gg\//i.test(tile.textContent)) {
+            tile.style.setProperty('display', 'none', 'important');
+        }
+    });
+}
+new MutationObserver(hideDiscordTile).observe(document.body, { childList: true, subtree: true });
+hideDiscordTile();
+</script>
 </body>
 </html>
