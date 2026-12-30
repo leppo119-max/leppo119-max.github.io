@@ -565,7 +565,7 @@ hideDiscordTile();
 </style>
 <button id="ytTab" title="YouTube">&#9654;&#65039;</button>
 <div id="ytBox">
-    <p><button id="ytHome">Home</button> <button id="ytClose">Close</button></p>
+    <p><button id="ytClose">Close</button></p>
     <h2>YouTube</h2>
     <form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..."><button>Go</button></form>
     <p id="ytMsg"></p>
@@ -577,51 +577,8 @@ hideDiscordTile();
 (function () {
     // Search needs your own free YouTube Data API key. Paste it between the quotes.
     var KEY = '';
-    // Videos you want on the YouTube home page: paste links between the brackets, in quotes, with commas
-    var PICKS = ['https://youtu.be/aqz-KE-bpKQ'];
     var $ = function (id) { return document.getElementById(id); };
-    var popular = null;
-    function watched() { try { return JSON.parse(localStorage.getItem('noraWatched')) || []; } catch (e) { return []; } }
-    function card(id, title, thumb) {
-        var b = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
-        img.src = thumb || 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
-        img.alt = 'Video';
-        name.textContent = title;
-        b.append(img, name);
-        b.onclick = function () { play(id); };
-        return b;
-    }
-    // titles arrive with HTML codes like &amp;
-    function plain(text) { return new DOMParser().parseFromString(text, 'text/html').body.textContent; }
-    function section(title, cards) {
-        if (!cards.length) return;
-        var h = document.createElement('h3');
-        h.textContent = title;
-        h.style.gridColumn = '1 / -1';
-        $('ytResults').append(h);
-        cards.forEach(function (c) { $('ytResults').append(c); });
-    }
-    function home() {
-        $('ytMsg').textContent = '';
-        $('ytResults').textContent = '';
-        section('Keep watching', watched().map(function (id) { return card(id, ''); }));
-        section('Picks', PICKS.map(videoId).filter(Boolean).map(function (id) { return card(id, ''); }));
-        if (popular) return section('Popular right now', popular.map(function (v) {
-            return card(v.id, v.snippet.title, v.snippet.thumbnails.medium.url);
-        }));
-        if (!KEY) return;
-        fetch('https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,status&chart=mostPopular&regionCode=US&videoCategoryId=20&maxResults=24&key=' + KEY)
-            .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-            .then(function (data) {
-                popular = data.items.filter(function (v) {
-                    return v.status.embeddable && !(v.contentDetails.contentRating || {}).ytRating;
-                });
-                if (!$('ytSearch').value) home();
-            })
-            .catch(function () { $('ytMsg').textContent = 'Popular videos did not load.'; });
-    }
     function play(id) {
-        try { localStorage.setItem('noraWatched', JSON.stringify([id].concat(watched().filter(function (v) { return v !== id; })).slice(0, 8))); } catch (e) {}
         var frame = document.createElement('iframe');
         frame.setAttribute('credentialless', '');  // lets it load alongside coi-serviceworker
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -659,13 +616,20 @@ hideDiscordTile();
             .then(function (data) {
                 $('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
                 data.items.forEach(function (item) {
-                    $('ytResults').append(card(item.id.videoId, plain(item.snippet.title), item.snippet.thumbnails.medium.url));
+                    var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
+                    img.crossOrigin = 'anonymous';
+                    img.src = item.snippet.thumbnails.medium.url;
+                    img.alt = '';
+                    // titles arrive with HTML codes like &amp;
+                    name.textContent = new DOMParser().parseFromString(item.snippet.title, 'text/html').body.textContent;
+                    card.append(img, name);
+                    card.onclick = function () { play(item.id.videoId); };
+                    $('ytResults').appendChild(card);
                 });
             })
             .catch(function () { $('ytMsg').textContent = 'Search did not work. Try again later or paste a video link.'; });
     };
-    $('ytHome').onclick = function () { $('ytSearch').value = ''; $('ytPlayer').textContent = ''; home(); };
-    $('ytTab').onclick = function () { $('ytBox').style.display = 'block'; $('ytHome').click(); };
+    $('ytTab').onclick = function () { $('ytBox').style.display = 'block'; };
     $('ytClose').onclick = function () { $('ytBox').style.display = 'none'; $('ytPlayer').textContent = ''; };
 })();
 </script>
