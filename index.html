@@ -1048,7 +1048,12 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
 .nx-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:min(360px,92vw); margin:12px auto; touch-action:none; }
 .nx-grid > * { aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:bold; border-radius:12px !important; }
 .nx-grid button { margin:0; }
-#nxInfo { text-align:center; margin:8px; font-family:sans-serif; }
+#nxInfo { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px; width:max-content; max-width:92vw; box-sizing:border-box; margin:16px auto; padding:12px 28px;
+    background:rgba(18,3,43,.6); border:1px solid #a855f7; border-radius:24px; box-shadow:0 0 18px rgba(168,85,247,.55); font-family:'Staatliches',sans-serif; color:#fff; }
+#nxTime { font-size:2.8rem; line-height:1; letter-spacing:2px; font-variant-numeric:tabular-nums; text-shadow:0 0 10px #c77dff, 0 0 22px #a855f7; }
+#nxSide { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+#nxDate { font-size:1.1rem; letter-spacing:1px; color:#ead9ff; }
+#nxStreak { font-size:1rem; padding:3px 12px; border-radius:999px; background:linear-gradient(90deg,#7c2d9e,#c2410c); }
 </style>
 <script>
 // Nora extras: 10 features
@@ -1202,11 +1207,15 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
     var today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
     var streak = load('noraStreak', { day: 0, count: 0 });
     if (streak.day !== today) { streak = { day: today, count: streak.day === today - 1 ? streak.count + 1 : 1 }; save('noraStreak', streak); }
+    var time = make('div', '', info), side = make('div', '', info), date = make('div', '', side), badge = make('div', '', side);
+    time.id = 'nxTime'; side.id = 'nxSide'; date.id = 'nxDate'; badge.id = 'nxStreak';
+    badge.textContent = '\ud83d\udd25 ' + streak.count + ' day streak';
     function tick() {
-        info.textContent = '\ud83d\udd52 ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) +
-            '   \ud83d\udd25 ' + streak.count + ' day streak';
+        var now = new Date();
+        time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        date.textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
     }
-    tick(); setInterval(tick, 10000);
+    tick(); setInterval(tick, 1000);
 
     // 6. most played games
     var plays = load('noraPlays', {});
