@@ -202,7 +202,6 @@ font-family:'Staatliches',sans-serif; font-size:3rem; animation:noraGone .4s eas
 #favZones .zone-item, .zone-container .zone-item { width:auto !important; }
 .zone-container .zone-item img { width:100% !important; height:auto !important; aspect-ratio:1 / 1; object-fit:cover; }
 #noraTab, #gamesTab { padding:8px 6px; font-size:1.1rem; opacity:.85; }
-#gameOfDay { max-width:92%; }
 }
 </style>
 </head>
@@ -564,33 +563,6 @@ document.getElementById('popupBody').innerHTML =
 '<p>Discord: <a href="https://discord.gg/yEpu4ADAA" target="_blank" rel="noopener">https://discord.gg/yEpu4ADAA</a></p>' +
 '<p style="opacity:.7;font-size:.85rem">Built on DAKNUX and GN Math.</p>';
 };
-})();
-</script>
-<script>
-// Game of the Day
-(function () {
-// Using the day number means the pick stays the same all day and changes at local midnight.
-function daily() {
-if (document.getElementById('gameOfDay')) return;
-var games = Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) {
-var n = b.textContent.trim(); return n && n[0] !== '[';
-});
-if (!games.length) return;
-var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-var name = games[day % games.length].textContent.trim();
-var pick = document.createElement('button');
-pick.id = 'gameOfDay';
-pick.textContent = '\ud83c\udfb2 Game of the Day: ' + name;
-pick.style.cssText = 'display:block;margin:12px auto;padding:12px 22px;font-size:1.1rem;font-weight:bold';
-pick.onclick = function () {
-var now = Array.from(document.querySelectorAll('#container .zone-item button')).find(function (b) { return b.textContent.trim() === name; });
-if (now) now.click();
-};
-document.getElementById('favWrapper').before(pick);
-}
-function run() { daily(); }
-new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
-run();
 })();
 </script>
 <style>
