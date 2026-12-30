@@ -3,15 +3,6 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231257ad'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
 		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
 		<link rel="robots" type="text/plain" href="/robots.txt" />
-		<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6KD91N6Q1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-G6KD91N6Q1');
-</script>
 <script>
 window.coi = {
     shouldRegister: () => true,
@@ -461,21 +452,37 @@ hideDiscordTile();
 <script>
 (function () {
     var $ = function (id) { return document.getElementById(id); };
+    var favs = [];
+    try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
     function fill() {
-        var find = $('gpSearch').value.toLowerCase(), seen = {};
+        var find = $('gpSearch').value.toLowerCase(), seen = {}, games = [];
         $('gpList').textContent = '';
         document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
             var btn = tile.querySelector('button');
-            if (!btn || tile.id === 'myDiscordTile') return;
+            if (!btn || tile.id === 'myDiscordTile' || tile.id === 'myHoopsTile') return;
             var name = btn.textContent.trim();
             if (!name || name[0] === '[' || seen[name] || name.toLowerCase().indexOf(find) < 0) return;
             seen[name] = true;
-            var item = document.createElement('button');
-            item.textContent = name;
-            item.onclick = function () { $('gamesPanel').classList.remove('open'); btn.click(); };
-            $('gpList').appendChild(item);
+            games.push({ name: name, btn: btn, fav: favs.indexOf(name) > -1 });
         });
-        if (!$('gpList').firstChild) $('gpList').textContent = 'No games found yet.';
+        games.sort(function (x, y) { return y.fav - x.fav; });
+        games.forEach(function (game) {
+            var row = document.createElement('div'), star = document.createElement('button'), play = document.createElement('button');
+            row.style.display = 'flex'; row.style.gap = '6px';
+            star.textContent = game.fav ? '\u2605' : '\u2606';
+            star.title = 'Favorite';
+            star.style.cssText = 'width:44px;flex:none';
+            star.onclick = function () {
+                favs = game.fav ? favs.filter(function (n) { return n !== game.name; }) : favs.concat(game.name);
+                try { localStorage.setItem('noraFavs', JSON.stringify(favs)); } catch (e) {}
+                fill();
+            };
+            play.textContent = game.name;
+            play.onclick = function () { $('gamesPanel').classList.remove('open'); game.btn.click(); };
+            row.append(star, play);
+            $('gpList').appendChild(row);
+        });
+        if (!games.length) $('gpList').textContent = 'No games found yet.';
     }
     $('gamesTab').onclick = function () { fill(); $('gamesPanel').classList.toggle('open'); };
     $('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
@@ -496,6 +503,62 @@ hideDiscordTile();
             '<p>Discord: <a href="https://discord.gg/yEpu4ADAA" target="_blank" rel="noopener">https://discord.gg/yEpu4ADAA</a></p>' +
             '<p style="opacity:.7;font-size:.85rem">Built on DAKNUX and GN Math.</p>';
     };
+})();
+</script>
+<script>
+// Crew Hoops box and Game of the Day
+(function () {
+    function hoops() {
+        var box = document.getElementById('featuredZones');
+        var mine = document.getElementById('myHoopsTile');
+        if (!mine) {
+            var source = Array.from(document.querySelectorAll('.zone-item')).find(function (t) { return t.id !== 'myDiscordTile'; });
+            if (!source) return;
+            mine = source.cloneNode(true);
+            mine.id = 'myHoopsTile';
+            mine.removeAttribute('onclick');
+            mine.style.removeProperty('display');
+            mine.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
+            var img = mine.querySelector('img');
+            if (img) {
+                img.removeAttribute('data-src');
+                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+                    "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='#1257ad'/>" +
+                    "<text x='150' y='195' font-size='130' text-anchor='middle'>\ud83c\udfc0</text></svg>");
+            }
+            var label = mine.querySelector('button');
+            if (label) label.textContent = 'CREW HOOPS 2K26';
+            mine.addEventListener('click', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                window.open('hoops.html', '_blank');
+            }, true);
+        }
+        var discord = document.getElementById('myDiscordTile');
+        if (discord && discord.parentNode === box) {
+            if (discord.nextElementSibling !== mine) discord.after(mine);
+        } else if (box.firstElementChild !== mine) box.prepend(mine);
+    }
+    function daily() {
+        if (document.getElementById('gameOfDay')) return;
+        var games = Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) {
+            var n = b.textContent.trim(); return n && n[0] !== '[';
+        });
+        if (!games.length) return;
+        var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+        var name = games[day % games.length].textContent.trim();
+        var pick = document.createElement('button');
+        pick.id = 'gameOfDay';
+        pick.textContent = '\ud83c\udfb2 Game of the Day: ' + name;
+        pick.style.cssText = 'display:block;margin:12px auto;padding:12px 22px;font-size:1.1rem;font-weight:bold';
+        pick.onclick = function () {
+            var now = Array.from(document.querySelectorAll('#container .zone-item button')).find(function (b) { return b.textContent.trim() === name; });
+            if (now) now.click();
+        };
+        document.getElementById('featuredZonesWrapper').before(pick);
+    }
+    function run() { hoops(); daily(); }
+    new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+    run();
 })();
 </script>
 </body>
