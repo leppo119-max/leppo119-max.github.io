@@ -184,8 +184,34 @@ button:hover { transform: scale(1.05); box-shadow: 0 0 12px #4db8ff; }
 #favZones .zone-item img { display:block; width:100% !important; height:auto !important; aspect-ratio:1 / 1; object-fit:cover; }
 #favZones .zone-item button { width:100%; }
 </style>
+<style>
+/* header polish */
+header .header-content { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; padding:8px 12px; }
+header .search-container { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+header #searchBar, header select { padding:9px 14px; font-size:1rem; }
+header .control-buttons { display:flex; gap:8px; }
+/* loading screen */
+#noraLoader { position:fixed; inset:0; z-index:200000; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#062a5c; color:#fff;
+    font-family:'Staatliches',sans-serif; font-size:3rem; animation:noraGone .4s ease 1.4s forwards; }
+#noraLoader div { width:48px; height:48px; margin-top:16px; border:6px solid #3b8ff0; border-top-color:transparent; border-radius:50%; animation:noraSpin .8s linear infinite; }
+@keyframes noraSpin { to { transform:rotate(360deg); } }
+@keyframes noraGone { to { opacity:0; visibility:hidden; } }
+/* snow */
+.nora-flake { position:fixed; top:-20px; z-index:99999; color:#fff; pointer-events:none; animation:noraFall linear infinite; }
+@keyframes noraFall { to { transform:translateY(110vh) rotate(360deg); } }
+.nora-nosnow .nora-flake { display:none; }
+/* phones */
+@media (max-width:600px) {
+    #featuredZones, #container .zone-container, #favZones, #container.zone-container { display:grid !important; grid-template-columns:repeat(2, 1fr) !important; gap:10px !important; padding:6px !important; }
+    #favZones .zone-item, .zone-container .zone-item { width:auto !important; }
+    .zone-container .zone-item img { width:100% !important; height:auto !important; aspect-ratio:1 / 1; object-fit:cover; }
+    #noraTab, #gamesTab { padding:8px 6px; font-size:1.1rem; opacity:.85; }
+    #gameOfDay { max-width:92%; }
+}
+</style>
 </head>
 <body class=" dark-mode">
+    <div id="noraLoader">NORA GAMES<div></div></div>
     <header>
         <div style="width:100%;text-align:center;padding:6px 0;font-family:'Staatliches',sans-serif;font-size:1.3rem;letter-spacing:1px;color:#ffffff;">Made by Zane</div>
         <div class="header-content">
@@ -396,6 +422,7 @@ hideDiscordTile();
     <label>Brainrot text <input type="checkbox" id="nsText" checked></label>
     <label>Featured games <input type="checkbox" id="nsFeat" checked></label>
     <label>Hover effects <input type="checkbox" id="nsFx" checked></label>
+    <label>Snow <input type="checkbox" id="nsSnow" checked></label>
     <button id="nsFull">Fullscreen</button>
     <button id="nsTop">Back to top</button>
     <button id="nsReset">Reset settings</button>
@@ -660,6 +687,35 @@ hideDiscordTile();
     // update right after a star is tapped
     document.getElementById('gpList').addEventListener('click', function () { setTimeout(show, 0); });
     show();
+})();
+</script>
+<script>
+// falling snow with an on/off switch in settings
+(function () {
+    for (var i = 0; i < 30; i++) {
+        var f = document.createElement('span');
+        f.className = 'nora-flake';
+        f.textContent = '\u2744';
+        f.style.left = Math.random() * 98 + 'vw';
+        f.style.fontSize = 8 + Math.random() * 12 + 'px';
+        f.style.opacity = 0.4 + Math.random() * 0.5;
+        f.style.animationDuration = 7 + Math.random() * 9 + 's';
+        f.style.animationDelay = -Math.random() * 16 + 's';
+        document.body.appendChild(f);
+    }
+    var box = document.getElementById('nsSnow');
+    function apply(on) { box.checked = on; document.body.classList.toggle('nora-nosnow', !on); }
+    var on = true;
+    try { on = localStorage.getItem('noraSnow') !== 'off'; } catch (e) {}
+    apply(on);
+    box.onchange = function () {
+        apply(box.checked);
+        try { localStorage.setItem('noraSnow', box.checked ? 'on' : 'off'); } catch (e) {}
+    };
+    document.getElementById('nsReset').addEventListener('click', function () {
+        apply(true);
+        try { localStorage.removeItem('noraSnow'); } catch (e) {}
+    });
 })();
 </script>
 </body>
