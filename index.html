@@ -445,8 +445,9 @@ hideDiscordTile();
 <div id="gamesPanel">
     <h2>Games</h2>
     <button id="gpClose">Close</button>
-    <button id="gpHoops">&#127936; Crew Hoops 2K26</button>
     <input id="gpSearch" type="text" placeholder="Find a game...">
+    <button id="gpRequest">&#128172; Request a game</button>
+    <div id="gpRecent"></div>
     <div id="gpList"></div>
 </div>
 <script>
@@ -459,7 +460,7 @@ hideDiscordTile();
         $('gpList').textContent = '';
         document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
             var btn = tile.querySelector('button');
-            if (!btn || tile.id === 'myDiscordTile' || tile.id === 'myHoopsTile') return;
+            if (!btn || tile.id === 'myDiscordTile') return;
             var name = btn.textContent.trim();
             if (!name || name[0] === '[' || seen[name] || name.toLowerCase().indexOf(find) < 0) return;
             seen[name] = true;
@@ -486,7 +487,6 @@ hideDiscordTile();
     }
     $('gamesTab').onclick = function () { fill(); $('gamesPanel').classList.toggle('open'); };
     $('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
-    $('gpHoops').onclick = function () { window.open('hoops.html', '_blank'); };
     $('gpSearch').oninput = fill;
 })();
 </script>
@@ -506,38 +506,8 @@ hideDiscordTile();
 })();
 </script>
 <script>
-// Crew Hoops box and Game of the Day
+// Game of the Day
 (function () {
-    function hoops() {
-        var box = document.getElementById('featuredZones');
-        var mine = document.getElementById('myHoopsTile');
-        if (!mine) {
-            var source = Array.from(document.querySelectorAll('.zone-item')).find(function (t) { return t.id !== 'myDiscordTile'; });
-            if (!source) return;
-            mine = source.cloneNode(true);
-            mine.id = 'myHoopsTile';
-            mine.removeAttribute('onclick');
-            mine.style.removeProperty('display');
-            mine.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
-            var img = mine.querySelector('img');
-            if (img) {
-                img.removeAttribute('data-src');
-                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-                    "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='#1257ad'/>" +
-                    "<text x='150' y='195' font-size='130' text-anchor='middle'>\ud83c\udfc0</text></svg>");
-            }
-            var label = mine.querySelector('button');
-            if (label) label.textContent = 'CREW HOOPS 2K26';
-            mine.addEventListener('click', function (e) {
-                e.preventDefault(); e.stopPropagation();
-                window.open('hoops.html', '_blank');
-            }, true);
-        }
-        var discord = document.getElementById('myDiscordTile');
-        if (discord && discord.parentNode === box) {
-            if (discord.nextElementSibling !== mine) discord.after(mine);
-        } else if (box.firstElementChild !== mine) box.prepend(mine);
-    }
     function daily() {
         if (document.getElementById('gameOfDay')) return;
         var games = Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) {
@@ -556,9 +526,90 @@ hideDiscordTile();
         };
         document.getElementById('featuredZonesWrapper').before(pick);
     }
-    function run() { hoops(); daily(); }
+    function run() { daily(); }
     new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
     run();
+})();
+</script>
+<script>
+// noraDrag: the settings and games tabs can be dragged anywhere
+['noraTab', 'gamesTab'].forEach(function (id) {
+    var el = document.getElementById(id), start = null, moved = false;
+    el.style.touchAction = 'none';
+    function place(x, y) {
+        el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth - 16, x)) + 'px';
+        el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, y)) + 'px';
+        el.style.right = 'auto';
+    }
+    el.addEventListener('pointerdown', function (e) {
+        var r = el.getBoundingClientRect();
+        start = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top };
+        moved = false;
+        el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', function (e) {
+        if (!start) return;
+        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) moved = true;
+        if (moved) place(e.clientX - start.dx, e.clientY - start.dy);
+    });
+    function stop() {
+        if (start && moved) {
+            try { localStorage.setItem(id + 'Pos', JSON.stringify([parseFloat(el.style.left), parseFloat(el.style.top)])); } catch (e) {}
+        }
+        start = null;
+    }
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    // a drag should not also open the panel
+    window.addEventListener('click', function (e) {
+        if (moved && el.contains(e.target)) { e.stopPropagation(); moved = false; }
+    }, true);
+    try {
+        var saved = JSON.parse(localStorage.getItem(id + 'Pos'));
+        if (saved) place(saved[0], saved[1]);
+    } catch (e) {}
+});
+</script>
+<script>
+// noraRecent: recently played games, plus the request button
+(function () {
+    var box = document.getElementById('gpRecent'), recent = [];
+    try { recent = JSON.parse(localStorage.getItem('noraRecent')) || []; } catch (e) {}
+    function gameButtons() { return Array.from(document.querySelectorAll('#container .zone-item button, #featuredZones .zone-item button')); }
+    function show() {
+        box.textContent = '';
+        if (!recent.length) return;
+        var title = document.createElement('h3');
+        title.textContent = 'Recently played';
+        box.appendChild(title);
+        recent.forEach(function (name) {
+            var b = document.createElement('button');
+            b.textContent = name;
+            b.onclick = function () {
+                var game = gameButtons().find(function (g) { return g.textContent.trim() === name; });
+                document.getElementById('gamesPanel').classList.remove('open');
+                if (game) game.click();
+            };
+            box.appendChild(b);
+        });
+        var all = document.createElement('h3');
+        all.textContent = 'All games';
+        box.appendChild(all);
+    }
+    // remember any game box that gets clicked
+    document.addEventListener('click', function (e) {
+        var tile = e.target.closest('.zone-item');
+        if (!tile || tile.id === 'myDiscordTile') return;
+        var label = tile.querySelector('button'), name = label ? label.textContent.trim() : '';
+        if (!name || name[0] === '[') return;
+        recent = [name].concat(recent.filter(function (n) { return n !== name; })).slice(0, 5);
+        try { localStorage.setItem('noraRecent', JSON.stringify(recent)); } catch (err) {}
+        show();
+    }, true);
+    document.getElementById('gpRequest').onclick = function () {
+        window.open('https://discord.gg/yEpu4ADAA', '_blank', 'noopener');
+    };
+    show();
 })();
 </script>
 </body>
