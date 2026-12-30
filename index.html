@@ -249,6 +249,10 @@ button:hover { transform: scale(1.05); box-shadow: 0 0 12px #4db8ff; }
     })();
     </script>
     </div>
+        <details id="favWrapper" open>
+            <summary id="favSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Fav Games</summary>
+            <div id="favZones" class="zone-container"></div>
+        </details>
         <details id="featuredZonesWrapper" open>
             <summary id="allZonesSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Featured Zones</summary>
             <div id="featuredZones" class="zone-container"></div>
@@ -524,7 +528,7 @@ hideDiscordTile();
             var now = Array.from(document.querySelectorAll('#container .zone-item button')).find(function (b) { return b.textContent.trim() === name; });
             if (now) now.click();
         };
-        document.getElementById('featuredZonesWrapper').before(pick);
+        document.getElementById('favWrapper').before(pick);
     }
     function run() { daily(); }
     new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
@@ -609,6 +613,45 @@ hideDiscordTile();
     document.getElementById('gpRequest').onclick = function () {
         window.open('https://discord.gg/yEpu4ADAA', '_blank', 'noopener');
     };
+    show();
+})();
+</script>
+<script>
+// Fav Games section
+(function () {
+    var box = document.getElementById('favZones');
+    function show() {
+        var favs = [];
+        try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
+        var tiles = Array.from(document.querySelectorAll('#container .zone-item, #featuredZones .zone-item'));
+        box.textContent = '';
+        var count = 0;
+        favs.forEach(function (name) {
+            var source = tiles.find(function (t) {
+                var b = t.querySelector('button');
+                return b && b.textContent.trim() === name;
+            });
+            if (!source) return;
+            var copy = source.cloneNode(true);
+            copy.removeAttribute('id');
+            copy.removeAttribute('onclick');
+            copy.style.removeProperty('display');
+            copy.style.cursor = 'pointer';
+            copy.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
+            var img = copy.querySelector('img');
+            if (img && img.dataset.src) img.src = img.dataset.src;
+            copy.addEventListener('click', function () { source.querySelector('button').click(); });
+            box.appendChild(copy);
+            count++;
+        });
+        document.getElementById('favSummary').textContent = 'Fav Games (' + count + ')';
+        if (!count) box.textContent = 'No favorites yet. Open the \ud83c\udfae tab and tap \u2606 next to a game.';
+    }
+    ['container', 'featuredZones'].forEach(function (id) {
+        new MutationObserver(show).observe(document.getElementById(id), { childList: true, subtree: true });
+    });
+    // update right after a star is tapped
+    document.getElementById('gpList').addEventListener('click', function () { setTimeout(show, 0); });
     show();
 })();
 </script>
