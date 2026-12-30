@@ -203,6 +203,8 @@ header .control-buttons { display:flex; gap:8px; }
 // Every time you update the site, add a line at the TOP of this list.
 // The pop-up then shows again to everyone on their next visit.
 window.NORA_NEWS = [
+    'Dec 30: Search and pin tools, and search the settings',
+    'Dec 30: 16 more tools, 16 more looks, NEW badges and Continue playing',
     'Dec 30: Welcome message with your nickname',
     'Dec 30: New clock design',
     'Dec 30: 20 new tools in the game menu (\uD83C\uDFAE then Tools)',
@@ -1500,13 +1502,27 @@ html.mx-large { font-size:120%; }
         }
     };
 
+    window.noraKit = { tools: tools, make: make, rand: rand, load: load, save: save, big: big, row: row, every: every, stopAll: stopAll };
     function hub() {
-        var s = screen('Tools');
-        [['Pick a tool', tools]].forEach(function (group) {
-            make('h3', group[0], s);
-            var r = row(s);
-            Object.keys(group[1]).forEach(function (name) { make('button', name, r).onclick = function () { group[1][name](screen(name)); }; });
-        });
+        var s = screen('Tools'), find = make('input', undefined, s), list = make('div', undefined, s);
+        find.type = 'text'; find.placeholder = 'Find a tool...';
+        make('p', 'Tap \u2606 to pin a tool to the top', s);
+        function draw() {
+            var pins = load('noraPins', []), text = find.value.toLowerCase();
+            var names = Object.keys(tools).filter(function (n) { return n.toLowerCase().indexOf(text) > -1; });
+            names.sort(function (x, y) { return (pins.indexOf(y) > -1) - (pins.indexOf(x) > -1) || x.localeCompare(y); });
+            list.textContent = '';
+            var r = row(list);
+            names.forEach(function (name) {
+                var pair = make('span', undefined, r), pinned = pins.indexOf(name) > -1;
+                make('button', name, pair).onclick = function () { tools[name](screen(name)); };
+                var star = make('button', pinned ? '\u2605' : '\u2606', pair);
+                star.title = 'Pin ' + name;
+                star.onclick = function () { save('noraPins', pinned ? pins.filter(function (n) { return n !== name; }) : pins.concat(name)); draw(); };
+            });
+            if (!names.length) make('p', 'No tool called that.', list);
+        }
+        find.oninput = draw; draw();
     }
     var open = make('button', '\ud83e\uddf0 Tools'); open.id = 'mxOpen'; open.onclick = hub;
     $('gpSearch').before(open);
@@ -1590,6 +1606,260 @@ html.mx-large { font-size:120%; }
     }
     greet(name ? 'Hey ' + name + ', welcome back!' : 'Welcome!');
     document.getElementById('favWrapper').before(hello);
+})();
+</script>
+<style>
+.nf-new { position:relative; }
+.nf-new::after { content:"NEW"; position:absolute; top:6px; left:6px; background:#e11d74; color:#fff; font:bold 12px sans-serif; padding:3px 7px; border-radius:999px; pointer-events:none; }
+#nfSpin { display:none; position:fixed; top:50%; left:50%; width:54px; height:54px; margin:-27px; border:6px solid #a855f7; border-top-color:transparent; border-radius:50%; animation:noraSpin .8s linear infinite; z-index:199000; pointer-events:none; }
+#nfNone, #nfGo { display:none; text-align:center; margin:12px auto; }
+#nfGo { width:max-content; max-width:92vw; padding:10px 20px; }
+#nfNight { display:none; position:fixed; inset:0; background:#ff8a00; opacity:.14; pointer-events:none; z-index:199998; }
+.nf-gray main { filter:grayscale(1); }
+.nf-night #nfNight { display:block; }
+.nf-circle .zone-item { border-radius:50% !important; }
+.nf-nonames .zone-container .zone-item button { display:none; }
+.nf-small .zone-item { zoom:.7 !important; }
+.nf-rainbow .zone-item { animation:nfHue 6s linear infinite; }
+.nf-logo .logo-text { animation:nfHue 4s linear infinite; }
+.nf-pulse .logo-text { display:inline-block; animation:nfPulse 1.6s ease-in-out infinite; }
+.nf-noclock #nxInfo, .nf-nohello #nwHello, .nf-nofoot footer, .nf-noyt #ytTab { display:none !important; }
+.nf-center summary { text-align:center; }
+.nf-bold body { font-weight:bold; }
+.nf-sticky header { position:sticky; top:0; z-index:5000; }
+.nf-tilt .zone-item:hover { transform:rotate(4deg) scale(1.05) !important; }
+.nf-dashed .zone-item { border-style:dashed !important; }
+.nf-wide body { letter-spacing:1px; }
+@keyframes nfHue { to { filter:hue-rotate(360deg); } }
+@keyframes nfPulse { 50% { transform:scale(1.08); } }
+</style>
+<div id="nfSpin"></div>
+<div id="nfNight"></div>
+<script>
+// 40 more: 8 game list features, 16 look options, 16 tools
+(function () {
+    var k = window.noraKit, $ = function (id) { return document.getElementById(id); };
+    var make = k.make, rand = k.rand, load = k.load, save = k.save, big = k.big;
+    function gameButtons() { return Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) { var n = b.textContent.trim(); return n && n[0] !== '['; }); }
+    function nameOf(b) { return b.textContent.trim(); }
+    function panelButton(text, action) { var b = make('button', text); b.onclick = action; $('gpSearch').before(b); return b; }
+    function flash(b, text) { var old = b.dataset.label || (b.dataset.label = b.textContent); b.textContent = text; setTimeout(function () { b.textContent = old; }, 2000); }
+
+    // 1. continue playing
+    var go = make('button', ''); go.id = 'nfGo'; $('favWrapper').before(go);
+    function showGo() {
+        var last = load('noraRecent', [])[0];
+        go.style.display = last ? 'block' : 'none';
+        go.textContent = '\u25b6 Continue playing: ' + last;
+    }
+    go.onclick = function () { var b = gameButtons().find(function (g) { return nameOf(g) === load('noraRecent', [])[0]; }); if (b) b.click(); };
+    document.addEventListener('click', function () { setTimeout(showGo, 0); });
+    showGo();
+
+    // 2. NEW badges and 3. game count
+    var seen = load('noraSeen', null), fresh = null, count = make('span', '', $('allSummary'));
+    function scan() {
+        var games = gameButtons();
+        count.textContent = games.length ? ' (' + games.length + ' games)' : '';
+        if (!games.length) return;
+        var names = games.map(nameOf);
+        if (!fresh) fresh = seen ? names.filter(function (n) { return seen.indexOf(n) < 0; }) : [];
+        games.forEach(function (b) { if (fresh.indexOf(nameOf(b)) > -1) b.closest('.zone-item').classList.add('nf-new'); });
+        seen = names.concat((seen || []).filter(function (n) { return names.indexOf(n) < 0; }));
+        save('noraSeen', seen);
+    }
+    var wait;
+    new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(scan, 500); }).observe($('container'), { childList: true, subtree: true });
+    scan();
+
+    // 4. message when a search finds nothing
+    var none = make('div', 'No games match your search. '); none.id = 'nfNone';
+    make('button', 'Request a game', none).onclick = function () { $('gpRequest').click(); };
+    $('container').before(none);
+    $('searchBar').addEventListener('input', function () {
+        setTimeout(function () {
+            var shown = gameButtons().some(function (b) { return getComputedStyle(b.closest('.zone-item')).display !== 'none'; });
+            none.style.display = $('searchBar').value && !shown ? 'block' : 'none';
+        }, 300);
+    });
+
+    // 5. spinner while a game opens
+    var spinTimer;
+    function spin(on) { clearTimeout(spinTimer); $('nfSpin').style.display = on ? 'block' : 'none'; if (on) spinTimer = setTimeout(function () { spin(false); }, 4000); }
+    document.addEventListener('click', function (e) {
+        var tile = e.target.closest && e.target.closest('.zone-item');
+        if (tile && tile.id !== 'myDiscordTile') spin(true);
+    }, true);
+    $('zoneFrame').addEventListener('load', function () { spin(false); });
+
+    // 6, 7, 8. extra buttons in the games menu
+    panelButton('\u2728 Try something new', function () {
+        var plays = load('noraPlays', {}), list = gameButtons().filter(function (b) { return !plays[nameOf(b)]; });
+        if (!list.length) return flash(this, 'No new games to try');
+        $('gamesPanel').classList.remove('open'); list[rand(list.length)].click();
+    });
+    panelButton('\ud83d\udccb Copy my favorites', function () {
+        var self = this, favs = load('noraFavs', []);
+        if (!favs.length || !navigator.clipboard) return flash(self, favs.length ? 'Could not copy' : 'No favorites yet');
+        navigator.clipboard.writeText(favs.join(', ')).then(function () { flash(self, 'Copied!'); }, function () { flash(self, 'Could not copy'); });
+    });
+    panelButton('\u2b07 Jump to all games', function () { $('gamesPanel').classList.remove('open'); $('allZonesWrapper').scrollIntoView(); });
+
+    // 16 look options
+    make('h3', 'Even more looks', $('noraPanel')); $('nsFull').before($('noraPanel').lastChild);
+    var looks = [];
+    [['Grayscale', 'gray'], ['Night light', 'night'], ['Circle game boxes', 'circle'], ['Hide game names', 'nonames'], ['Small game boxes', 'small'],
+     ['Rainbow boxes', 'rainbow'], ['Rainbow logo', 'logo'], ['Pulsing logo', 'pulse'], ['Hide clock', 'noclock'], ['Hide welcome', 'nohello'],
+     ['Hide footer', 'nofoot'], ['Hide YouTube tab', 'noyt'], ['Center headings', 'center'], ['Bold text', 'bold'], ['Sticky top bar', 'sticky'],
+     ['Tilt on hover', 'tilt']].forEach(function (o) {
+        var label = make('label', o[0]), box = make('input', undefined, label);
+        box.type = 'checkbox'; box.id = 'nf_' + o[1]; box.checked = load('nora_nf_' + o[1], false);
+        function apply() { document.documentElement.classList.toggle('nf-' + o[1], box.checked); }
+        box.onchange = function () { save('nora_nf_' + o[1], box.checked); apply(); };
+        apply(); $('nsFull').before(label);
+        looks.push(function () { box.checked = false; box.onchange(); });
+    });
+    $('nsReset').addEventListener('click', function () { looks.forEach(function (f) { f(); }); });
+
+    // 16 tools
+    function field(s, type, hint, value) { var i = make('input', undefined, s); i.type = type; i.placeholder = hint; if (value !== undefined) i.value = value; return i; }
+    function area(s) { var t = make('textarea', undefined, s); t.className = 'mx-text'; t.style.height = '22vh'; return t; }
+    function clock(sec) { return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+    // runs convert() on every keystroke
+    function textTool(s, convert) { var t = area(s), out = make('p', '', s); out.style.cssText = 'word-break:break-word;user-select:all;font-size:1.3rem'; t.oninput = function () { out.textContent = convert(t.value); }; }
+    var morse = { a:'.-', b:'-...', c:'-.-.', d:'-..', e:'.', f:'..-.', g:'--.', h:'....', i:'..', j:'.---', k:'-.-', l:'.-..', m:'--', n:'-.', o:'---', p:'.--.', q:'--.-', r:'.-.', s:'...', t:'-', u:'..-', v:'...-', w:'.--', x:'-..-', y:'-.--', z:'--..', ' ':'/' };
+    Object.assign(k.tools, {
+        'New Year Countdown': function (s) {
+            var out = big(s, '');
+            function draw() {
+                var now = new Date(), end = new Date(now.getFullYear() + 1, 0, 1), left = Math.floor((end - now) / 1000);
+                out.textContent = Math.floor(left / 86400) + 'd ' + Math.floor(left % 86400 / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm ' + left % 60 + 's until ' + end.getFullYear();
+            }
+            draw(); k.every(draw, 1000);
+        },
+        'World Clock': function (s) {
+            var cities = [['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['London', 'Europe/London'], ['Paris', 'Europe/Paris'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
+            var rows = cities.map(function () { return make('p', '', s); });
+            function draw() { cities.forEach(function (c, i) { rows[i].textContent = c[0] + ': ' + new Date().toLocaleTimeString([], { timeZone: c[1], weekday: 'short', hour: 'numeric', minute: '2-digit' }); }); }
+            draw(); k.every(draw, 1000);
+        },
+        'Focus Timer': function (s) {
+            var info = make('p', '25 minutes work, 5 minutes break', s), out = big(s, '25:00');
+            make('button', 'Start', s).onclick = function () {
+                k.stopAll(); var work = true, end = Date.now() + 1500000; info.textContent = 'Work time';
+                k.every(function () {
+                    var left = Math.ceil((end - Date.now()) / 1000);
+                    if (left <= 0) { work = !work; left = work ? 1500 : 300; end = Date.now() + left * 1000; info.textContent = work ? 'Work time' : 'Break time'; }
+                    out.textContent = clock(left);
+                }, 250);
+            };
+        },
+        'Tip Calculator': function (s) {
+            var bill = field(s, 'number', 'Bill'), tip = field(s, 'number', 'Tip %', 18), people = field(s, 'number', 'People', 1), out = big(s, '');
+            bill.oninput = tip.oninput = people.oninput = function () {
+                var total = +bill.value * (1 + +tip.value / 100);
+                out.textContent = bill.value ? 'Total ' + total.toFixed(2) + ', each ' + (total / Math.max(1, +people.value)).toFixed(2) : '';
+            };
+        },
+        'Grade Average': function (s) {
+            make('p', 'Type your scores, separated by spaces', s);
+            textTool(s, function (v) { var n = (v.match(/\d+(\.\d+)?/g) || []).map(Number); return n.length ? 'Average: ' + (n.reduce(function (a, b) { return a + b; }) / n.length).toFixed(1) : ''; });
+        },
+        'Times Table': function (s) {
+            var n = field(s, 'number', 'Number', 7), out = make('div', '', s);
+            n.oninput = function () { out.textContent = ''; for (var i = 1; i <= 12; i++) make('p', n.value + ' \u00d7 ' + i + ' = ' + +(n.value * i).toFixed(4), out); };
+            n.oninput();
+        },
+        'Prime Checker': function (s) {
+            var n = field(s, 'number', 'Whole number'), out = big(s, '');
+            n.oninput = function () {
+                var v = +n.value, prime = Number.isInteger(v) && v > 1 && v <= 1e12;
+                for (var i = 2; prime && i * i <= v; i++) if (v % i === 0) prime = false;
+                out.textContent = !n.value ? '' : v > 1e12 ? 'Too big' : prime ? 'Prime' : 'Not prime';
+            };
+        },
+        'Roman Numerals': function (s) {
+            var n = field(s, 'number', '1 to 3999'), out = big(s, '');
+            n.oninput = function () {
+                var v = Math.floor(+n.value), text = '';
+                if (v < 1 || v > 3999) { out.textContent = ''; return; }
+                [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(function (p) { while (v >= p[0]) { v -= p[0]; text += p[1]; } });
+                out.textContent = text;
+            };
+        },
+        'Binary Converter': function (s) {
+            var d = field(s, 'number', 'Number'), b = field(s, 'text', 'Binary');
+            d.oninput = function () { b.value = d.value ? Math.abs(Math.floor(+d.value)).toString(2) : ''; };
+            b.oninput = function () { d.value = /^[01]+$/.test(b.value) ? parseInt(b.value, 2) : ''; };
+        },
+        'Morse Code': function (s) { make('p', 'Type a message', s); textTool(s, function (v) { return v.toLowerCase().split('').map(function (c) { return morse[c] || ''; }).join(' '); }); },
+        'Reverse Text': function (s) { textTool(s, function (v) { return Array.from(v).reverse().join(''); }); },
+        'Emoji Copier': function (s) {
+            var info = make('p', 'Tap to copy', s), r = k.row(s);
+            '😀 😂 😎 🥳 😭 😡 🤔 👍 👎 👏 🔥 💜 ⭐ ❄️ 🎮 🐍 🍕 🎉 👑 💀'.split(' ').forEach(function (e) {
+                make('button', e, r).onclick = function () {
+                    if (navigator.clipboard) navigator.clipboard.writeText(e).then(function () { info.textContent = 'Copied ' + e; }, function () { info.textContent = 'Could not copy'; });
+                };
+            });
+        },
+        'Team Splitter': function (s) {
+            make('p', 'One name per line', s); var t = area(s), n = field(s, 'number', 'Teams', 2), out;
+            make('button', 'Split', s).onclick = function () {
+                var names = t.value.split('\n').filter(function (x) { return x.trim(); }), teams = Math.max(2, Math.floor(+n.value) || 2);
+                for (var i = names.length - 1; i > 0; i--) { var j = rand(i + 1), x = names[i]; names[i] = names[j]; names[j] = x; }
+                out.textContent = '';
+                for (var a = 0; a < Math.min(teams, names.length); a++) make('p', 'Team ' + (a + 1) + ': ' + names.filter(function (_, i) { return i % teams === a; }).join(', '), out);
+            };
+            out = make('div', '', s);
+        },
+        'Scoreboard': function (s) {
+            ['Team A', 'Team B'].forEach(function (team) {
+                var name = field(make('p', '', s), 'text', team, team), score = 0, out = big(s, '0');
+                [['+1', 1], ['-1', -1]].forEach(function (p) { make('button', p[0], s).onclick = function () { score += p[1]; out.textContent = score; }; });
+            });
+        },
+        'Flashcards': function (s) {
+            make('p', 'One card per line: question = answer', s);
+            var t = area(s), out, card = null, shown = false; t.value = load('noraCards', '');
+            t.oninput = function () { save('noraCards', t.value); };
+            make('button', 'Next card', s).onclick = function () {
+                var list = t.value.split('\n').filter(function (l) { return l.indexOf('=') > 0; });
+                if (!list.length) { out.textContent = 'Add a card first'; return; }
+                card = list[rand(list.length)].split('='); shown = false; out.textContent = card[0].trim();
+            };
+            make('button', 'Show answer', s).onclick = function () { if (card && !shown) { shown = true; out.textContent = card.slice(1).join('=').trim(); } };
+            out = big(s, '');
+        },
+        'Color Palette': function (s) {
+            var r;
+            function draw() {
+                r.textContent = '';
+                var hue = rand(360);
+                [0, 30, 60, 180, 210].forEach(function (step) {
+                    var b = make('button', '', r), color = 'hsl(' + (hue + step) % 360 + ', 70%, 45%)';
+                    b.style.setProperty('background-color', color, 'important'); b.textContent = color;
+                });
+            }
+            make('button', 'New palette', s).onclick = draw; r = k.row(s); draw();
+        }
+    });
+})();
+</script>
+<script>
+// search box at the top of Settings
+(function () {
+    var panel = document.getElementById('noraPanel'), find = document.createElement('input');
+    find.type = 'text'; find.id = 'nsFind'; find.placeholder = 'Find a setting...';
+    find.style.cssText = 'width:100%;box-sizing:border-box;padding:9px';
+    panel.querySelector('h2').after(find);
+    find.oninput = function () {
+        var text = find.value.trim().toLowerCase();
+        Array.from(panel.children).forEach(function (el) {
+            if (el === find || el.tagName === 'H2' || el.id === 'nsClose') return;
+            el.style.display = !text || (el.tagName === 'LABEL' && el.firstChild.textContent.toLowerCase().indexOf(text) > -1) ||
+                (el.tagName === 'BUTTON' && el.textContent.toLowerCase().indexOf(text) > -1) ? '' : 'none';
+        });
+    };
 })();
 </script>
 </body>
