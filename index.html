@@ -885,14 +885,14 @@ hideDiscordTile();
     <h2>Frost Snake</h2>
     <p id="snakeScore"></p>
     <canvas id="snakeCanvas" width="400" height="400" style="width:min(400px,90vw,55vh);border:2px solid #a855f7;border-radius:12px;touch-action:none"></canvas>
-    <p>Arrow keys, WASD, swipe or the buttons</p>
+    <p>Arrow keys, WASD, swipe or the buttons. P or Space to pause.<br>Catch the gold snowflake for 5 points before it melts!</p>
     <div>
         <button data-dir="0,-1">&#9650;</button><br>
         <button data-dir="-1,0">&#9664;</button>
         <button data-dir="0,1">&#9660;</button>
         <button data-dir="1,0">&#9654;</button>
     </div>
-    <p><button id="snakeAgain">Play again</button> <button id="snakeClose">Close</button></p>
+    <p><button id="snakePause">Pause</button> <button id="snakeAgain">Play again</button> <button id="snakeClose">Close</button></p>
 </div>
 <script>
 // theme presets: color and effect in one tap
@@ -912,11 +912,24 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
     var $ = function (id) { return document.getElementById(id); };
     var box = $('snakeBox'), pen = $('snakeCanvas').getContext('2d');
     var snake, dir, next, food, score, best = 0, timer = null, touch = null;
+    var gold = null, goldLeft = 0, eaten = 0, paused = false, over = false;
     try { best = +localStorage.getItem('noraSnakeBest') || 0; } catch (e) {}
     function status(extra) { $('snakeScore').textContent = 'Score: ' + score + '  |  Best: ' + best + (extra || ''); }
-    function drop() {
-        do { food = [Math.floor(Math.random() * 20), Math.floor(Math.random() * 20)]; }
-        while (snake.some(function (c) { return c[0] === food[0] && c[1] === food[1]; }));
+    function freeCell() {
+        var cell;
+        function hit(c) { return c && c[0] === cell[0] && c[1] === cell[1]; }
+        do { cell = [Math.floor(Math.random() * 20), Math.floor(Math.random() * 20)]; }
+        while (snake.some(hit) || hit(food) || hit(gold));
+        return cell;
+    }
+    function drop() { food = freeCell(); }
+    // starts at 120ms per move and gets faster with score, down to 60ms
+    function run() { stop(); timer = setInterval(step, Math.max(60, 120 - score * 2)); }
+    function pause(on) {
+        if (over || on === paused) return;
+        paused = on;
+        $('snakePause').textContent = on ? 'Resume' : 'Pause';
+        if (on) { stop(); status('  |  Paused'); } else { run(); status(); }
     }
     function draw() {
         pen.fillStyle = '#160a2b'; pen.fillRect(0, 0, 400, 400);
@@ -926,43 +939,63 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
         });
         pen.fillStyle = '#fff'; pen.font = '20px sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
         pen.fillText('\u2744', food[0] * 20 + 10, food[1] * 20 + 11);
+        if (gold && (goldLeft > 15 || goldLeft % 2)) {  // blinks just before it melts
+            pen.fillStyle = '#ffd84d';
+            pen.beginPath(); pen.arc(gold[0] * 20 + 10, gold[1] * 20 + 10, 9, 0, Math.PI * 2); pen.fill();
+            pen.fillStyle = '#160a2b';
+            pen.fillText('\u2744', gold[0] * 20 + 10, gold[1] * 20 + 11);
+        }
     }
     function stop() { clearInterval(timer); timer = null; }
     function step() {
         dir = next;
         var head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
         var eat = head[0] === food[0] && head[1] === food[1];
-        var body = eat ? snake : snake.slice(0, -1);
+        var bonus = !!gold && head[0] === gold[0] && head[1] === gold[1];
+        var body = eat || bonus ? snake : snake.slice(0, -1);
         if (head[0] < 0 || head[1] < 0 || head[0] > 19 || head[1] > 19 ||
             body.some(function (c) { return c[0] === head[0] && c[1] === head[1]; })) {
-            stop(); status('  |  Game over!'); return;
+            stop(); over = true; status('  |  Game over!'); return;
         }
         snake = [head].concat(body);
-        if (eat) {
-            score++;
+        if (gold && (bonus || --goldLeft <= 0)) gold = null;
+        if (eat || bonus) {
+            score += bonus ? 5 : 1;
             if (score > best) { best = score; try { localStorage.setItem('noraSnakeBest', best); } catch (e) {} }
-            drop(); status();
+            if (eat) {
+                drop();
+                // every 5th snowflake brings a gold one
+                if (++eaten % 5 === 0 && !gold) { gold = freeCell(); goldLeft = 50; }
+            }
+            status(); run();
         }
         draw();
     }
     function start() {
         stop();
         snake = [[9, 10], [8, 10], [7, 10]]; dir = next = [1, 0]; score = 0;
+        food = gold = null; eaten = 0; paused = over = false;
+        $('snakePause').textContent = 'Pause';
         drop(); draw(); status();
-        timer = setInterval(step, 120);
+        run();
     }
-    function turn(x, y) { if (dir && (x !== -dir[0] || y !== -dir[1])) next = [x, y]; }
+    function turn(x, y) { if (!paused && dir && (x !== -dir[0] || y !== -dir[1])) next = [x, y]; }
     $('gpSnake').onclick = function () { $('gamesPanel').classList.remove('open'); box.style.display = 'block'; this.blur(); start(); };
     $('snakeClose').onclick = function () { stop(); box.style.display = 'none'; };
     $('snakeAgain').onclick = function () { this.blur(); start(); };
     box.querySelectorAll('[data-dir]').forEach(function (b) {
         b.onclick = function () { var d = b.dataset.dir.split(','); turn(+d[0], +d[1]); };
     });
+    $('snakePause').onclick = function () { this.blur(); pause(!paused); };
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden && box.style.display !== 'none') pause(true);
+    });
     var keys = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
     window.addEventListener('keydown', function (e) {
         if (box.style.display === 'none') return;
         var k = e.key.toLowerCase();
         if (k === 'escape') $('snakeClose').click();
+        if ((k === 'p' || k === ' ') && !e.repeat && !e.defaultPrevented) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); pause(!paused); }
         if (keys[k]) { e.preventDefault(); turn(keys[k][0], keys[k][1]); }
     });
     var canvas = $('snakeCanvas');
