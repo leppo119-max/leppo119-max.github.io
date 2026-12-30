@@ -466,6 +466,7 @@ hideDiscordTile();
     <h2>Games</h2>
     <button id="gpClose">Close</button>
     <button id="gpSnake">&#128013; Play Frost Snake</button>
+    <button id="gpRandom">&#127922; Random favorite</button>
     <input id="gpSearch" type="text" placeholder="Find a game...">
     <button id="gpRequest">&#128172; Request a game</button>
     <div id="gpRecent"></div>
@@ -934,7 +935,7 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
     function draw() {
         pen.fillStyle = '#160a2b'; pen.fillRect(0, 0, 400, 400);
         snake.forEach(function (c, i) {
-            pen.fillStyle = i ? '#a855f7' : '#ead9ff';
+            pen.fillStyle = i ? (window.noraSnakeColor || '#a855f7') : '#ead9ff';
             pen.fillRect(c[0] * 20 + 1, c[1] * 20 + 1, 18, 18);
         });
         pen.fillStyle = '#fff'; pen.font = '20px sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
@@ -1007,6 +1008,532 @@ document.querySelectorAll('[data-theme]').forEach(function (b) {
         if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
         if (Math.abs(x) > Math.abs(y)) turn(Math.sign(x), 0); else turn(0, Math.sign(y));
     });
+})();
+</script>
+<script>
+// random favorite button, and Esc closes the side screens
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var last = '', label = $('gpRandom').textContent;
+    $('gpRandom').onclick = function () {
+        var favs = [];
+        try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
+        var games = Array.from(document.querySelectorAll('#container .zone-item button, #featuredZones .zone-item button'))
+            .filter(function (b) { return favs.indexOf(b.textContent.trim()) > -1; });
+        if (!games.length) {
+            var self = this;
+            self.textContent = 'Star a game first \u2606';
+            setTimeout(function () { self.textContent = label; }, 2000);
+            return;
+        }
+        // don't pick the same game twice in a row
+        var others = games.filter(function (b) { return b.textContent.trim() !== last; });
+        var list = others.length ? others : games;
+        var game = list[Math.floor(Math.random() * list.length)];
+        last = game.textContent.trim();
+        $('gamesPanel').classList.remove('open');
+        game.click();
+    };
+    window.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        $('gamesPanel').classList.remove('open');
+        $('noraPanel').classList.remove('open');
+        if ($('ytBox').style.display === 'block') $('ytClose').click();
+    });
+})();
+</script>
+<style>
+.nx-box { position:fixed; inset:0; z-index:100003; overflow-y:auto; background:rgba(10,3,25,.96); text-align:center; padding:16px; color:#fff; font-family:sans-serif; }
+.nx-box button { margin:6px; padding:9px 16px; }
+.nx-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:min(360px,92vw); margin:12px auto; touch-action:none; }
+.nx-grid > * { aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:bold; border-radius:12px !important; }
+.nx-grid button { margin:0; }
+#nxInfo { text-align:center; margin:8px; font-family:sans-serif; }
+</style>
+<script>
+// Nora extras: 10 features
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function make(tag, text, parent) { var el = document.createElement(tag); if (text) el.textContent = text; if (parent) parent.appendChild(el); return el; }
+
+    // one pop-up screen shared by the mini games and news
+    var box = null, onKey = null;
+    function close() { if (box) box.remove(); box = onKey = null; }
+    function open(title) {
+        close();
+        $('gamesPanel').classList.remove('open');
+        box = make('div', '', document.body); box.className = 'nx-box';
+        make('button', 'Close', box).onclick = close;
+        make('h2', title, box);
+        return box;
+    }
+    window.addEventListener('keydown', function (e) {
+        if (!box) return;
+        if (e.key === 'Escape') close(); else if (onKey) onKey(e);
+    });
+    $('snakeClose').addEventListener('click', close);  // the panic key clicks this too
+
+    var before = $('gpSearch');
+    function panelButton(text, action) {
+        var b = make('button', text); b.id = 'nx' + text.replace(/\W/g, '');
+        b.onclick = action; before.before(b); return b;
+    }
+
+    // 1. 2048
+    panelButton('\ud83d\udd22 Play 2048', function () {
+        var screen = open('2048'), info = make('p', '', screen), grid = make('div', '', screen), start = null;
+        grid.className = 'nx-grid';
+        var cells, score, best = load('nora2048', 0);
+        function add() {
+            var free = cells.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; });
+            if (free.length) cells[free[Math.floor(Math.random() * free.length)]] = Math.random() < .9 ? 2 : 4;
+        }
+        function line(n, dir) {
+            return [0, 1, 2, 3].map(function (i) {
+                return dir === 'left' ? n * 4 + i : dir === 'right' ? n * 4 + 3 - i : dir === 'up' ? i * 4 + n : (3 - i) * 4 + n;
+            });
+        }
+        function stuck() {
+            return cells.every(function (v, i) { return v && (i % 4 === 3 || v !== cells[i + 1]) && (i > 11 || v !== cells[i + 4]); });
+        }
+        function draw() {
+            grid.textContent = '';
+            cells.forEach(function (v) {
+                var c = make('div', v ? String(v) : '', grid);
+                c.style.background = v ? 'hsl(' + (270 + Math.log2(v) * 14) + ',70%,45%)' : '#2a1650';
+            });
+            info.textContent = 'Score: ' + score + '  |  Best: ' + best + (stuck() ? '  |  Game over!' : '');
+        }
+        function move(dir) {
+            var changed = false;
+            for (var n = 0; n < 4; n++) {
+                var at = line(n, dir), row = at.map(function (i) { return cells[i]; }).filter(Boolean), out = [];
+                for (var i = 0; i < row.length; i++) {
+                    if (row[i] === row[i + 1]) { out.push(row[i] * 2); score += row[i] * 2; i++; } else out.push(row[i]);
+                }
+                at.forEach(function (cell, j) { if (cells[cell] !== (out[j] || 0)) { changed = true; cells[cell] = out[j] || 0; } });
+            }
+            if (!changed) return;
+            add();
+            if (score > best) { best = score; save('nora2048', best); }
+            draw();
+        }
+        function fresh() { cells = new Array(16).fill(0); score = 0; add(); add(); draw(); }
+        onKey = function (e) {
+            var d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+            if (d) { e.preventDefault(); move(d); }
+        };
+        grid.onpointerdown = function (e) { start = [e.clientX, e.clientY]; };
+        grid.onpointerup = function (e) {
+            if (!start) return;
+            var x = e.clientX - start[0], y = e.clientY - start[1]; start = null;
+            if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
+            move(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'));
+        };
+        make('p', 'Arrow keys or swipe', screen);
+        make('button', 'New game', screen).onclick = fresh;
+        fresh();
+    });
+
+    // 2. Memory Match
+    panelButton('\ud83c\udccf Memory Match', function () {
+        var screen = open('Memory Match'), info = make('p', '', screen), grid = make('div', '', screen);
+        grid.className = 'nx-grid';
+        function fresh() {
+            var icons = ['\u2744\ufe0f', '\ud83c\udf41', '\u2b50', '\ud83d\udc9c', '\ud83c\udfae', '\ud83d\udc0d', '\ud83c\udf19', '\ud83c\udf55'];
+            var deck = icons.concat(icons), first = null, busy = false, moves = 0, found = 0;
+            for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+            function status() {
+                var best = load('noraMemory', 0);
+                info.textContent = 'Moves: ' + moves + (best ? '  |  Best: ' + best : '') + (found === 8 ? '  |  You win!' : '');
+            }
+            grid.textContent = '';
+            deck.forEach(function (icon) {
+                var card = make('button', '?', grid);
+                card.onclick = function () {
+                    if (busy || card.textContent !== '?') return;
+                    card.textContent = icon;
+                    if (!first) { first = { card: card, icon: icon }; return; }
+                    moves++;
+                    if (first.icon === icon) {
+                        first.card.style.opacity = card.style.opacity = .5; first = null;
+                        if (++found === 8 && (!load('noraMemory', 0) || moves < load('noraMemory', 0))) save('noraMemory', moves);
+                    } else {
+                        var other = first.card; first = null; busy = true;
+                        setTimeout(function () { other.textContent = card.textContent = '?'; busy = false; }, 800);
+                    }
+                    status();
+                };
+            });
+            status();
+        }
+        make('button', 'New game', screen).onclick = fresh;
+        fresh();
+    });
+
+    // 3. Reaction test
+    panelButton('\u26a1 Reaction Test', function () {
+        var screen = open('Reaction Test'), info = make('p', '', screen), pad = make('button', 'Start', screen);
+        var state = 'idle', timer, began;
+        pad.style.cssText = 'display:block;margin:12px auto;width:min(360px,92vw);height:220px;font-size:1.6rem';
+        function show() { var best = load('noraReact', 0); info.textContent = best ? 'Best: ' + best + ' ms' : 'Tap when it turns green'; }
+        function color(c) { pad.style.setProperty('background-color', c, 'important'); }
+        pad.onclick = function () {
+            if (state === 'idle') {
+                state = 'wait'; pad.textContent = 'Wait for green...'; color('#8b1e3f');
+                timer = setTimeout(function () { state = 'go'; began = Date.now(); pad.textContent = 'TAP!'; color('#15803d'); }, 1500 + Math.random() * 2500);
+                return;
+            }
+            clearTimeout(timer);
+            if (state === 'go') {
+                var ms = Date.now() - began, best = load('noraReact', 0);
+                if (!best || ms < best) save('noraReact', ms);
+                pad.textContent = ms + ' ms. Tap to try again';
+            } else pad.textContent = 'Too soon! Tap to try again';
+            state = 'idle'; color('#5b21b6'); show();
+        };
+        show();
+    });
+
+    // 4. clock and 5. daily visit streak
+    var info = make('div'); info.id = 'nxInfo'; $('favWrapper').before(info);
+    var today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    var streak = load('noraStreak', { day: 0, count: 0 });
+    if (streak.day !== today) { streak = { day: today, count: streak.day === today - 1 ? streak.count + 1 : 1 }; save('noraStreak', streak); }
+    function tick() {
+        info.textContent = '\ud83d\udd52 ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) +
+            '   \ud83d\udd25 ' + streak.count + ' day streak';
+    }
+    tick(); setInterval(tick, 10000);
+
+    // 6. most played games
+    var plays = load('noraPlays', {});
+    document.addEventListener('click', function (e) {
+        var tile = e.target.closest && e.target.closest('.zone-item');
+        if (!tile || tile.id === 'myDiscordTile') return;
+        var label = tile.querySelector('button'), name = label ? label.textContent.trim() : '';
+        if (!name || name[0] === '[') return;
+        plays[name] = (plays[name] || 0) + 1; save('noraPlays', plays);
+    }, true);
+    panelButton('\ud83c\udfc6 Most Played', function () {
+        var screen = open('Most Played');
+        var top = Object.keys(plays).sort(function (a, b) { return plays[b] - plays[a]; }).slice(0, 10);
+        if (!top.length) make('p', 'Play some games first!', screen);
+        top.forEach(function (name, i) { make('p', (i + 1) + '. ' + name + ' (' + plays[name] + ')', screen); });
+    });
+
+    // 7. snake color
+    var label = make('label', 'Snake color'), color = make('input', '', label);
+    color.type = 'color'; color.value = window.noraSnakeColor = load('noraSnakeColor', '#a855f7');
+    color.oninput = function () { window.noraSnakeColor = color.value; save('noraSnakeColor', color.value); };
+    $('nsFull').before(label);
+
+    // 8. break reminder, off until turned on in settings
+    var breakLabel = make('label', 'Break reminder (30 min)'), check = make('input', '', breakLabel), minutes = 0;
+    check.type = 'checkbox'; check.checked = load('noraBreak', false);
+    check.onchange = function () { minutes = 0; save('noraBreak', check.checked); };
+    $('nsFull').before(breakLabel);
+    setInterval(function () {
+        if (!check.checked || document.hidden || ++minutes < 30) return;
+        minutes = 0;
+        make('p', 'You have been here 30 minutes. Stretch and rest your eyes.', open('Break time'));
+    }, 60000);
+
+    // 9. share button
+    var share = make('button', '\ud83d\udd17 Copy site link');
+    share.onclick = function () {
+        var done = function (text) { share.textContent = text; setTimeout(function () { share.textContent = '\ud83d\udd17 Copy site link'; }, 2000); };
+        if (!navigator.clipboard) return done('Could not copy');
+        navigator.clipboard.writeText(location.href).then(function () { done('Copied!'); }, function () { done('Could not copy'); });
+    };
+    $('nsFull').before(share);
+
+    // 10. what's new pop-up, shown once per update
+    function news() {
+        var screen = open("What's New");
+        ['2048, Memory Match and Reaction Test', 'Gold snowflakes and pause in Frost Snake', 'Random favorite and Most Played',
+         'Clock, visit streak, snake colors, break reminder and share button'].forEach(function (t) { make('p', t, screen); });
+    }
+    panelButton('\ud83d\udcf0 What\'s New', news);
+    if (load('noraNews', 0) !== 1) { save('noraNews', 1); setTimeout(news, 1600); }
+})();
+</script>
+<style>
+.mx-wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:520px; margin:8px auto; }
+.mx-wrap > button { min-width:56px; margin:0 !important; }
+.mx-text { width:min(480px,92vw); height:45vh; padding:10px; font-size:1rem; background:#160a2b; color:#fff; border:1px solid #a855f7; border-radius:12px; }
+.mx-big { font-size:2.4rem; margin:14px; }
+html.mx-large { font-size:120%; }
+.mx-contrast .zone-item, .mx-contrast button, .mx-contrast input, .mx-contrast select { background-color:#000 !important; border:2px solid #fff !important; }
+.mx-square .zone-item { border-radius:0 !important; }
+.mx-roomy .zone-container { gap:40px !important; }
+#mxDim { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; z-index:199999; }
+#mxUp { display:none; position:fixed; right:14px; bottom:14px; z-index:100000; width:48px; height:48px; font-size:1.4rem; }
+.mx-dot { position:fixed; z-index:199998; pointer-events:none; color:#ead9ff; transition:opacity .6s, transform .6s; }
+</style>
+<div id="mxDim"></div>
+<button id="mxUp" title="Back to top">&#8593;</button>
+<script>
+// Nora extras: 20 tools, 10 look settings
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function make(tag, text, parent) { var el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (parent) parent.appendChild(el); return el; }
+    function rand(n) { return Math.floor(Math.random() * n); }
+    function row(s) { var d = make('div', undefined, s); d.className = 'mx-wrap'; return d; }
+    function big(s, text) { var p = make('p', text, s); p.className = 'mx-big'; return p; }
+
+    var box = null, timers = [];
+    function every(f, ms) { timers.push(setInterval(f, ms)); }
+    function later(f, ms) { timers.push(setTimeout(f, ms)); }
+    function stopAll() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; }
+    function close() { stopAll(); if (box) box.remove(); box = null; }
+    function screen(title) {
+        close(); $('gamesPanel').classList.remove('open');
+        box = make('div', undefined, document.body); box.className = 'nx-box';
+        make('button', 'Close', box).onclick = close;
+        make('button', 'Back', box).onclick = hub;
+        make('h2', title, box);
+        return box;
+    }
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    $('snakeClose').addEventListener('click', close);  // the panic key clicks this too
+
+    var tools = {
+        'Unit Converter': function (s) {
+            var input = make('input', undefined, s), pick = make('select', undefined, s), out = big(s, '');
+            input.type = 'number'; input.value = 1;
+            var list = [['miles to km', function (v) { return v * 1.609344; }], ['km to miles', function (v) { return v / 1.609344; }],
+                ['lb to kg', function (v) { return v * 0.45359237; }], ['kg to lb', function (v) { return v / 0.45359237; }],
+                ['\u00b0F to \u00b0C', function (v) { return (v - 32) * 5 / 9; }], ['\u00b0C to \u00b0F', function (v) { return v * 9 / 5 + 32; }],
+                ['inches to cm', function (v) { return v * 2.54; }], ['cm to inches', function (v) { return v / 2.54; }]];
+            list.forEach(function (u, i) { make('option', u[0], pick).value = i; });
+            input.oninput = pick.onchange = function () { out.textContent = +list[pick.value][1](+input.value).toFixed(3); };
+            input.oninput();
+        },
+        'Percent Calculator': function (s) {
+            var a = make('input', undefined, s); make('span', ' % of ', s);
+            var b = make('input', undefined, s), out = big(s, '');
+            a.type = b.type = 'number';
+            a.oninput = b.oninput = function () { out.textContent = a.value && b.value ? +(a.value * b.value / 100).toFixed(4) : ''; };
+        },
+        'Random Number': function (s) {
+            var a = make('input', undefined, s), b = make('input', undefined, s), out;
+            a.type = b.type = 'number'; a.value = 1; b.value = 100;
+            make('button', 'Pick', s).onclick = function () {
+                var lo = Math.ceil(Math.min(+a.value, +b.value)), hi = Math.floor(Math.max(+a.value, +b.value));
+                out.textContent = lo + rand(hi - lo + 1);
+            };
+            out = big(s, '-');
+        },
+        'Name Picker': function (s) {
+            make('p', 'One name per line', s);
+            var t = make('textarea', undefined, s), out; t.className = 'mx-text'; t.style.height = '30vh';
+            make('button', 'Pick one', s).onclick = function () {
+                var list = t.value.split('\n').filter(function (n) { return n.trim(); });
+                out.textContent = list.length ? list[rand(list.length)] : 'Add some names';
+            };
+            out = big(s, '');
+        },
+        'Password Maker': function (s) {
+            var out;
+            make('button', 'Make password', s).onclick = function () {
+                var chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';
+                var n = crypto.getRandomValues(new Uint32Array(16));
+                out.textContent = Array.from(n, function (v) { return chars[v % chars.length]; }).join('');
+            };
+            out = big(s, ''); out.style.cssText = 'word-break:break-all;user-select:all;font-family:monospace';
+        },
+        'Word Counter': function (s) {
+            var t = make('textarea', undefined, s), out = make('p', '0 words, 0 characters', s); t.className = 'mx-text';
+            t.oninput = function () { var w = t.value.trim(); out.textContent = (w ? w.split(/\s+/).length : 0) + ' words, ' + t.value.length + ' characters'; };
+        },
+        'Text Case': function (s) {
+            var t = make('textarea', undefined, s); t.className = 'mx-text'; t.style.height = '30vh';
+            make('button', 'UPPERCASE', s).onclick = function () { t.value = t.value.toUpperCase(); };
+            make('button', 'lowercase', s).onclick = function () { t.value = t.value.toLowerCase(); };
+            make('button', 'Title Case', s).onclick = function () { t.value = t.value.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }); };
+        },
+        'Calendar': function (s) {
+            var now = new Date(), shift = 0, title = make('h3', '', s), grid = make('div', undefined, s);
+            grid.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:360px;margin:8px auto';
+            function draw() {
+                var first = new Date(now.getFullYear(), now.getMonth() + shift, 1);
+                var days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+                title.textContent = first.toLocaleDateString([], { month: 'long', year: 'numeric' });
+                grid.textContent = '';
+                ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(function (d) { make('b', d, grid); });
+                for (var i = 0; i < first.getDay(); i++) make('span', '', grid);
+                for (var d = 1; d <= days; d++) {
+                    var cell = make('span', d, grid);
+                    if (!shift && d === now.getDate()) cell.style.cssText = 'background:#a855f7;border-radius:999px';
+                }
+            }
+            make('button', 'Previous', s).onclick = function () { shift--; draw(); };
+            make('button', 'Next', s).onclick = function () { shift++; draw(); };
+            draw();
+        },
+        'Days Until': function (s) {
+            var input = make('input', undefined, s), out = big(s, 'Pick a date');
+            input.type = 'date'; input.value = load('noraDate', '');
+            input.oninput = function () {
+                save('noraDate', input.value);
+                if (!input.value) { out.textContent = 'Pick a date'; return; }
+                var p = input.value.split('-'), now = new Date();
+                var n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+                out.textContent = n > 0 ? n + ' days to go' : n < 0 ? -n + ' days ago' : "It's today!";
+            };
+            input.oninput();
+        },
+        'Color Picker': function (s) {
+            var input = make('input', undefined, s), out = big(s, '');
+            input.type = 'color'; input.value = '#a855f7';
+            input.oninput = function () {
+                var n = parseInt(input.value.slice(1), 16);
+                out.textContent = input.value + '  |  rgb(' + (n >> 16) + ', ' + (n >> 8 & 255) + ', ' + (n & 255) + ')';
+            };
+            input.oninput();
+        },
+        'Calculator': function (s) {
+            var out = big(s, '0'), r = row(s), text = '';
+            r.style.maxWidth = '260px';
+            ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'].forEach(function (k) {
+                make('button', k, r).onclick = function () {
+                    if (k === 'C') text = '';
+                    else if (k === '=') {
+                        try { if (/^[\d+\-*\/. ]+$/.test(text)) text = String(+Function('return ' + text.replace(/([+\-*\/])-/g, '$1 -'))().toFixed(8) * 1); } catch (e) { text = ''; }
+                    } else text += k;
+                    out.textContent = text || '0';
+                };
+            });
+        },
+        'Stopwatch': function (s) {
+            var out = big(s, '0.0'), total = 0, since = 0;
+            function now() { return total + (since ? Date.now() - since : 0); }
+            make('button', 'Start / Stop', s).onclick = function () { if (since) { total = now(); since = 0; } else since = Date.now(); };
+            make('button', 'Reset', s).onclick = function () { total = 0; since = 0; out.textContent = '0.0'; };
+            every(function () { out.textContent = (now() / 1000).toFixed(1); }, 100);
+        },
+        'Countdown': function (s) {
+            var input = make('input', undefined, s), out;
+            input.type = 'number'; input.value = 5; input.min = 1;
+            make('button', 'Start minutes', s).onclick = function () {
+                stopAll(); var end = Date.now() + Math.max(0, +input.value) * 60000;
+                every(function () {
+                    var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                    out.textContent = left ? Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : "Time's up!";
+                }, 250);
+            };
+            out = big(s, '');
+        },
+        'Notepad': function (s) {
+            var t = make('textarea', undefined, s); t.className = 'mx-text'; t.value = load('noraNote', '');
+            t.oninput = function () { save('noraNote', t.value); };
+        },
+        'To-Do List': function (s) {
+            var form = make('form', undefined, s), input = make('input', undefined, form), list = make('div', undefined, s), todo = load('noraTodo', []);
+            make('button', 'Add', form);
+            function draw() {
+                save('noraTodo', todo); list.textContent = '';
+                todo.forEach(function (t, i) { make('button', t + '  \u2713', row(list)).onclick = function () { todo.splice(i, 1); draw(); }; });
+            }
+            form.onsubmit = function (e) { e.preventDefault(); if (input.value.trim()) todo.push(input.value.trim()); input.value = ''; draw(); };
+            draw();
+        },
+        'Dice Roller': function (s) {
+            var out = big(s, '-');
+            [6, 20].forEach(function (n) { make('button', 'Roll d' + n, s).onclick = function () { out.textContent = 1 + rand(n); }; });
+        },
+        'Coin Flip': function (s) {
+            var out = big(s, '-');
+            make('button', 'Flip', s).onclick = function () { out.textContent = rand(2) ? 'Heads' : 'Tails'; };
+        },
+        'Magic 8 Ball': function (s) {
+            make('p', 'Think of a yes or no question', s);
+            var out = big(s, '\ud83c\udfb1');
+            var a = ['Yes', 'No', 'Maybe', 'Ask again later', 'For sure', 'Not likely', 'Looks good', 'Doubt it'];
+            make('button', 'Shake', s).onclick = function () { out.textContent = a[rand(a.length)]; };
+        },
+        'Tally Counter': function (s) {
+            var n = load('noraTally', 0), out = big(s, n);
+            [['+1', 1], ['-1', -1], ['Reset', 0]].forEach(function (p) {
+                make('button', p[0], s).onclick = function () { n = p[1] ? n + p[1] : 0; out.textContent = n; save('noraTally', n); };
+            });
+        },
+        'Drawing Pad': function (s) {
+            var color = make('input', undefined, s); color.type = 'color'; color.value = '#c77dff';
+            var wipe = make('button', 'Clear', s), c = make('canvas', undefined, s), down = false;
+            c.width = c.height = 400;
+            c.style.cssText = 'display:block;margin:8px auto;width:min(400px,92vw);background:#160a2b;border:2px solid #a855f7;border-radius:12px;touch-action:none';
+            var pen = c.getContext('2d');
+            function at(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 400 / r.width, (e.clientY - r.top) * 400 / r.height]; }
+            c.onpointerdown = function (e) { down = true; c.setPointerCapture(e.pointerId); pen.beginPath(); pen.moveTo.apply(pen, at(e)); };
+            c.onpointermove = function (e) { if (!down) return; pen.strokeStyle = color.value; pen.lineWidth = 5; pen.lineCap = 'round'; pen.lineTo.apply(pen, at(e)); pen.stroke(); };
+            c.onpointerup = c.onpointercancel = function () { down = false; };
+            wipe.onclick = function () { pen.clearRect(0, 0, 400, 400); };
+        }
+    };
+
+    function hub() {
+        var s = screen('Tools');
+        [['Pick a tool', tools]].forEach(function (group) {
+            make('h3', group[0], s);
+            var r = row(s);
+            Object.keys(group[1]).forEach(function (name) { make('button', name, r).onclick = function () { group[1][name](screen(name)); }; });
+        });
+    }
+    var open = make('button', '\ud83e\uddf0 Tools'); open.id = 'mxOpen'; open.onclick = hub;
+    $('gpSearch').before(open);
+
+    // 10 look settings
+    var head = make('h3', 'More options'); $('nsFull').before(head);
+    var looks = [], root = document.documentElement;
+    function setting(text, key, type, start, apply) {
+        var label = make('label', text), input = make(type === 'select' ? 'select' : 'input', undefined, label);
+        if (type === 'select') ['Default', 'Serif', 'Monospace', 'Comic'].forEach(function (n) { make('option', n, input); });
+        else input.type = type;
+        input.id = 'mx_' + key;
+        var prop = type === 'checkbox' ? 'checked' : 'value';
+        input[prop] = load('nora_' + key, start);
+        input.onchange = input.oninput = function () { save('nora_' + key, input[prop]); apply(input[prop]); };
+        apply(input[prop]); $('nsFull').before(label);
+        looks.push(function () { input[prop] = start; save('nora_' + key, start); apply(start); });
+    }
+    function toggle(cls) { return function (on) { root.classList.toggle(cls, on); }; }
+    setting('Big text', 'large', 'checkbox', false, toggle('mx-large'));                    // 1
+    setting('High contrast', 'contrast', 'checkbox', false, toggle('mx-contrast'));         // 2
+    setting('Square game boxes', 'square', 'checkbox', false, toggle('mx-square'));         // 3
+    setting('Extra spacing', 'roomy', 'checkbox', false, toggle('mx-roomy'));               // 4
+    setting('Screen dimmer', 'dim', 'range', 0, function (v) { $('mxDim').style.opacity = v / 160; });  // 5
+    setting('Font', 'font', 'select', 'Default', function (v) {                             // 6
+        document.body.style.fontFamily = { Serif: 'Georgia,serif', Monospace: 'monospace', Comic: '"Comic Sans MS",cursive' }[v] || '';
+    });
+    var trail = false, sparks = false, up = false, slash = true, last = 0;
+    setting('Cursor trail', 'trail', 'checkbox', false, function (v) { trail = v; });       // 7
+    setting('Click sparkles', 'sparks', 'checkbox', false, function (v) { sparks = v; });   // 8
+    function showUp() { $('mxUp').style.display = up && window.scrollY > 300 ? 'block' : 'none'; }
+    setting('Back to top arrow', 'up', 'checkbox', true, function (v) { up = v; showUp(); });  // 9
+    setting('Press / to search', 'slash', 'checkbox', true, function (v) { slash = v; });   // 10
+    window.addEventListener('scroll', showUp);
+    $('mxUp').onclick = function () { window.scrollTo(0, 0); };
+    function dot(x, y, dx, dy) {
+        var d = make('span', '\u2726', document.body); d.className = 'mx-dot';
+        d.style.left = x + 'px'; d.style.top = y + 'px';
+        setTimeout(function () { d.style.opacity = 0; d.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }, 20);
+        setTimeout(function () { d.remove(); }, 650);
+    }
+    document.addEventListener('pointermove', function (e) { if (trail && Date.now() - last > 40) { last = Date.now(); dot(e.clientX, e.clientY, 0, 15); } });
+    document.addEventListener('pointerdown', function (e) {
+        if (sparks) for (var i = 0; i < 8; i++) dot(e.clientX, e.clientY, Math.cos(i * .785) * 35, Math.sin(i * .785) * 35);
+    });
+    window.addEventListener('keydown', function (e) {
+        if (!slash || e.key !== '/' || e.defaultPrevented || box || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        e.preventDefault(); $('searchBar').focus();
+    });
+    $('nsReset').addEventListener('click', function () { looks.forEach(function (f) { f(); }); });
 })();
 </script>
 </body>
