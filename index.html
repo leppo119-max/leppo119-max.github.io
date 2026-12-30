@@ -309,7 +309,6 @@ button:hover { transform: scale(1.05); box-shadow: 0 0 12px #ff4da6; }
         <div class="footer-links">
             <a href="#" onclick="loadDisclaimer(); return false;">CREDITS AND STUFF</a>
             <a href="#" onclick="showContact(); return false;">Contact</a>
-            <a href="#" onclick="loadPrivacy(); return false;">Privacy Policy</a>
             <a href="javascript:saveData()">Export Data</a>
             <a href="#" onclick="document.getElementById('importData').click(); return false;">Import Data</a>
             <input type="file" id="importData" style="display: none;" onchange="loadData(event)">
@@ -482,6 +481,21 @@ hideDiscordTile();
     $('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
     $('gpHoops').onclick = function () { window.open('hoops.html', '_blank'); };
     $('gpSearch').oninput = fill;
+})();
+</script>
+<script>
+// noraContact: replace the Contact popup text
+(function () {
+    var original = window.showContact;
+    window.showContact = function () {
+        if (original) original();
+        document.getElementById('popupTitle').textContent = 'Contact';
+        document.getElementById('popupBody').innerHTML =
+            '<h2>NORA GAMES CONTACT</h2>' +
+            '<p>Made by Zane</p>' +
+            '<p>Discord: <a href="https://discord.gg/yEpu4ADAA" target="_blank" rel="noopener">https://discord.gg/yEpu4ADAA</a></p>' +
+            '<p style="opacity:.7;font-size:.85rem">Built on DAKNUX and GN Math.</p>';
+    };
 })();
 </script>
 </body>
