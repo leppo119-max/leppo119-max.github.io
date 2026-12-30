@@ -364,6 +364,13 @@ hideDiscordTile();
 <button id="noraTab" title="Settings">&#9881;</button>
 <div id="noraPanel">
     <h2>Settings</h2>
+    <div>Themes
+        <button data-theme="#2a0a5e snow">Nora Purple</button>
+        <button data-theme="#0a2a66 snow">Winter</button>
+        <button data-theme="#12032b stars">Galaxy</button>
+        <button data-theme="#3a1a05 leaves">Halloween</button>
+        <button data-theme="#5c0a35 hearts">Valentine</button>
+    </div>
     <label>Site color <input type="color" id="nsColor" value="#2a0a5e"></label>
     <div>
         <button data-color="#2a0a5e">Purple</button>
@@ -391,6 +398,7 @@ hideDiscordTile();
         <input type="url" id="nsBg" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px"></label>
     <div id="nsBgMsg" style="font-size:.8rem"></div>
     <button id="nsBgClear">Remove picture</button>
+    <label>Panic key <button id="nsPanic" style="width:auto;min-width:80px"></button></label>
     <button id="nsFull">Fullscreen</button>
     <button id="nsTop">Back to top</button>
     <button id="nsReset">Reset settings</button>
@@ -457,6 +465,7 @@ hideDiscordTile();
 <div id="gamesPanel">
     <h2>Games</h2>
     <button id="gpClose">Close</button>
+    <button id="gpSnake">&#128013; Play Frost Snake</button>
     <input id="gpSearch" type="text" placeholder="Find a game...">
     <button id="gpRequest">&#128172; Request a game</button>
     <div id="gpRecent"></div>
@@ -747,6 +756,141 @@ hideDiscordTile();
         try { localStorage.removeItem('noraAmount'); localStorage.removeItem('noraSpeed'); } catch (e) {}
         apply('snow');
         try { localStorage.removeItem('noraEffect'); localStorage.removeItem('noraSnow'); } catch (e) {}
+    });
+})();
+</script>
+<script>
+// panic key: closes the game and goes back to the home screen
+(function () {
+    var button = document.getElementById('nsPanic'), key = '`', picking = false;
+    try { key = localStorage.getItem('noraPanic') || '`'; } catch (e) {}
+    function label() { button.textContent = key === ' ' ? 'Space' : key; }
+    function save() { try { localStorage.setItem('noraPanic', key); } catch (e) {} label(); }
+    function home() {
+        var viewer = document.getElementById('zoneViewer');
+        if (document.fullscreenElement) document.exitFullscreen();
+        if (getComputedStyle(viewer).display !== 'none' && window.closeZone) window.closeZone();
+        document.getElementById('snakeClose').click();
+        document.getElementById('gamesPanel').classList.remove('open');
+        document.getElementById('noraPanel').classList.remove('open');
+        window.scrollTo(0, 0);
+    }
+    function press(e) {
+        var pressed = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (picking) {
+            e.preventDefault();
+            picking = false;
+            if (pressed !== 'Escape') key = pressed;
+            save();
+            return;
+        }
+        var t = e.target;
+        if (pressed !== key || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        e.preventDefault();
+        home();
+    }
+    window.addEventListener('keydown', press, true);
+    // keys typed inside a game stay in its frame, so listen there too
+    setInterval(function () {
+        try { document.getElementById('zoneFrame').contentWindow.addEventListener('keydown', press, true); } catch (e) {}
+    }, 500);
+    button.onclick = function () { picking = true; button.textContent = 'Press a key'; };
+    document.getElementById('nsReset').addEventListener('click', function () { picking = false; key = '`'; save(); });
+    label();
+})();
+</script>
+<div id="snakeBox" style="display:none;position:fixed;inset:0;z-index:100002;overflow-y:auto;background:rgba(10,3,25,.95);text-align:center;padding:12px">
+    <h2>Frost Snake</h2>
+    <p id="snakeScore"></p>
+    <canvas id="snakeCanvas" width="400" height="400" style="width:min(400px,90vw,55vh);border:2px solid #a855f7;border-radius:12px;touch-action:none"></canvas>
+    <p>Arrow keys, WASD, swipe or the buttons</p>
+    <div>
+        <button data-dir="0,-1">&#9650;</button><br>
+        <button data-dir="-1,0">&#9664;</button>
+        <button data-dir="0,1">&#9660;</button>
+        <button data-dir="1,0">&#9654;</button>
+    </div>
+    <p><button id="snakeAgain">Play again</button> <button id="snakeClose">Close</button></p>
+</div>
+<script>
+// theme presets: color and effect in one tap
+document.querySelectorAll('[data-theme]').forEach(function (b) {
+    b.onclick = function () {
+        var part = b.dataset.theme.split(' ');
+        var color = document.getElementById('nsColor'), effect = document.getElementById('nsEffect');
+        document.getElementById('nsBgClear').click();
+        color.value = part[0]; color.dispatchEvent(new Event('input'));
+        effect.value = part[1]; effect.dispatchEvent(new Event('change'));
+    };
+});
+</script>
+<script>
+// Frost Snake: eat the snowflakes, don't hit the walls or yourself
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var box = $('snakeBox'), pen = $('snakeCanvas').getContext('2d');
+    var snake, dir, next, food, score, best = 0, timer = null, touch = null;
+    try { best = +localStorage.getItem('noraSnakeBest') || 0; } catch (e) {}
+    function status(extra) { $('snakeScore').textContent = 'Score: ' + score + '  |  Best: ' + best + (extra || ''); }
+    function drop() {
+        do { food = [Math.floor(Math.random() * 20), Math.floor(Math.random() * 20)]; }
+        while (snake.some(function (c) { return c[0] === food[0] && c[1] === food[1]; }));
+    }
+    function draw() {
+        pen.fillStyle = '#160a2b'; pen.fillRect(0, 0, 400, 400);
+        snake.forEach(function (c, i) {
+            pen.fillStyle = i ? '#a855f7' : '#ead9ff';
+            pen.fillRect(c[0] * 20 + 1, c[1] * 20 + 1, 18, 18);
+        });
+        pen.fillStyle = '#fff'; pen.font = '20px sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+        pen.fillText('\u2744', food[0] * 20 + 10, food[1] * 20 + 11);
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function step() {
+        dir = next;
+        var head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+        var eat = head[0] === food[0] && head[1] === food[1];
+        var body = eat ? snake : snake.slice(0, -1);
+        if (head[0] < 0 || head[1] < 0 || head[0] > 19 || head[1] > 19 ||
+            body.some(function (c) { return c[0] === head[0] && c[1] === head[1]; })) {
+            stop(); status('  |  Game over!'); return;
+        }
+        snake = [head].concat(body);
+        if (eat) {
+            score++;
+            if (score > best) { best = score; try { localStorage.setItem('noraSnakeBest', best); } catch (e) {} }
+            drop(); status();
+        }
+        draw();
+    }
+    function start() {
+        stop();
+        snake = [[9, 10], [8, 10], [7, 10]]; dir = next = [1, 0]; score = 0;
+        drop(); draw(); status();
+        timer = setInterval(step, 120);
+    }
+    function turn(x, y) { if (dir && (x !== -dir[0] || y !== -dir[1])) next = [x, y]; }
+    $('gpSnake').onclick = function () { $('gamesPanel').classList.remove('open'); box.style.display = 'block'; this.blur(); start(); };
+    $('snakeClose').onclick = function () { stop(); box.style.display = 'none'; };
+    $('snakeAgain').onclick = function () { this.blur(); start(); };
+    box.querySelectorAll('[data-dir]').forEach(function (b) {
+        b.onclick = function () { var d = b.dataset.dir.split(','); turn(+d[0], +d[1]); };
+    });
+    var keys = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+    window.addEventListener('keydown', function (e) {
+        if (box.style.display === 'none') return;
+        var k = e.key.toLowerCase();
+        if (k === 'escape') $('snakeClose').click();
+        if (keys[k]) { e.preventDefault(); turn(keys[k][0], keys[k][1]); }
+    });
+    var canvas = $('snakeCanvas');
+    canvas.addEventListener('pointerdown', function (e) { touch = [e.clientX, e.clientY]; });
+    canvas.addEventListener('pointerup', function (e) {
+        if (!touch) return;
+        var x = e.clientX - touch[0], y = e.clientY - touch[1];
+        touch = null;
+        if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
+        if (Math.abs(x) > Math.abs(y)) turn(Math.sign(x), 0); else turn(0, Math.sign(y));
     });
 })();
 </script>
