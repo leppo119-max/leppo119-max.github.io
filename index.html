@@ -552,9 +552,90 @@ hideDiscordTile();
     run();
 })();
 </script>
+<style>
+#ytTab { position:fixed; left:0; top:28%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
+#ytBox { display:none; position:fixed; inset:0; z-index:100002; overflow-y:auto; background:#12032b; padding:12px; text-align:center; font-family:sans-serif; }
+#ytBox form { display:flex; gap:8px; max-width:640px; margin:0 auto 12px; }
+#ytBox input { flex:1; min-width:0; padding:10px 14px; }
+#ytBox button { padding:9px 14px; }
+#ytPlayer iframe { width:min(800px,100%); aspect-ratio:16 / 9; border:0; }
+#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; max-width:900px; margin:12px auto; }
+#ytResults button { border-radius:12px !important; }
+#ytResults img { width:100%; border-radius:8px; }
+</style>
+<button id="ytTab" title="YouTube">&#9654;&#65039;</button>
+<div id="ytBox">
+    <p><button id="ytClose">Close</button></p>
+    <h2>YouTube</h2>
+    <form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..."><button>Go</button></form>
+    <p id="ytMsg"></p>
+    <div id="ytPlayer"></div>
+    <div id="ytResults"></div>
+</div>
+<script>
+// YouTube tab, using the no-cookie player
+(function () {
+    // Search needs your own free YouTube Data API key. Paste it between the quotes.
+    var KEY = '';
+    var $ = function (id) { return document.getElementById(id); };
+    function play(id) {
+        var frame = document.createElement('iframe');
+        frame.setAttribute('credentialless', '');  // lets it load alongside coi-serviceworker
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.title = 'YouTube video';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+        $('ytPlayer').replaceChildren(frame);
+        $('ytBox').scrollTop = 0;
+    }
+    function videoId(text) {
+        var m = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
+        return m && m[1];
+    }
+    $('ytForm').onsubmit = function (e) {
+        e.preventDefault();
+        var text = $('ytSearch').value.trim(), id = videoId(text);
+        $('ytMsg').textContent = '';
+        $('ytResults').textContent = '';
+        if (!text) return;
+        if (id) return play(id);
+        if (!KEY) {
+            // no key yet: show the results on YouTube itself
+            var link = document.createElement('a');
+            link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text);
+            link.target = '_blank'; link.rel = 'noopener';
+            link.textContent = 'See results on YouTube';
+            $('ytMsg').replaceChildren(link, document.createTextNode(', then copy a video link and paste it here.'));
+            return;
+        }
+        $('ytMsg').textContent = 'Searching...';
+        fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=strict&maxResults=12&q=' +
+            encodeURIComponent(text) + '&key=' + KEY)
+            .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+            .then(function (data) {
+                $('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
+                data.items.forEach(function (item) {
+                    var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
+                    img.crossOrigin = 'anonymous';
+                    img.src = item.snippet.thumbnails.medium.url;
+                    img.alt = '';
+                    // titles arrive with HTML codes like &amp;
+                    name.textContent = new DOMParser().parseFromString(item.snippet.title, 'text/html').body.textContent;
+                    card.append(img, name);
+                    card.onclick = function () { play(item.id.videoId); };
+                    $('ytResults').appendChild(card);
+                });
+            })
+            .catch(function () { $('ytMsg').textContent = 'Search did not work. Try again later or paste a video link.'; });
+    };
+    $('ytTab').onclick = function () { $('ytBox').style.display = 'block'; };
+    $('ytClose').onclick = function () { $('ytBox').style.display = 'none'; $('ytPlayer').textContent = ''; };
+})();
+</script>
 <script>
 // noraDrag: the settings and games tabs slide up and down along their edge
-['noraTab', 'gamesTab'].forEach(function (id) {
+['noraTab', 'gamesTab', 'ytTab'].forEach(function (id) {
     var el = document.getElementById(id), start = null, moved = false;
     el.style.touchAction = 'none';
     function place(y) {
@@ -771,6 +852,7 @@ hideDiscordTile();
         if (document.fullscreenElement) document.exitFullscreen();
         if (getComputedStyle(viewer).display !== 'none' && window.closeZone) window.closeZone();
         document.getElementById('snakeClose').click();
+        document.getElementById('ytClose').click();
         document.getElementById('gamesPanel').classList.remove('open');
         document.getElementById('noraPanel').classList.remove('open');
         window.scrollTo(0, 0);
