@@ -275,13 +275,50 @@ hr { border-color: #d63384 !important; }
 // Hide the Discord "suggest your games" tile
 function hideDiscordTile() {
     document.querySelectorAll('.zone-item').forEach(function (tile) {
-        if (/suggest your games|\.gg\//i.test(tile.textContent)) {
+        if (tile.id !== 'myDiscordTile' && /suggest your games|\.gg\//i.test(tile.textContent)) {
             tile.style.setProperty('display', 'none', 'important');
         }
     });
 }
 new MutationObserver(hideDiscordTile).observe(document.body, { childList: true, subtree: true });
 hideDiscordTile();
+</script>
+<script>
+// Our Discord box: a copy of a real game box, always first in Featured Zones
+(function () {
+    var link = 'https://discord.gg/yEpu4ADAA';
+
+    function addTile() {
+        var box = document.getElementById('featuredZones');
+        if (!box) return;
+        var mine = document.getElementById('myDiscordTile');
+        if (mine && box.firstElementChild === mine) return;
+        if (!mine) {
+            // Prefer the old Discord box (for its picture), else any game box
+            var all = Array.from(document.querySelectorAll('.zone-item'));
+            var source = all.find(function (t) { return /suggest your games/i.test(t.textContent); }) || all[0];
+            if (!source) return;
+            mine = source.cloneNode(true);
+            mine.id = 'myDiscordTile';
+            mine.removeAttribute('onclick');
+            mine.style.removeProperty('display');
+            mine.style.cursor = 'pointer';
+            mine.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
+            var img = mine.querySelector('img');
+            if (img && img.dataset.src) img.src = img.dataset.src;
+            var label = mine.querySelector('button');
+            if (label) label.textContent = 'JOIN OUR DISCORD';
+            mine.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(link, '_blank', 'noopener');
+            }, true);
+        }
+        box.prepend(mine);
+    }
+    new MutationObserver(addTile).observe(document.body, { childList: true, subtree: true });
+    addTile();
+})();
 </script>
 </body>
 </html>
