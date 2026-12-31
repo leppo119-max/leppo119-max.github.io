@@ -2104,6 +2104,55 @@ $('noraDock').addEventListener('click', close);
 $('snakeClose').addEventListener('click', close);
 })();
 </script>
+<style id="noraFix">
+html:root:root { background:var(--neo-bg, #000) !important; }
+html:root:root #gamesPanel, html:root:root #noraPanel, html:root:root #ytBox, html:root:root .nx-box, html:root:root #ndChat,
+html:root:root #neoGames, html:root:root #neoBar { background:var(--neo-bg, #000) !important; }
+html:root.neo-pic::before { display:block; }
+html:root.neo-pic #noraPanel, html:root.neo-pic #gamesPanel { background:rgba(0,0,0,.8) !important; }
+.nora-flake { display:block !important; }
+#neoHero, #neoGames { font-family:inherit; }
+/* look settings, applied to the new home and games pages */
+.nf-noclock #neoTime, .nf-noclock #neoDate, .nf-nohello #neoHello { display:none; }
+.nf-logo #neoTime { animation:nfHue 4s linear infinite; }
+.nf-pulse #neoTime { animation:nfPulse 1.6s ease-in-out infinite; }
+.nf-gray #neoHero, .nf-gray #neoGrid { filter:grayscale(1); }
+html:root:root.mx-square #neoGrid button { border-radius:0 !important; }
+html:root:root.nf-circle #neoGrid button { border-radius:50% !important; }
+html:root:root.mx-contrast button, html:root:root.mx-contrast input, html:root:root.mx-contrast select { background-color:#000 !important; border:2px solid #fff !important; }
+.mx-roomy #neoGrid { gap:30px; }
+.nf-nonames #neoGrid span { display:none; }
+.nf-rainbow #neoGrid button { animation:nfHue 6s linear infinite; }
+.nf-dashed #neoGrid button { border:2px dashed #888 !important; }
+#neoGrid button { transition:transform .15s; }
+#neoGrid button:hover { transform:scale(1.04); }
+html:root.nf-tilt #neoGrid button:hover { transform:rotate(4deg) scale(1.05); }
+.nora-nofx #neoGrid button { transition:none; transform:none !important; }
+.nora-nofeat #neoGrid button.big { grid-column:auto; grid-row:auto; }
+</style>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var root = document.documentElement;
+function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function colour(c) { if (c) root.style.setProperty('--neo-bg', c); else root.style.removeProperty('--neo-bg'); write('noraNeoBg', c); }
+function sync() {
+root.classList.toggle('neo-pic', !!read('noraBg'));
+var size = +$('nsSize').value / 100 * ($('nf_small') && $('nf_small').checked ? 0.7 : 1);
+$('neoGrid').style.gridTemplateColumns = 'repeat(auto-fill, minmax(' + Math.round(120 * size) + 'px, 1fr))';
+$('neoGrid').style.gridAutoRows = Math.round(126 * size) + 'px';
+}
+colour(read('noraNeoBg'));
+$('nsColor').addEventListener('input', function () { colour(this.value); });
+document.querySelectorAll('[data-color]').forEach(function (b) { b.addEventListener('click', function () { colour(b.dataset.color); }); });
+document.querySelectorAll('[data-theme]').forEach(function (b) { b.addEventListener('click', function () { colour(b.dataset.theme.split(' ')[0]); }); });
+$('nsReset').addEventListener('click', function () { colour(''); setTimeout(sync, 0); });
+['input', 'change', 'click'].forEach(function (type) { $('noraPanel').addEventListener(type, function () { setTimeout(sync, 0); }); });
+setInterval(sync, 1000); // a background picture finishes loading a moment later
+sync();
+})();
+</script>
 </body>
 </html>
 
