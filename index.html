@@ -2161,6 +2161,19 @@ html:root:root body #noraPanel button[data-theme^="#12032b"] { background:linear
 html:root:root body #noraPanel button[data-theme^="#3a1a05"] { background:linear-gradient(180deg, #0f0705, #3b1a0a 55%, #9a4a12) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
 html:root:root body #noraPanel button[data-theme^="#5c0a35"] { background:linear-gradient(160deg, #22050f, #5a1027 55%, #9c3450) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
 </style>
+<style id="noraStreakHome">
+#neoForm { display:none; }
+#neoStreak { padding:12px 30px; border-radius:999px; font-size:1.3rem; font-weight:bold; color:#fff; background:linear-gradient(90deg,#7c2d9e,#c2410c); box-shadow:0 0 18px rgba(255,140,0,.55); }
+</style>
+<script>
+(function () {
+var days = 1, badge = document.createElement('div');
+try { days = JSON.parse(localStorage.getItem('noraStreak')).count || 1; } catch (e) {}
+badge.id = 'neoStreak';
+badge.textContent = '\ud83d\udd25 ' + days + ' day streak';
+document.getElementById('neoForm').after(badge);
+})();
+</script>
 </body>
 </html>
 
