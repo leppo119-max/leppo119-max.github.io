@@ -2195,6 +2195,20 @@ b.style.setProperty('--h', hue);
 new MutationObserver(paint).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<style id="noraDiscordHome">
+html:root:root body #noraDock [data-s="chat"] { display:none !important; }
+html:root:root body #neoDiscord { display:flex; align-items:center; gap:10px; padding:10px 20px; font-weight:bold; border:0 !important; border-radius:10px !important; background:#000 !important; box-shadow:0 0 18px #00d8e8; }
+#neoDiscord svg { width:18px; height:18px; fill:#fff; }
+</style>
+<script>
+(function () {
+var b = document.createElement('button');
+b.id = 'neoDiscord';
+b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4v-4H4z"/></svg>Join Our Discord';
+b.onclick = function () { window.open('https://discord.gg/UCeYRVYJr', '_blank', 'noopener'); };
+document.getElementById('neoTiles').after(b);
+})();
+</script>
 </body>
 </html>
 
