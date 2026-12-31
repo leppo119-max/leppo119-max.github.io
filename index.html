@@ -2136,7 +2136,8 @@ var $ = function (id) { return document.getElementById(id); };
 var root = document.documentElement;
 function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function colour(c) { if (c) root.style.setProperty('--neo-bg', c); else root.style.removeProperty('--neo-bg'); write('noraNeoBg', c); }
+var looks = {'#2a0a5e': 'linear-gradient(160deg, #0b0620, #24104a 55%, #4a2373)', '#0a2a66': 'linear-gradient(180deg, #0a1a2f, #1f4466 60%, #5d86a3)', '#12032b': 'linear-gradient(150deg, #02030a, #0d1230 50%, #2b1b45)', '#3a1a05': 'linear-gradient(180deg, #0f0705, #3b1a0a 55%, #9a4a12)', '#5c0a35': 'linear-gradient(160deg, #22050f, #5a1027 55%, #9c3450)'};
+function colour(c) { if (c) root.style.setProperty('--neo-bg', looks[c] || c); else root.style.removeProperty('--neo-bg'); write('noraNeoBg', c); }
 function sync() {
 root.classList.toggle('neo-pic', !!read('noraBg'));
 var size = +$('nsSize').value / 100 * ($('nf_small') && $('nf_small').checked ? 0.7 : 1);
@@ -2153,6 +2154,13 @@ setInterval(sync, 1000); // a background picture finishes loading a moment later
 sync();
 })();
 </script>
+<style id="noraSwatch">
+html:root:root body #noraPanel button[data-theme^="#2a0a5e"] { background:linear-gradient(160deg, #0b0620, #24104a 55%, #4a2373) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
+html:root:root body #noraPanel button[data-theme^="#0a2a66"] { background:linear-gradient(180deg, #0a1a2f, #1f4466 60%, #5d86a3) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
+html:root:root body #noraPanel button[data-theme^="#12032b"] { background:linear-gradient(150deg, #02030a, #0d1230 50%, #2b1b45) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
+html:root:root body #noraPanel button[data-theme^="#3a1a05"] { background:linear-gradient(180deg, #0f0705, #3b1a0a 55%, #9a4a12) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
+html:root:root body #noraPanel button[data-theme^="#5c0a35"] { background:linear-gradient(160deg, #22050f, #5a1027 55%, #9c3450) !important; border-color:rgba(255,255,255,.25) !important; text-shadow:0 1px 3px #000; }
+</style>
 </body>
 </html>
 
