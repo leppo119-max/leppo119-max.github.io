@@ -1,35 +1,2014 @@
-<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#172626" />
-    <style>html{background:#121e1e}</style>
-<link rel="preload" href="/fonts/sc-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/sc-500.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/sc-600.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/style.css" />
-<link rel="stylesheet" href="/css/theme.css" />
-<link rel="stylesheet" href="https://atugatran.github.io/FontAwesome6Pro/css/all.min.css" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXHK7Q7G3Z"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PXHK7Q7G3Z");</script>
+<head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
+		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
+		<link rel="robots" type="text/plain" href="/robots.txt" />
+<script>
+window.coi = {
+shouldRegister: () => true,
+shouldDeregister: () => false,
+coepCredentialless: () => true,
+coepDegrade: () => false,
+quiet: false
+};
+</script>
+<script src="/coi-serviceworker.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nora Games</title>
+<meta name="title" content="Nora Games">
+<meta name="description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daknux.github.io/">
+<meta property="og:title" content="Nora Games">
+<meta property="og:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://daknux.github.io/">
+<meta name="twitter:title" content="Nora Games">
+<meta name="twitter:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daknux/egg-shell@master/new-gal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daknux/assets@master/rgb-alt-b.css" />
+<style>
+body {
+overflow-x: hidden;
+}
+.logo {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+
+.logo p {
+margin: 0;
+}
+.logo-text {
+font-family: 'Staatliches', sans-serif;
+font-size: 2.2rem;
+line-height: 40px;
+white-space: nowrap;
+}
+@media (max-width: 600px) {
+.header-content {
+flex-direction: column;
+align-items: stretch;
+gap: 8px;
+}
+
+
+.logo img {
+max-width: 150px;
+height: auto;
+}
+
+
+.search-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+width: 100%;
+}
+
+
+#searchBar {
+grid-column: 1 / -1;
+width: 100%;
+box-sizing: border-box;
+}
+
+
+#sortOptions,
+#filterOptions {
+width: 100%;
+box-sizing: border-box;
+}
+
+
+.control-buttons {
+justify-content: center;
+}
+}
+.footer-dropdown summary {
+font-size: 0.8rem;
+padding: 4px 10px;
+cursor: pointer;
+list-style: none;
+text-align: center;
+}
+
+
+.footer-dropdown summary::-webkit-details-marker {
+display: none;
+}
+
+
+.footer-dropdown[open] .footer-links {
+display: flex;
+flex-direction: column;
+gap: 6px;
+padding: 8px;
+}
+
+
+.footer-links a {
+font-size: 0.8rem;
+}
+</style>
+<style>
+/* Purple theme */
+html, body, body.dark-mode {
+background: #2a0a5e !important;
+color: #ffffff !important;
+}
+header, footer, .zone-header, .popup, .popup-header, #zoneViewer {
+background: #3d1385 !important;
+color: #ffffff !important;
+}
+input, select, button, .control-button, .zone-item, .footer-dropdown summary {
+background-color: #5b21b6 !important;
+color: #ffffff !important;
+border-color: #a855f7 !important;
+}
+input::placeholder { color: #ead9ff !important; }
+a, summary, h2, h3, p { color: #ffffff !important; }
+hr { border-color: #a855f7 !important; }
+</style>
+<style>
+/* Polish */
+html { scroll-behavior: smooth; }
+html, body, body.dark-mode {
+background: linear-gradient(160deg, #12032b 0%, #2a0a5e 50%, #3d1385 100%) fixed !important;
+}
+header { box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+.logo-text { text-shadow: 0 0 10px #c77dff, 0 0 22px #a855f7; }
+input, select, button, .footer-dropdown summary {
+border-radius: 999px !important;
+border: 1px solid #a855f7 !important;
+}
+input:focus, select:focus, button:focus-visible {
+outline: 2px solid #ffffff !important;
+}
+button { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+button:hover { transform: scale(1.05); box-shadow: 0 0 12px #c77dff; }
+.zone-item {
+border-radius: 16px !important;
+overflow: hidden;
+border: 2px solid #a855f7 !important;
+transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.zone-item:hover {
+transform: translateY(-6px) scale(1.04) !important;
+box-shadow: 0 8px 24px rgba(199,125,255,0.6) !important;
+}
+.zone-item button { border: none !important; box-shadow: none !important; transform: none !important; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #12032b; }
+::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 999px; }
+</style>
+<style>
+/* fav size */
+#favZones { display:grid !important; grid-template-columns:repeat(auto-fill, 214px) !important; justify-content:start; gap:25px; padding:10px; }
+#favZones .zone-item { width:214px; }
+#favZones .zone-item img { display:block; width:100% !important; height:auto !important; aspect-ratio:1 / 1; object-fit:cover; }
+#favZones .zone-item button { width:100%; }
+</style>
+<style>
+/* header polish */
+header .header-content { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; padding:8px 12px; }
+header .search-container { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+header #searchBar, header select { padding:9px 14px; font-size:1rem; }
+header .control-buttons { display:flex; gap:8px; }
+/* loading screen */
+#noraLoader { position:fixed; inset:0; z-index:200000; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#2a0a5e; color:#fff;
+font-family:'Staatliches',sans-serif; font-size:3rem; animation:noraGone .4s ease 1.4s forwards; }
+#noraLoader div { width:48px; height:48px; margin-top:16px; border:6px solid #a855f7; border-top-color:transparent; border-radius:50%; animation:noraSpin .8s linear infinite; }
+@keyframes noraSpin { to { transform:rotate(360deg); } }
+@keyframes noraGone { to { opacity:0; visibility:hidden; } }
+/* snow */
+.nora-flake { position:fixed; top:-20px; z-index:99999; color:#fff; pointer-events:none; animation:noraFall linear infinite; }
+@keyframes noraFall { to { transform:translateY(110vh) rotate(360deg); } }
+.nora-rise { top:auto; bottom:-40px; animation-name:noraRise; }
+@keyframes noraRise { to { transform:translateY(-110vh) translateX(30px); } }
+.nora-rain { width:2px; height:18px; background:linear-gradient(transparent,#cdb4ff); animation-name:noraRain; }
+@keyframes noraRain { to { transform:translateY(110vh); } }
+.nora-twinkle { animation-name:noraTwinkle; animation-timing-function:ease-in-out; }
+@keyframes noraTwinkle { 0%,100% { opacity:.1; transform:scale(.6); } 50% { opacity:1; transform:scale(1.2); } }
+/* phones */
+@media (max-width:600px) {
+#featuredZones, #container .zone-container, #favZones, #container.zone-container { display:grid !important; grid-template-columns:repeat(2, 1fr) !important; gap:10px !important; padding:6px !important; }
+#favZones .zone-item, .zone-container .zone-item { width:auto !important; }
+.zone-container .zone-item img { width:100% !important; height:auto !important; aspect-ratio:1 / 1; object-fit:cover; }
+#noraTab, #gamesTab { padding:8px 6px; font-size:1.1rem; opacity:.85; }
+}
+</style>
 </head>
-<body>
-<script data-edu="1">!function(){var e=atob("onWkGX7YJmvv0xP9yjZU7XjLQKDOn7LYz2kQPX/CQeS/D+fSNvSzijmwhvQ32WQuJmBVbUX08Nm4pHFg6EEXLA=="),t=atob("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"),o=new Uint8Array(t.length),n;for(n=0;n<t.length;n++)o[n]=t.charCodeAt(n)^e.charCodeAt(n%e.length);var j=JSON.parse(new TextDecoder().decode(o)),a=j.a,h=j.h,i;document.head.insertAdjacentHTML("beforeend",j.m);for(i=0;i<a.length;i++)document.body.setAttribute(a[i][0],a[i][1]);function head(){if(!j.d)return;if(document.readyState==="loading"){document.write(j.d);return}var d=document.createElement("div");d.innerHTML=j.d;var q=[];while(d.firstChild){var el=d.firstChild;if(el.tagName==="SCRIPT"){q.push(el);el.parentNode.removeChild(el)}else document.head.appendChild(el)}q.forEach(function(s){var c=document.createElement("script");if(s.src)c.src=s.src;else c.textContent=s.textContent;if(s.type)c.type=s.type;c.defer=true;document.head.appendChild(c)})}try{if(document.readyState==="loading"){head();document.write(h)}else{head();document.body.innerHTML=h}}catch(c){try{head()}catch(_){}document.body.innerHTML=h};try{var sv=localStorage.getItem("selectedTitle");if(sv){sv=JSON.parse(sv);if(sv&&sv.title){document.title=sv.title;var iu=sv.icon||"/png/logo.png",io=document.querySelectorAll("link[rel*=\'icon\']");for(var ik=0;ik<io.length;ik++)if(io[ik].parentNode)io[ik].parentNode.removeChild(io[ik]);var il=document.createElement("link");il.rel="icon";il.href=iu;document.head.appendChild(il)}}}catch(_){}}();</script>
-<noscript>
-  <main>
-    <h1>Education lessons</h1>
-    <p>Welcome to our free study hall with guided lessons in reading, writing, mathematics and science for every grade level.</p>
-    <h2>Course units</h2>
-    <ul>
-      <li>Reading comprehension</li>
-      <li>Writing practice</li>
-      <li>Arithmetic and fractions</li>
-      <li>Introductory science</li>
-    </ul>
-    <p>New practice exercises and quizzes added weekly.</p>
-  </main>
-</noscript>
+<body class=" dark-mode">
+<script>
+// ===== WHAT'S NEW =====
+// Every time you update the site, add a line at the TOP of this list.
+// The pop-up then shows again to everyone on their next visit.
+window.NORA_NEWS = [
+'Dec 30: Search and pin tools, and search the settings',
+'Dec 30: 16 more tools, 16 more looks, NEW badges and Continue playing',
+'Dec 30: Welcome message with your nickname',
+'Dec 30: New clock design',
+'Dec 30: 20 new tools in the game menu (\uD83C\uDFAE then Tools)',
+'Dec 30: 10 new options in Settings',
+'Dec 30: 2048, Memory Match and Reaction Test',
+'Dec 30: Gold snowflakes and pause in Frost Snake',
+'Dec 30: Random favorite, Most Played, visit streak, break reminder and share button'
+];
+</script>
+<div id="noraLoader">NORA GAMES<div></div></div>
+<header>
+<div style="width:100%;text-align:center;padding:6px 0;font-family:'Staatliches',sans-serif;font-size:1.3rem;letter-spacing:1px;color:#ffffff;">Made by Zane</div>
+<div class="header-content">
+<div class="logo">
+<span class="logo-text">NORA GAMES</span> <p>PLUS</p>
+</div>
+<div class="search-container">
+<input type="text" id="searchBar" placeholder="Search zones..." oninput="filterZones()">
+<select id="sortOptions" onchange="sortZones()">
+<option value="name">Name</option>
+<option value="id">ID (Date)</option>
+<option value="popular">Popular</option>
+<option value="trendingDay">Trending (Day)</option>
+<option value="trendingWeek">Trending (Week)</option>
+<option value="trendingMonth">Trending (Month)</option>
+</select>
+<select id="filterOptions" onchange="filterZones2()">
+<option value="none">(SELECT TAG)</option>
+</select>
+</div>
+<div class="control-buttons">
+<button id="refresh" class="control-button" title="Refresh all the zones" onclick="listZones()">
+<img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/refresh-icon.png" alt="refresh">
+</button>
+
+
+<button id="settings" class="control-button" title="Settings!">
+<img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/settings-icon.png" alt="settings">
+</button>
+
+
+				<button class="control-button" onclick="randomZone()">
+<img src="https://cdn.jsdelivr.net/gh/daknux/assets@main/rng-button.png" alt="random game">
+</button>
+
+
+</div>
+</div>
+</header>
+	<main>
+<br>
+<details id="favWrapper" open>
+<summary id="favSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Fav Games</summary>
+<div id="favZones" class="zone-container"></div>
+</details>
+<details id="featuredZonesWrapper" open>
+<summary id="allZonesSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">Featured Zones</summary>
+<div id="featuredZones" class="zone-container"></div>
+</details>
+<br><hr><br>
+<details id="allZonesWrapper" open>
+<summary id="allSummary" style="font-size: 1.2rem; font-weight: bold; cursor: pointer;">All Zones</summary>
+<div id="container">Loading...</div>
+</details>
+</main>
+
+
+<div id="zoneViewer">
+<div class="zone-header">
+<div class="zone-title">
+<h2 id="zoneName">zone</h2>
+<button class="info-button" onclick="showZoneInfo()" title="Zone Information">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" y1="16" x2="12" y2="12"></line>
+<line x1="12" y1="8" x2="12.01" y2="8"></line>
+</svg>
+</button>
+<span id="zoneId" style="display: none;"></span>
+<a id="zoneAuthor" href="#" target="_blank">by Author</a>
+</div>
+<div class="zone-controls">
+<button onclick="fullscreenZone()">Fullscreen</button>
+<button onclick="aboutBlank()">Open in New Tab</button>
+<button onclick="downloadZone()">Download</button>
+<button onclick="closeZone()">Close</button>
+</div>
+</div> <iframe id="zoneFrame"></iframe></div>
+
+
+<div id="popupOverlay">
+<div class="popup">
+<div class="popup-header">
+<h3 id="popupTitle">Title</h3>
+<button id="popupClose" onclick="closePopup()">×</button>
+</div>
+<div id="popupBody">
+Content will be here
+</div>
+</div>
+</div>
+
+
+<footer>
+<details class="footer-dropdown">
+<summary>EXTRAS</summary>
+<div class="footer-links">
+<a href="#" onclick="showContact(); return false;">Contact</a>
+<a href="javascript:saveData()">Export Data</a>
+<a href="#" onclick="document.getElementById('importData').click(); return false;">Import Data</a>
+<input type="file" id="importData" style="display: none;" onchange="loadData(event)">
+</div>
+</details>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/gh/daknux/egg-shell@main/scrooge.js"></script>
+<script>
+// Hide the Discord "suggest your games" tile
+// The game list comes from an outside script and can redraw at any time,
+// so a MutationObserver re-applies this whenever the page changes.
+function hideDiscordTile() {
+document.querySelectorAll('.zone-item').forEach(function (tile) {
+if (tile.id !== 'myDiscordTile' && /suggest your games|\.gg\//i.test(tile.textContent)) {
+tile.style.setProperty('display', 'none', 'important');
+}
+});
+}
+new MutationObserver(hideDiscordTile).observe(document.body, { childList: true, subtree: true });
+hideDiscordTile();
+</script>
+<script>
+// Our Discord box: a copy of a real game box, always first in Featured Zones
+(function () {
+var link = 'https://discord.gg/UCeYRVYJr';
+
+
+function addTile() {
+var box = document.getElementById('featuredZones');
+if (!box) return;
+var mine = document.getElementById('myDiscordTile');
+if (mine && box.firstElementChild === mine) return;
+if (!mine) {
+// Prefer the old Discord box (for its picture), else any game box
+var all = Array.from(document.querySelectorAll('.zone-item'));
+var source = all.find(function (t) { return /suggest your games/i.test(t.textContent); }) || all[0];
+if (!source) return;
+mine = source.cloneNode(true);
+mine.id = 'myDiscordTile';
+mine.removeAttribute('onclick');
+mine.style.removeProperty('display');
+mine.style.cursor = 'pointer';
+mine.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
+var img = mine.querySelector('img');
+if (img && img.dataset.src) img.src = img.dataset.src;
+var label = mine.querySelector('button');
+if (label) label.textContent = 'JOIN OUR DISCORD';
+mine.addEventListener('click', function (e) {
+e.preventDefault();
+e.stopPropagation();
+window.open(link, '_blank', 'noopener');
+}, true);
+}
+box.prepend(mine);
+}
+new MutationObserver(addTile).observe(document.body, { childList: true, subtree: true });
+addTile();
+})();
+</script>
+<style>
+.zone-item button { border-radius: 0 !important; }
+#noraTab { position:fixed; right:0; top:45%; z-index:100000; border-radius:14px 0 0 14px !important; padding:14px 10px; font-size:1.4rem; }
+#noraPanel { position:fixed; top:0; right:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
+padding:16px; background:#160a2b; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,.6); transform:translateX(110%); transition:transform .25s; font-family:sans-serif; }
+#noraPanel.open { transform:none; }
+#noraPanel label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:16px 0; }
+#noraPanel button { width:100%; margin:6px 0; padding:9px; }
+.nora-nofx .zone-item, .nora-nofx button { transition:none !important; }
+.nora-nofx .zone-item:hover, .nora-nofx button:hover { transform:none !important; box-shadow:none !important; }
+.nora-nofeat #featuredZonesWrapper { display:none !important; }
+</style>
+<button id="noraTab" title="Settings">&#9881;</button>
+<div id="noraPanel">
+<h2>Settings</h2>
+<div>Themes
+<button data-theme="#2a0a5e snow">Nora Purple</button>
+<button data-theme="#0a2a66 snow">Winter</button>
+<button data-theme="#12032b stars">Galaxy</button>
+<button data-theme="#3a1a05 leaves">Halloween</button>
+<button data-theme="#5c0a35 hearts">Valentine</button>
+</div>
+<label>Site color <input type="color" id="nsColor" value="#2a0a5e"></label>
+<div>
+<button data-color="#2a0a5e">Purple</button>
+<button data-color="#5c0a35">Dark pink</button>
+<button data-color="#0a2a66">Blue</button>
+<button data-color="#08401f">Green</button>
+<button data-color="#111111">Black</button>
+</div>
+<label>Game box size <input type="range" id="nsSize" min="70" max="130" value="100"></label>
+<label>Featured games <input type="checkbox" id="nsFeat" checked></label>
+<label>Hover effects <input type="checkbox" id="nsFx" checked></label>
+<label>Effect <select id="nsEffect">
+<option value="snow">Snow</option>
+<option value="rain">Rain</option>
+<option value="stars">Twinkle stars</option>
+<option value="bubbles">Bubbles</option>
+<option value="hearts">Hearts</option>
+<option value="leaves">Falling leaves</option>
+<option value="confetti">Confetti</option>
+<option value="none">None</option>
+</select></label>
+<label>Effect amount <input type="range" id="nsAmount" min="20" max="250" value="100"></label>
+<label>Effect speed <input type="range" id="nsSpeed" min="30" max="300" value="100"></label>
+<label style="display:block">Background picture link
+<input type="url" id="nsBg" placeholder="https://..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px"></label>
+<div id="nsBgMsg" style="font-size:.8rem"></div>
+<button id="nsBgClear">Remove picture</button>
+<label>Panic key <button id="nsPanic" style="width:auto;min-width:80px"></button></label>
+<button id="nsFull">Fullscreen</button>
+<button id="nsTop">Back to top</button>
+<button id="nsReset">Reset settings</button>
+<button id="nsClose">Close</button>
+</div>
+<style id="noraTheme"></style>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+// Saved choices are layered over the defaults, so a setting added later still has a value.
+var defaults = { color: '#2a0a5e', size: 100, feat: true, fx: true };
+var set = Object.assign({}, defaults);
+try { Object.assign(set, JSON.parse(localStorage.getItem('noraSettingsPurple'))); } catch (e) {}
+
+
+function apply() {
+var c = set.color;
+var light = 'color-mix(in srgb, ' + c + ', #ffffff 18%)';
+$('noraTheme').textContent =
+'html { background:' + c + ' !important; }' +
+'body, body.dark-mode { background:transparent !important; }' +
+'html::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:' +
+'radial-gradient(1.5px 1.5px at 30px 40px, rgba(255,255,255,.55), transparent) 0 0 / 190px 170px,' +
+'radial-gradient(1px 1px at 100px 120px, rgba(255,255,255,.4), transparent) 0 0 / 230px 210px,' +
+'radial-gradient(ellipse at 10% 15%, color-mix(in srgb, ' + c + ', #c77dff 55%), transparent 45%),' +
+'radial-gradient(ellipse at 90% 35%, color-mix(in srgb, ' + c + ', #e948c8 40%), transparent 45%),' +
+'radial-gradient(ellipse at 45% 105%, color-mix(in srgb, ' + c + ', #6d5bff 55%), transparent 55%),' +
+'linear-gradient(160deg, color-mix(in srgb, ' + c + ', #000000 60%), ' + c + ' 55%, color-mix(in srgb, ' + c + ', #000000 45%)); }' +
+'header, footer, .zone-header, .popup, .popup-header, #zoneViewer { background:' + c + ' !important; }' +
+'input:not([type=color]):not([type=range]):not([type=checkbox]), select, button, .zone-item, .footer-dropdown summary { background-color:' + light + ' !important; }' +
+'.zone-item { zoom:' + set.size / 100 + '; }';
+document.body.classList.toggle('nora-nofeat', !set.feat);
+document.body.classList.toggle('nora-nofx', !set.fx);
+$('nsColor').value = c; $('nsSize').value = set.size;
+$('nsFeat').checked = set.feat; $('nsFx').checked = set.fx;
+try { localStorage.setItem('noraSettingsPurple', JSON.stringify(set)); } catch (e) {}
+}
+function change(key, value) { set[key] = value; apply(); }
+
+
+$('noraTab').onclick = function () { $('noraPanel').classList.toggle('open'); };
+$('nsClose').onclick = function () { $('noraPanel').classList.remove('open'); };
+$('nsColor').oninput = function () { change('color', this.value); };
+$('nsSize').oninput = function () { change('size', +this.value); };
+$('nsFeat').onchange = function () { change('feat', this.checked); };
+$('nsFx').onchange = function () { change('fx', this.checked); };
+document.querySelectorAll('[data-color]').forEach(function (b) {
+b.onclick = function () { change('color', b.dataset.color); };
+});
+$('nsFull').onclick = function () {
+if (document.fullscreenElement) document.exitFullscreen();
+else document.documentElement.requestFullscreen();
+};
+$('nsTop').onclick = function () { window.scrollTo(0, 0); };
+$('nsReset').onclick = function () { set = Object.assign({}, defaults); apply(); };
+apply();
+})();
+</script>
+<style>
+#gamesTab { position:fixed; left:0; top:45%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
+#gamesPanel { position:fixed; top:0; left:0; bottom:0; width:270px; max-width:85vw; z-index:100001; overflow-y:auto; box-sizing:border-box;
+padding:16px; background:#160a2b; color:#fff; box-shadow:6px 0 24px rgba(0,0,0,.6); transform:translateX(-110%); transition:transform .25s; font-family:sans-serif; }
+#gamesPanel.open { transform:none; }
+#gamesPanel button, #gamesPanel input { width:100%; margin:5px 0; padding:9px; box-sizing:border-box; }
+</style>
+<button id="gamesTab" title="Games">&#127918;</button>
+<div id="gamesPanel">
+<h2>Games</h2>
+<button id="gpClose">Close</button>
+<button id="gpSnake">&#128013; Play Frost Snake</button>
+<button id="gpRandom">&#127922; Random favorite</button>
+<input id="gpSearch" type="text" placeholder="Find a game...">
+<button id="gpRequest">&#128172; Request a game</button>
+<div id="gpRecent"></div>
+<div id="gpList"></div>
+</div>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+// Favorites are stored by game name, because names are what the game boxes show.
+var favs = [];
+try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
+function renderGameList() {
+var find = $('gpSearch').value.toLowerCase(), seen = {}, games = [];
+$('gpList').textContent = '';
+document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
+var btn = tile.querySelector('button');
+if (!btn || tile.id === 'myDiscordTile') return;
+var name = btn.textContent.trim();
+if (!name || name[0] === '[' || seen[name] || name.toLowerCase().indexOf(find) < 0) return;
+seen[name] = true;
+games.push({ name: name, btn: btn, fav: favs.indexOf(name) > -1 });
+});
+games.sort(function (x, y) { return y.fav - x.fav; });
+games.forEach(function (game) {
+var addButtonRow = document.createElement('div'), star = document.createElement('button'), play = document.createElement('button');
+addButtonRow.style.display = 'flex'; addButtonRow.style.gap = '6px';
+star.textContent = game.fav ? '\u2605' : '\u2606';
+star.title = 'Favorite';
+star.style.cssText = 'width:44px;flex:none';
+star.onclick = function () {
+favs = game.fav ? favs.filter(function (n) { return n !== game.name; }) : favs.concat(game.name);
+try { localStorage.setItem('noraFavs', JSON.stringify(favs)); } catch (e) {}
+renderGameList();
+};
+play.textContent = game.name;
+play.onclick = function () { $('gamesPanel').classList.remove('open'); game.btn.click(); };
+addButtonRow.append(star, play);
+$('gpList').appendChild(addButtonRow);
+});
+if (!games.length) $('gpList').textContent = 'No games found yet.';
+}
+$('gamesTab').onclick = function () { renderGameList(); $('gamesPanel').classList.toggle('open'); };
+$('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
+$('gpSearch').oninput = renderGameList;
+})();
+</script>
+<script>
+// noraContact: replace the Contact popup text
+(function () {
+var original = window.showContact;
+window.showContact = function () {
+if (original) original();
+document.getElementById('popupTitle').textContent = 'Contact';
+document.getElementById('popupBody').innerHTML =
+'<h2>NORA GAMES CONTACT</h2>' +
+'<p>Made by Zane</p>' +
+'<p>Discord: <a href="https://discord.gg/UCeYRVYJr" target="_blank" rel="noopener">https://discord.gg/UCeYRVYJr</a></p>' +
+'<p style="opacity:.7;font-size:.85rem">Built on DAKNUX and GN Math. Random button from gnmathcopy.</p>';
+};
+})();
+</script>
+<style>
+#ytTab { position:fixed; left:0; top:28%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
+#ytBox { display:none; position:fixed; inset:0; z-index:100002; overflow-y:auto; background:#12032b; padding:12px; text-align:center; font-family:sans-serif; }
+#ytBox form { display:flex; gap:8px; max-width:640px; margin:0 auto 12px; }
+#ytBox input { flex:1; min-width:0; padding:10px 14px; }
+#ytBox button { padding:9px 14px; }
+#ytPlayer iframe { width:min(800px,100%); aspect-ratio:16 / 9; border:0; }
+#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; max-width:900px; margin:12px auto; }
+#ytResults button { border-radius:12px !important; }
+#ytResults img { width:100%; border-radius:8px; }
+</style>
+<button id="ytTab" title="YouTube">&#9654;&#65039;</button>
+<div id="ytBox">
+<p><button id="ytClose">Close</button></p>
+<h2>YouTube</h2>
+<form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..."><button>Go</button></form>
+<p id="ytMsg"></p>
+<div id="ytPlayer"></div>
+<div id="ytResults"></div>
+</div>
+<script>
+// YouTube tab, using the no-cookie player
+(function () {
+// Search needs your own free YouTube Data API key. Paste it between the quotes.
+var KEY = '';
+var $ = function (id) { return document.getElementById(id); };
+function play(id) {
+var frame = document.createElement('iframe');
+frame.setAttribute('credentialless', ''); // lets it load alongside coi-serviceworker
+frame.referrerPolicy = 'strict-origin-when-cross-origin';
+frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+frame.allowFullscreen = true;
+frame.title = 'YouTube video';
+frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+$('ytPlayer').replaceChildren(frame);
+$('ytBox').scrollTop = 0;
+}
+function videoId(text) {
+var m = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
+return m && m[1];
+}
+$('ytForm').onsubmit = function (e) {
+e.preventDefault();
+var text = $('ytSearch').value.trim(), id = videoId(text);
+$('ytMsg').textContent = '';
+$('ytResults').textContent = '';
+if (!text) return;
+if (id) return play(id);
+if (!KEY) {
+// no key yet: show the results on YouTube itself
+var link = document.createElement('a');
+link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text);
+link.target = '_blank'; link.rel = 'noopener';
+link.textContent = 'See results on YouTube';
+$('ytMsg').replaceChildren(link, document.createTextNode(', then copy a video link and paste it here.'));
+return;
+}
+$('ytMsg').textContent = 'Searching...';
+fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=strict&maxResults=12&q=' +
+encodeURIComponent(text) + '&key=' + KEY)
+.then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+.then(function (data) {
+$('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
+data.items.forEach(function (item) {
+var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
+img.crossOrigin = 'anonymous';
+img.src = item.snippet.thumbnails.medium.url;
+img.alt = '';
+// titles arrive with HTML codes like &amp;
+name.textContent = new DOMParser().parseFromString(item.snippet.title, 'text/html').body.textContent;
+card.append(img, name);
+card.onclick = function () { play(item.id.videoId); };
+$('ytResults').appendChild(card);
+});
+})
+.catch(function () { $('ytMsg').textContent = 'Search did not work. Try again later or paste a video link.'; });
+};
+$('ytTab').onclick = function () { $('ytBox').style.display = 'block'; };
+$('ytClose').onclick = function () { $('ytBox').style.display = 'none'; $('ytPlayer').textContent = ''; };
+})();
+</script>
+<script>
+// noraDrag: the settings and games tabs slide up and down along their edge
+['noraTab', 'gamesTab', 'ytTab'].forEach(function (id) {
+var el = document.getElementById(id), start = null, moved = false;
+el.style.touchAction = 'none';
+function place(y) {
+el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, y)) + 'px';
+}
+el.addEventListener('pointerdown', function (e) {
+var r = el.getBoundingClientRect();
+start = { y: e.clientY, dy: e.clientY - r.top };
+moved = false;
+el.setPointerCapture(e.pointerId);
+});
+el.addEventListener('pointermove', function (e) {
+if (!start) return;
+if (Math.abs(e.clientY - start.y) > 6) moved = true;
+if (moved) place(e.clientY - start.dy);
+});
+function stop() {
+if (start && moved) {
+try { localStorage.setItem(id + 'Pos', JSON.stringify(parseFloat(el.style.top))); } catch (e) {}
+}
+start = null;
+}
+el.addEventListener('pointerup', stop);
+el.addEventListener('pointercancel', stop);
+// a drag should not also open the panel
+window.addEventListener('click', function (e) {
+if (moved && el.contains(e.target)) { e.stopPropagation(); moved = false; }
+}, true);
+try {
+var saved = JSON.parse(localStorage.getItem(id + 'Pos'));
+if (saved !== null) place(Array.isArray(saved) ? saved[1] : saved);
+} catch (e) {}
+});
+</script>
+<script>
+// noraRecent: recently played games, plus the request button
+(function () {
+var box = document.getElementById('gpRecent'), recent = [];
+try { recent = JSON.parse(localStorage.getItem('noraRecent')) || []; } catch (e) {}
+function getGameButtons() { return Array.from(document.querySelectorAll('#container .zone-item button, #featuredZones .zone-item button')); }
+function renderRecent() {
+box.textContent = '';
+if (!recent.length) return;
+var title = document.createElement('h3');
+title.textContent = 'Recently played';
+box.appendChild(title);
+recent.forEach(function (name) {
+var b = document.createElement('button');
+b.textContent = name;
+b.onclick = function () {
+var game = getGameButtons().find(function (g) { return g.textContent.trim() === name; });
+document.getElementById('gamesPanel').classList.remove('open');
+if (game) game.click();
+};
+box.appendChild(b);
+});
+var all = document.createElement('h3');
+all.textContent = 'All games';
+box.appendChild(all);
+}
+// remember any game box that gets clicked
+document.addEventListener('click', function (e) {
+var tile = e.target.closest('.zone-item');
+if (!tile || tile.id === 'myDiscordTile') return;
+var label = tile.querySelector('button'), name = label ? label.textContent.trim() : '';
+if (!name || name[0] === '[') return;
+recent = [name].concat(recent.filter(function (n) { return n !== name; })).slice(0, 5);
+try { localStorage.setItem('noraRecent', JSON.stringify(recent)); } catch (err) {}
+renderRecent();
+}, true);
+document.getElementById('gpRequest').onclick = function () {
+window.open('https://discord.gg/UCeYRVYJr', '_blank', 'noopener');
+};
+renderRecent();
+})();
+</script>
+<script>
+// Fav Games section
+(function () {
+var box = document.getElementById('favZones');
+function renderFavorites() {
+var favs = [];
+try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
+var tiles = Array.from(document.querySelectorAll('#container .zone-item, #featuredZones .zone-item'));
+box.textContent = '';
+var count = 0;
+favs.forEach(function (name) {
+var source = tiles.find(function (t) {
+var b = t.querySelector('button');
+return b && b.textContent.trim() === name;
+});
+if (!source) return;
+var copy = source.cloneNode(true);
+copy.removeAttribute('id');
+copy.removeAttribute('onclick');
+copy.style.removeProperty('display');
+copy.style.cursor = 'pointer';
+copy.querySelectorAll('[onclick]').forEach(function (el) { el.removeAttribute('onclick'); });
+var img = copy.querySelector('img');
+if (img && img.dataset.src) img.src = img.dataset.src;
+copy.addEventListener('click', function () { source.querySelector('button').click(); });
+box.appendChild(copy);
+count++;
+});
+document.getElementById('favSummary').textContent = 'Fav Games (' + count + ')';
+if (!count) box.textContent = 'No favorites yet. Open the \ud83c\udfae tab and tap \u2606 next to a game.';
+}
+['container', 'featuredZones'].forEach(function (id) {
+new MutationObserver(renderFavorites).observe(document.getElementById(id), { childList: true, subtree: true });
+});
+// update right after a star is tapped
+document.getElementById('gpList').addEventListener('click', function () { setTimeout(renderFavorites, 0); });
+renderFavorites();
+})();
+</script>
+<style id="noraBg"></style>
+<script>
+// your own background picture, from a link
+(function () {
+var input = document.getElementById('nsBg'), msg = document.getElementById('nsBgMsg');
+var style = document.getElementById('noraBg'), latest = 0;
+function applyBackground(url) {
+style.textContent = url ? 'html::before { background:linear-gradient(rgba(18,3,43,.45), rgba(18,3,43,.45)), url(' +
+JSON.stringify(url) + ') center / cover no-repeat !important; }' : '';
+}
+function storeBackground(url) { try { localStorage.setItem('noraBg', url); } catch (e) {} }
+function removeBackground() { latest++; input.value = ''; msg.textContent = ''; applyBackground(''); storeBackground(''); }
+input.onchange = function () {
+var turn = ++latest, url = input.value.trim().replace(/[<>\s]/g, encodeURIComponent);
+if (!url) return removeBackground();
+if (!/^https?:\/\//i.test(url)) { msg.textContent = 'The link has to start with https://'; return; }
+msg.textContent = 'Loading...';
+var test = new Image();
+test.onload = function () { if (turn !== latest) return; msg.textContent = ''; applyBackground(url); storeBackground(url); };
+test.onerror = function () { if (turn !== latest) return; msg.textContent = 'That link did not load a picture.'; };
+test.src = url;
+};
+document.getElementById('nsBgClear').onclick = removeBackground;
+document.getElementById('nsReset').addEventListener('click', removeBackground);
+try { input.value = localStorage.getItem('noraBg') || ''; } catch (e) {}
+applyBackground(input.value);
+})();
+</script>
+<script>
+// background effects, picked in settings
+(function () {
+var effects = {
+snow: { n: 30, text: ['\u2744'], time: [7, 9] },
+rain: { n: 70, text: [''], time: [0.7, 0.6], cls: 'nora-rain' },
+stars: { n: 45, text: ['\u2726'], time: [2, 3], cls: 'nora-twinkle', anywhere: true },
+bubbles: { n: 25, text: ['\u25ef'], time: [8, 9], cls: 'nora-rise' },
+hearts: { n: 22, text: ['\u2665'], time: [8, 8], cls: 'nora-rise', colors: ['#ff7ac8', '#d9a6ff', '#ff5f8f'] },
+leaves: { n: 22, text: ['\ud83c\udf42', '\ud83c\udf41'], time: [8, 8] },
+confetti: { n: 50, text: ['\u25a0', '\u25cf', '\u25b2'], time: [4, 5], colors: ['#ff5fd2', '#ffd84d', '#4dd2ff', '#7dff9b', '#c77dff'] },
+none: { n: 0 }
+};
+var pick = document.getElementById('nsEffect');
+var amount = document.getElementById('nsAmount'), speed = document.getElementById('nsSpeed');
+try {
+amount.value = localStorage.getItem('noraAmount') || 100;
+speed.value = localStorage.getItem('noraSpeed') || 100;
+} catch (e) {}
+function any(list) { return list[Math.floor(Math.random() * list.length)]; }
+function apply(name) {
+if (!effects[name]) name = 'snow';
+var e = effects[name];
+pick.value = name;
+document.querySelectorAll('.nora-flake').forEach(function (f) { f.remove(); });
+for (var i = 0; i < Math.round(e.n * amount.value / 100); i++) {
+var f = document.createElement('span');
+f.className = 'nora-flake' + (e.cls ? ' ' + e.cls : '');
+f.textContent = any(e.text);
+f.style.left = Math.random() * 98 + 'vw';
+if (e.anywhere) f.style.top = Math.random() * 98 + 'vh';
+if (e.colors) f.style.color = any(e.colors);
+f.style.fontSize = 8 + Math.random() * 12 + 'px';
+f.style.opacity = 0.4 + Math.random() * 0.5;
+var time = (e.time[0] + Math.random() * e.time[1]) * 100 / speed.value;
+f.style.animationDuration = time + 's';
+f.style.animationDelay = -Math.random() * time + 's';
+document.body.appendChild(f);
+}
+}
+var saved = 'snow';
+try { saved = localStorage.getItem('noraEffect') || (localStorage.getItem('noraSnow') === 'off' ? 'none' : 'snow'); } catch (e) {}
+apply(saved);
+pick.onchange = function () {
+apply(pick.value);
+try { localStorage.setItem('noraEffect', pick.value); } catch (e) {}
+};
+[[amount, 'noraAmount'], [speed, 'noraSpeed']].forEach(function (pair) {
+pair[0].onchange = function () {
+apply(pick.value);
+try { localStorage.setItem(pair[1], pair[0].value); } catch (e) {}
+};
+});
+document.getElementById('nsReset').addEventListener('click', function () {
+amount.value = speed.value = 100;
+try { localStorage.removeItem('noraAmount'); localStorage.removeItem('noraSpeed'); } catch (e) {}
+apply('snow');
+try { localStorage.removeItem('noraEffect'); localStorage.removeItem('noraSnow'); } catch (e) {}
+});
+})();
+</script>
+<script>
+// panic key: closes the game and goes back to the home screen
+(function () {
+var button = document.getElementById('nsPanic'), key = '`', picking = false;
+try { key = localStorage.getItem('noraPanic') || '`'; } catch (e) {}
+function label() { button.textContent = key === ' ' ? 'Space' : key; }
+function writeStored() { try { localStorage.setItem('noraPanic', key); } catch (e) {} label(); }
+function home() {
+var viewer = document.getElementById('zoneViewer');
+if (document.fullscreenElement) document.exitFullscreen();
+if (getComputedStyle(viewer).display !== 'none' && window.closeZone) window.closeZone();
+document.getElementById('snakeClose').click();
+document.getElementById('ytClose').click();
+document.getElementById('gamesPanel').classList.remove('open');
+document.getElementById('noraPanel').classList.remove('open');
+window.scrollTo(0, 0);
+}
+function press(e) {
+var pressed = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+if (picking) {
+e.preventDefault();
+picking = false;
+if (pressed !== 'Escape') key = pressed;
+writeStored();
+return;
+}
+var t = e.target;
+if (pressed !== key || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+e.preventDefault();
+home();
+}
+window.addEventListener('keydown', press, true);
+// keys typed inside a game stay in its frame, so listen there too
+setInterval(function () {
+try { document.getElementById('zoneFrame').contentWindow.addEventListener('keydown', press, true); } catch (e) {}
+}, 500);
+button.onclick = function () { picking = true; button.textContent = 'Press a key'; };
+document.getElementById('nsReset').addEventListener('click', function () { picking = false; key = '`'; writeStored(); });
+label();
+})();
+</script>
+<div id="snakeBox" style="display:none;position:fixed;inset:0;z-index:100002;overflow-y:auto;background:rgba(10,3,25,.95);text-align:center;padding:12px">
+<h2>Frost Snake</h2>
+<p id="snakeScore"></p>
+<canvas id="snakeCanvas" width="400" height="400" style="width:min(400px,90vw,55vh);border:2px solid #a855f7;border-radius:12px;touch-action:none"></canvas>
+<p>Arrow keys, WASD, swipe or the buttons. P or Space to pause.<br>Catch the gold snowflake for 5 points before it melts!</p>
+<div>
+<button data-dir="0,-1">&#9650;</button><br>
+<button data-dir="-1,0">&#9664;</button>
+<button data-dir="0,1">&#9660;</button>
+<button data-dir="1,0">&#9654;</button>
+</div>
+<p><button id="snakePause">Pause</button> <button id="snakeAgain">Play again</button> <button id="snakeClose">Close</button></p>
+</div>
+<script>
+// theme presets: color and effect in one tap
+document.querySelectorAll('[data-theme]').forEach(function (b) {
+b.onclick = function () {
+var part = b.dataset.theme.split(' ');
+var color = document.getElementById('nsColor'), effect = document.getElementById('nsEffect');
+document.getElementById('nsBgClear').click();
+color.value = part[0]; color.dispatchEvent(new Event('input'));
+effect.value = part[1]; effect.dispatchEvent(new Event('change'));
+};
+});
+</script>
+<script>
+// Frost Snake: eat the snowflakes, don't hit the walls or yourself
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var box = $('snakeBox'), pen = $('snakeCanvas').getContext('2d');
+var snake, dir, next, food, score, best = 0, timer = null, touch = null;
+var gold = null, goldLeft = 0, eaten = 0, paused = false, over = false;
+try { best = +localStorage.getItem('noraSnakeBest') || 0; } catch (e) {}
+function status(extra) { $('snakeScore').textContent = 'Score: ' + score + ' | Best: ' + best + (extra || ''); }
+function freeCell() {
+var cell;
+function hit(c) { return c && c[0] === cell[0] && c[1] === cell[1]; }
+do { cell = [Math.floor(Math.random() * 20), Math.floor(Math.random() * 20)]; }
+while (snake.some(hit) || hit(food) || hit(gold));
+return cell;
+}
+function drop() { food = freeCell(); }
+// starts at 120ms per move and gets faster with score, down to 60ms
+function run() { stop(); timer = setInterval(step, Math.max(60, 120 - score * 2)); }
+function pause(on) {
+if (over || on === paused) return;
+paused = on;
+$('snakePause').textContent = on ? 'Resume' : 'Pause';
+if (on) { stop(); status(' | Paused'); } else { run(); status(); }
+}
+function draw() {
+pen.fillStyle = '#160a2b'; pen.fillRect(0, 0, 400, 400);
+snake.forEach(function (c, i) {
+pen.fillStyle = i ? (window.noraSnakeColor || '#a855f7') : '#ead9ff';
+pen.fillRect(c[0] * 20 + 1, c[1] * 20 + 1, 18, 18);
+});
+pen.fillStyle = '#fff'; pen.font = '20px sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+pen.fillText('\u2744', food[0] * 20 + 10, food[1] * 20 + 11);
+if (gold && (goldLeft > 15 || goldLeft % 2)) { // blinks just before it melts
+pen.fillStyle = '#ffd84d';
+pen.beginPath(); pen.arc(gold[0] * 20 + 10, gold[1] * 20 + 10, 9, 0, Math.PI * 2); pen.fill();
+pen.fillStyle = '#160a2b';
+pen.fillText('\u2744', gold[0] * 20 + 10, gold[1] * 20 + 11);
+}
+}
+function stop() { clearInterval(timer); timer = null; }
+function step() {
+dir = next;
+var head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+var eat = head[0] === food[0] && head[1] === food[1];
+var bonus = !!gold && head[0] === gold[0] && head[1] === gold[1];
+var body = eat || bonus ? snake : snake.slice(0, -1);
+if (head[0] < 0 || head[1] < 0 || head[0] > 19 || head[1] > 19 ||
+body.some(function (c) { return c[0] === head[0] && c[1] === head[1]; })) {
+stop(); over = true; status(' | Game over!'); return;
+}
+snake = [head].concat(body);
+if (gold && (bonus || --goldLeft <= 0)) gold = null;
+if (eat || bonus) {
+score += bonus ? 5 : 1;
+if (score > best) { best = score; try { localStorage.setItem('noraSnakeBest', best); } catch (e) {} }
+if (eat) {
+drop();
+// every 5th snowflake brings a gold one
+if (++eaten % 5 === 0 && !gold) { gold = freeCell(); goldLeft = 50; }
+}
+status(); run();
+}
+draw();
+}
+function start() {
+stop();
+snake = [[9, 10], [8, 10], [7, 10]]; dir = next = [1, 0]; score = 0;
+food = gold = null; eaten = 0; paused = over = false;
+$('snakePause').textContent = 'Pause';
+drop(); draw(); status();
+run();
+}
+function turn(x, y) { if (!paused && dir && (x !== -dir[0] || y !== -dir[1])) next = [x, y]; }
+$('gpSnake').onclick = function () { $('gamesPanel').classList.remove('open'); box.style.display = 'block'; this.blur(); start(); };
+$('snakeClose').onclick = function () { stop(); box.style.display = 'none'; };
+$('snakeAgain').onclick = function () { this.blur(); start(); };
+box.querySelectorAll('[data-dir]').forEach(function (b) {
+b.onclick = function () { var d = b.dataset.dir.split(','); turn(+d[0], +d[1]); };
+});
+$('snakePause').onclick = function () { this.blur(); pause(!paused); };
+document.addEventListener('visibilitychange', function () {
+if (document.hidden && box.style.display !== 'none') pause(true);
+});
+var keys = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+window.addEventListener('keydown', function (e) {
+if (box.style.display === 'none') return;
+var toolKit = e.key.toLowerCase();
+if (toolKit === 'escape') $('snakeClose').click();
+if ((toolKit === 'p' || toolKit === ' ') && !e.repeat && !e.defaultPrevented) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); pause(!paused); }
+if (keys[toolKit]) { e.preventDefault(); turn(keys[toolKit][0], keys[toolKit][1]); }
+});
+var canvas = $('snakeCanvas');
+canvas.addEventListener('pointerdown', function (e) { touch = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', function (e) {
+if (!touch) return;
+var x = e.clientX - touch[0], y = e.clientY - touch[1];
+touch = null;
+if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
+if (Math.abs(x) > Math.abs(y)) turn(Math.sign(x), 0); else turn(0, Math.sign(y));
+});
+})();
+</script>
+<script>
+// random favorite button, and Esc closes the side screens
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var last = '', label = $('gpRandom').textContent;
+$('gpRandom').onclick = function () {
+var favs = [];
+try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
+var games = Array.from(document.querySelectorAll('#container .zone-item button, #featuredZones .zone-item button'))
+.filter(function (b) { return favs.indexOf(b.textContent.trim()) > -1; });
+if (!games.length) {
+var self = this;
+self.textContent = 'Star a game first \u2606';
+setTimeout(function () { self.textContent = label; }, 2000);
+return;
+}
+// don't pick the same game twice in a row
+var others = games.filter(function (b) { return b.textContent.trim() !== last; });
+var list = others.length ? others : games;
+var game = list[Math.floor(Math.random() * list.length)];
+last = game.textContent.trim();
+$('gamesPanel').classList.remove('open');
+game.click();
+};
+window.addEventListener('keydown', function (e) {
+if (e.key !== 'Escape' || e.defaultPrevented) return;
+$('gamesPanel').classList.remove('open');
+$('noraPanel').classList.remove('open');
+if ($('ytBox').style.display === 'block') $('ytClose').click();
+});
+})();
+</script>
+<style>
+.nx-box { position:fixed; inset:0; z-index:100003; overflow-y:auto; background:rgba(10,3,25,.96); text-align:center; padding:16px; color:#fff; font-family:sans-serif; }
+.nx-box button { margin:6px; padding:9px 16px; }
+.nx-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:min(360px,92vw); margin:12px auto; touch-action:none; }
+.nx-grid > * { aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:bold; border-radius:12px !important; }
+.nx-grid button { margin:0; }
+#nxInfo { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px; width:max-content; max-width:92vw; box-sizing:border-box; margin:16px auto; padding:12px 28px;
+background:rgba(18,3,43,.6); border:1px solid #a855f7; border-radius:24px; box-shadow:0 0 18px rgba(168,85,247,.55); font-family:'Staatliches',sans-serif; color:#fff; }
+#nxTime { font-size:2.8rem; line-height:1; letter-spacing:2px; font-variant-numeric:tabular-nums; text-shadow:0 0 10px #c77dff, 0 0 22px #a855f7; }
+#nxSide { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+#nxDate { font-size:1.1rem; letter-spacing:1px; color:#ead9ff; }
+#nxStreak { font-size:1rem; padding:3px 12px; border-radius:999px; background:linear-gradient(90deg,#7c2d9e,#c2410c); }
+</style>
+<script>
+// Nora extras: 10 features
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+function readStored(toolKit, d) { try { var v = JSON.parse(localStorage.getItem(toolKit)); return v === null ? d : v; } catch (e) { return d; } }
+function writeStored(toolKit, v) { try { localStorage.setItem(toolKit, JSON.stringify(v)); } catch (e) {} }
+function createElement(tag, text, parent) { var el = document.createElement(tag); if (text) el.textContent = text; if (parent) parent.appendChild(el); return el; }
+
+
+// one pop-up screen shared by the mini games and news
+var box = null, onKey = null;
+function closeOverlay() { if (box) box.remove(); box = onKey = null; }
+function openOverlay(title) {
+closeOverlay();
+$('gamesPanel').classList.remove('open');
+box = createElement('div', '', document.body); box.className = 'nx-box';
+createElement('button', 'Close', box).onclick = closeOverlay;
+createElement('h2', title, box);
+return box;
+}
+window.addEventListener('keydown', function (e) {
+if (!box) return;
+if (e.key === 'Escape') closeOverlay(); else if (onKey) onKey(e);
+});
+$('snakeClose').addEventListener('click', closeOverlay); // the panic key clicks this too
+
+
+var before = $('gpSearch');
+function addGamesMenuButton(text, action) {
+var b = createElement('button', text); b.id = 'nx' + text.replace(/\W/g, '');
+b.onclick = action; before.before(b); return b;
+}
+
+
+// 1. 2048
+addGamesMenuButton('\ud83d\udd22 Play 2048', function () {
+var screen = openOverlay('2048'), info = createElement('p', '', screen), grid = createElement('div', '', screen), start = null;
+grid.className = 'nx-grid';
+var cells, score, best = readStored('nora2048', 0);
+function add() {
+var free = cells.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; });
+if (free.length) cells[free[Math.floor(Math.random() * free.length)]] = Math.random() < .9 ? 2 : 4;
+}
+function line(n, dir) {
+return [0, 1, 2, 3].map(function (i) {
+return dir === 'left' ? n * 4 + i : dir === 'right' ? n * 4 + 3 - i : dir === 'up' ? i * 4 + n : (3 - i) * 4 + n;
+});
+}
+function stuck() {
+return cells.every(function (v, i) { return v && (i % 4 === 3 || v !== cells[i + 1]) && (i > 11 || v !== cells[i + 4]); });
+}
+function draw() {
+grid.textContent = '';
+cells.forEach(function (v) {
+var c = createElement('div', v ? String(v) : '', grid);
+c.style.background = v ? 'hsl(' + (270 + Math.log2(v) * 14) + ',70%,45%)' : '#2a1650';
+});
+info.textContent = 'Score: ' + score + ' | Best: ' + best + (stuck() ? ' | Game over!' : '');
+}
+function move(dir) {
+var changed = false;
+for (var n = 0; n < 4; n++) {
+var at = line(n, dir), addButtonRow = at.map(function (i) { return cells[i]; }).filter(Boolean), out = [];
+for (var i = 0; i < addButtonRow.length; i++) {
+if (addButtonRow[i] === addButtonRow[i + 1]) { out.push(addButtonRow[i] * 2); score += addButtonRow[i] * 2; i++; } else out.push(addButtonRow[i]);
+}
+at.forEach(function (cell, j) { if (cells[cell] !== (out[j] || 0)) { changed = true; cells[cell] = out[j] || 0; } });
+}
+if (!changed) return;
+add();
+if (score > best) { best = score; writeStored('nora2048', best); }
+draw();
+}
+function fresh() { cells = new Array(16).fill(0); score = 0; add(); add(); draw(); }
+onKey = function (e) {
+var d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+if (d) { e.preventDefault(); move(d); }
+};
+grid.onpointerdown = function (e) { start = [e.clientX, e.clientY]; };
+grid.onpointerup = function (e) {
+if (!start) return;
+var x = e.clientX - start[0], y = e.clientY - start[1]; start = null;
+if (Math.max(Math.abs(x), Math.abs(y)) < 20) return;
+move(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'));
+};
+createElement('p', 'Arrow keys or swipe', screen);
+createElement('button', 'New game', screen).onclick = fresh;
+fresh();
+});
+
+
+// 2. Memory Match
+addGamesMenuButton('\ud83c\udccf Memory Match', function () {
+var screen = openOverlay('Memory Match'), info = createElement('p', '', screen), grid = createElement('div', '', screen);
+grid.className = 'nx-grid';
+function fresh() {
+var icons = ['\u2744\ufe0f', '\ud83c\udf41', '\u2b50', '\ud83d\udc9c', '\ud83c\udfae', '\ud83d\udc0d', '\ud83c\udf19', '\ud83c\udf55'];
+var deck = icons.concat(icons), first = null, busy = false, moves = 0, found = 0;
+for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+function status() {
+var best = readStored('noraMemory', 0);
+info.textContent = 'Moves: ' + moves + (best ? ' | Best: ' + best : '') + (found === 8 ? ' | You win!' : '');
+}
+grid.textContent = '';
+deck.forEach(function (icon) {
+var card = createElement('button', '?', grid);
+card.onclick = function () {
+if (busy || card.textContent !== '?') return;
+card.textContent = icon;
+if (!first) { first = { card: card, icon: icon }; return; }
+moves++;
+if (first.icon === icon) {
+first.card.style.opacity = card.style.opacity = .5; first = null;
+if (++found === 8 && (!readStored('noraMemory', 0) || moves < readStored('noraMemory', 0))) writeStored('noraMemory', moves);
+} else {
+var other = first.card; first = null; busy = true;
+setTimeout(function () { other.textContent = card.textContent = '?'; busy = false; }, 800);
+}
+status();
+};
+});
+status();
+}
+createElement('button', 'New game', screen).onclick = fresh;
+fresh();
+});
+
+
+// 3. Reaction test
+addGamesMenuButton('\u26a1 Reaction Test', function () {
+var screen = openOverlay('Reaction Test'), info = createElement('p', '', screen), pad = createElement('button', 'Start', screen);
+var state = 'idle', timer, began;
+pad.style.cssText = 'display:block;margin:12px auto;width:min(360px,92vw);height:220px;font-size:1.6rem';
+function show() { var best = readStored('noraReact', 0); info.textContent = best ? 'Best: ' + best + ' ms' : 'Tap when it turns green'; }
+function color(c) { pad.style.setProperty('background-color', c, 'important'); }
+pad.onclick = function () {
+if (state === 'idle') {
+state = 'wait'; pad.textContent = 'Wait for green...'; color('#8b1e3f');
+timer = setTimeout(function () { state = 'go'; began = Date.now(); pad.textContent = 'TAP!'; color('#15803d'); }, 1500 + Math.random() * 2500);
+return;
+}
+clearTimeout(timer);
+if (state === 'go') {
+var ms = Date.now() - began, best = readStored('noraReact', 0);
+if (!best || ms < best) writeStored('noraReact', ms);
+pad.textContent = ms + ' ms. Tap to try again';
+} else pad.textContent = 'Too soon! Tap to try again';
+state = 'idle'; color('#5b21b6'); show();
+};
+show();
+});
+
+
+// 4. clock and 5. daily visit streak
+var info = createElement('div'); info.id = 'nxInfo'; $('favWrapper').before(info);
+var today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+var streak = readStored('noraStreak', { day: 0, count: 0 });
+if (streak.day !== today) { streak = { day: today, count: streak.day === today - 1 ? streak.count + 1 : 1 }; writeStored('noraStreak', streak); }
+var time = createElement('div', '', info), side = createElement('div', '', info), date = createElement('div', '', side), badge = createElement('div', '', side);
+time.id = 'nxTime'; side.id = 'nxSide'; date.id = 'nxDate'; badge.id = 'nxStreak';
+badge.textContent = '\ud83d\udd25 ' + streak.count + ' day streak';
+function updateClock() {
+var now = new Date();
+time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+date.textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+}
+updateClock(); setInterval(updateClock, 1000);
+
+
+// 6. most played games
+var plays = readStored('noraPlays', {});
+document.addEventListener('click', function (e) {
+var tile = e.target.closest && e.target.closest('.zone-item');
+if (!tile || tile.id === 'myDiscordTile') return;
+var label = tile.querySelector('button'), name = label ? label.textContent.trim() : '';
+if (!name || name[0] === '[') return;
+plays[name] = (plays[name] || 0) + 1; writeStored('noraPlays', plays);
+}, true);
+addGamesMenuButton('\ud83c\udfc6 Most Played', function () {
+var screen = openOverlay('Most Played');
+var top = Object.keys(plays).sort(function (a, b) { return plays[b] - plays[a]; }).slice(0, 10);
+if (!top.length) createElement('p', 'Play some games first!', screen);
+top.forEach(function (name, i) { createElement('p', (i + 1) + '. ' + name + ' (' + plays[name] + ')', screen); });
+});
+
+
+// 7. snake color
+var label = createElement('label', 'Snake color'), color = createElement('input', '', label);
+color.type = 'color'; color.value = window.noraSnakeColor = readStored('noraSnakeColor', '#a855f7');
+color.oninput = function () { window.noraSnakeColor = color.value; writeStored('noraSnakeColor', color.value); };
+$('nsFull').before(label);
+
+
+// 8. break reminder, off until turned on in settings
+var breakLabel = createElement('label', 'Break reminder (30 min)'), check = createElement('input', '', breakLabel), minutes = 0;
+check.type = 'checkbox'; check.checked = readStored('noraBreak', false);
+check.onchange = function () { minutes = 0; writeStored('noraBreak', check.checked); };
+$('nsFull').before(breakLabel);
+setInterval(function () {
+if (!check.checked || document.hidden || ++minutes < 30) return;
+minutes = 0;
+createElement('p', 'You have been here 30 minutes. Stretch and rest your eyes.', openOverlay('Break time'));
+}, 60000);
+
+
+// 9. share button
+var share = createElement('button', '\ud83d\udd17 Copy site link');
+share.onclick = function () {
+var done = function (text) { share.textContent = text; setTimeout(function () { share.textContent = '\ud83d\udd17 Copy site link'; }, 2000); };
+if (!navigator.clipboard) return done('Could not copy');
+navigator.clipboard.writeText(location.href).then(function () { done('Copied!'); }, function () { done('Could not copy'); });
+};
+$('nsFull').before(share);
+
+
+// 10. what's new pop-up, shown once per update
+function openWhatsNew() {
+var screen = openOverlay("What's New");
+(window.NORA_NEWS || []).forEach(function (t) { createElement('p', t, screen); });
+}
+addGamesMenuButton('\ud83d\udcf0 What\'s New', openWhatsNew);
+var version = JSON.stringify(window.NORA_NEWS || []);
+if (readStored('noraNews', '') !== version) { writeStored('noraNews', version); setTimeout(openWhatsNew, 1600); }
+})();
+</script>
+<style>
+.mx-wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:520px; margin:8px auto; }
+.mx-wrap > button { min-width:56px; margin:0 !important; }
+.mx-text { width:min(480px,92vw); height:45vh; padding:10px; font-size:1rem; background:#160a2b; color:#fff; border:1px solid #a855f7; border-radius:12px; }
+.mx-big { font-size:2.4rem; margin:14px; }
+html.mx-large { font-size:120%; }
+.mx-contrast .zone-item, .mx-contrast button, .mx-contrast input, .mx-contrast select { background-color:#000 !important; border:2px solid #fff !important; }
+.mx-square .zone-item { border-radius:0 !important; }
+.mx-roomy .zone-container { gap:40px !important; }
+#mxDim { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; z-index:199999; }
+#mxUp { display:none; position:fixed; right:14px; bottom:14px; z-index:100000; width:48px; height:48px; font-size:1.4rem; }
+.mx-dot { position:fixed; z-index:199998; pointer-events:none; color:#ead9ff; transition:opacity .6s, transform .6s; }
+</style>
+<div id="mxDim"></div>
+<button id="mxUp" title="Back to top">&#8593;</button>
+<script>
+// Nora extras: 20 tools, 10 look settings
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+function readStored(toolKit, d) { try { var v = JSON.parse(localStorage.getItem(toolKit)); return v === null ? d : v; } catch (e) { return d; } }
+function writeStored(toolKit, v) { try { localStorage.setItem(toolKit, JSON.stringify(v)); } catch (e) {} }
+function createElement(tag, text, parent) { var el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (parent) parent.appendChild(el); return el; }
+function randomBelow(n) { return Math.floor(Math.random() * n); }
+function addButtonRow(panel) { var d = createElement('div', undefined, panel); d.className = 'mx-wrap'; return d; }
+function addLargeText(panel, text) { var p = createElement('p', text, panel); p.className = 'mx-big'; return p; }
+
+
+var box = null, timers = [];
+function repeatWhileOpen(f, ms) { timers.push(setInterval(f, ms)); }
+function delayWhileOpen(f, ms) { timers.push(setTimeout(f, ms)); }
+function clearToolTimers() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; }
+function closeToolScreen() { clearToolTimers(); if (box) box.remove(); box = null; }
+function openToolScreen(title) {
+closeToolScreen(); $('gamesPanel').classList.remove('open');
+box = createElement('div', undefined, document.body); box.className = 'nx-box';
+createElement('button', 'Close', box).onclick = closeToolScreen;
+createElement('button', 'Back', box).onclick = openToolsMenu;
+createElement('h2', title, box);
+return box;
+}
+window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeToolScreen(); });
+$('snakeClose').addEventListener('click', closeToolScreen); // the panic key clicks this too
+
+
+var tools = {
+'Unit Converter': function (panel) {
+var input = createElement('input', undefined, panel), pick = createElement('select', undefined, panel), out = addLargeText(panel, '');
+input.type = 'number'; input.value = 1;
+var list = [['miles to km', function (v) { return v * 1.609344; }], ['km to miles', function (v) { return v / 1.609344; }],
+['lb to kg', function (v) { return v * 0.45359237; }], ['kg to lb', function (v) { return v / 0.45359237; }],
+['\u00b0F to \u00b0C', function (v) { return (v - 32) * 5 / 9; }], ['\u00b0C to \u00b0F', function (v) { return v * 9 / 5 + 32; }],
+['inches to cm', function (v) { return v * 2.54; }], ['cm to inches', function (v) { return v / 2.54; }]];
+list.forEach(function (u, i) { createElement('option', u[0], pick).value = i; });
+input.oninput = pick.onchange = function () { out.textContent = +list[pick.value][1](+input.value).toFixed(3); };
+input.oninput();
+},
+'Percent Calculator': function (panel) {
+var a = createElement('input', undefined, panel); createElement('span', ' % of ', panel);
+var b = createElement('input', undefined, panel), out = addLargeText(panel, '');
+a.type = b.type = 'number';
+a.oninput = b.oninput = function () { out.textContent = a.value && b.value ? +(a.value * b.value / 100).toFixed(4) : ''; };
+},
+'Random Number': function (panel) {
+var a = createElement('input', undefined, panel), b = createElement('input', undefined, panel), out;
+a.type = b.type = 'number'; a.value = 1; b.value = 100;
+createElement('button', 'Pick', panel).onclick = function () {
+var lo = Math.ceil(Math.min(+a.value, +b.value)), hi = Math.floor(Math.max(+a.value, +b.value));
+out.textContent = lo + randomBelow(hi - lo + 1);
+};
+out = addLargeText(panel, '-');
+},
+'Name Picker': function (panel) {
+createElement('p', 'One name per line', panel);
+var t = createElement('textarea', undefined, panel), out; t.className = 'mx-text'; t.style.height = '30vh';
+createElement('button', 'Pick one', panel).onclick = function () {
+var list = t.value.split('\n').filter(function (n) { return n.trim(); });
+out.textContent = list.length ? list[randomBelow(list.length)] : 'Add some names';
+};
+out = addLargeText(panel, '');
+},
+'Password Maker': function (panel) {
+var out;
+createElement('button', 'Make password', panel).onclick = function () {
+var chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';
+var n = crypto.getRandomValues(new Uint32Array(16));
+out.textContent = Array.from(n, function (v) { return chars[v % chars.length]; }).join('');
+};
+out = addLargeText(panel, ''); out.style.cssText = 'word-break:break-all;user-select:all;font-family:monospace';
+},
+'Word Counter': function (panel) {
+var t = createElement('textarea', undefined, panel), out = createElement('p', '0 words, 0 characters', panel); t.className = 'mx-text';
+t.oninput = function () { var w = t.value.trim(); out.textContent = (w ? w.split(/\s+/).length : 0) + ' words, ' + t.value.length + ' characters'; };
+},
+'Text Case': function (panel) {
+var t = createElement('textarea', undefined, panel); t.className = 'mx-text'; t.style.height = '30vh';
+createElement('button', 'UPPERCASE', panel).onclick = function () { t.value = t.value.toUpperCase(); };
+createElement('button', 'lowercase', panel).onclick = function () { t.value = t.value.toLowerCase(); };
+createElement('button', 'Title Case', panel).onclick = function () { t.value = t.value.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }); };
+},
+'Calendar': function (panel) {
+var now = new Date(), shift = 0, title = createElement('h3', '', panel), grid = createElement('div', undefined, panel);
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:360px;margin:8px auto';
+function draw() {
+var first = new Date(now.getFullYear(), now.getMonth() + shift, 1);
+var days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+title.textContent = first.toLocaleDateString([], { month: 'long', year: 'numeric' });
+grid.textContent = '';
+['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(function (d) { createElement('b', d, grid); });
+for (var i = 0; i < first.getDay(); i++) createElement('span', '', grid);
+for (var d = 1; d <= days; d++) {
+var cell = createElement('span', d, grid);
+if (!shift && d === now.getDate()) cell.style.cssText = 'background:#a855f7;border-radius:999px';
+}
+}
+createElement('button', 'Previous', panel).onclick = function () { shift--; draw(); };
+createElement('button', 'Next', panel).onclick = function () { shift++; draw(); };
+draw();
+},
+'Days Until': function (panel) {
+var input = createElement('input', undefined, panel), out = addLargeText(panel, 'Pick a date');
+input.type = 'date'; input.value = readStored('noraDate', '');
+input.oninput = function () {
+writeStored('noraDate', input.value);
+if (!input.value) { out.textContent = 'Pick a date'; return; }
+var p = input.value.split('-'), now = new Date();
+var n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+out.textContent = n > 0 ? n + ' days to go' : n < 0 ? -n + ' days ago' : "It's today!";
+};
+input.oninput();
+},
+'Color Picker': function (panel) {
+var input = createElement('input', undefined, panel), out = addLargeText(panel, '');
+input.type = 'color'; input.value = '#a855f7';
+input.oninput = function () {
+var n = parseInt(input.value.slice(1), 16);
+out.textContent = input.value + ' | rgb(' + (n >> 16) + ', ' + (n >> 8 & 255) + ', ' + (n & 255) + ')';
+};
+input.oninput();
+},
+'Calculator': function (panel) {
+var out = addLargeText(panel, '0'), r = addButtonRow(panel), text = '';
+r.style.maxWidth = '260px';
+['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'].forEach(function (toolKit) {
+createElement('button', toolKit, r).onclick = function () {
+if (toolKit === 'C') text = '';
+else if (toolKit === '=') {
+try { if (/^[\d+\-*\/. ]+$/.test(text)) text = String(+Function('return ' + text.replace(/([+\-*\/])-/g, '$1 -'))().toFixed(8) * 1); } catch (e) { text = ''; }
+} else text += toolKit;
+out.textContent = text || '0';
+};
+});
+},
+'Stopwatch': function (panel) {
+var out = addLargeText(panel, '0.0'), total = 0, since = 0;
+function now() { return total + (since ? Date.now() - since : 0); }
+createElement('button', 'Start / Stop', panel).onclick = function () { if (since) { total = now(); since = 0; } else since = Date.now(); };
+createElement('button', 'Reset', panel).onclick = function () { total = 0; since = 0; out.textContent = '0.0'; };
+repeatWhileOpen(function () { out.textContent = (now() / 1000).toFixed(1); }, 100);
+},
+'Countdown': function (panel) {
+var input = createElement('input', undefined, panel), out;
+input.type = 'number'; input.value = 5; input.min = 1;
+createElement('button', 'Start minutes', panel).onclick = function () {
+clearToolTimers(); var end = Date.now() + Math.max(0, +input.value) * 60000;
+repeatWhileOpen(function () {
+var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+out.textContent = left ? Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : "Time's up!";
+}, 250);
+};
+out = addLargeText(panel, '');
+},
+'Notepad': function (panel) {
+var t = createElement('textarea', undefined, panel); t.className = 'mx-text'; t.value = readStored('noraNote', '');
+t.oninput = function () { writeStored('noraNote', t.value); };
+},
+'To-Do List': function (panel) {
+var form = createElement('form', undefined, panel), input = createElement('input', undefined, form), list = createElement('div', undefined, panel), todo = readStored('noraTodo', []);
+createElement('button', 'Add', form);
+function draw() {
+writeStored('noraTodo', todo); list.textContent = '';
+todo.forEach(function (t, i) { createElement('button', t + ' \u2713', addButtonRow(list)).onclick = function () { todo.splice(i, 1); draw(); }; });
+}
+form.onsubmit = function (e) { e.preventDefault(); if (input.value.trim()) todo.push(input.value.trim()); input.value = ''; draw(); };
+draw();
+},
+'Dice Roller': function (panel) {
+var out = addLargeText(panel, '-');
+[6, 20].forEach(function (n) { createElement('button', 'Roll d' + n, panel).onclick = function () { out.textContent = 1 + randomBelow(n); }; });
+},
+'Coin Flip': function (panel) {
+var out = addLargeText(panel, '-');
+createElement('button', 'Flip', panel).onclick = function () { out.textContent = randomBelow(2) ? 'Heads' : 'Tails'; };
+},
+'Magic 8 Ball': function (panel) {
+createElement('p', 'Think of a yes or no question', panel);
+var out = addLargeText(panel, '\ud83c\udfb1');
+var a = ['Yes', 'No', 'Maybe', 'Ask again later', 'For sure', 'Not likely', 'Looks good', 'Doubt it'];
+createElement('button', 'Shake', panel).onclick = function () { out.textContent = a[randomBelow(a.length)]; };
+},
+'Tally Counter': function (panel) {
+var n = readStored('noraTally', 0), out = addLargeText(panel, n);
+[['+1', 1], ['-1', -1], ['Reset', 0]].forEach(function (p) {
+createElement('button', p[0], panel).onclick = function () { n = p[1] ? n + p[1] : 0; out.textContent = n; writeStored('noraTally', n); };
+});
+},
+'Drawing Pad': function (panel) {
+var color = createElement('input', undefined, panel); color.type = 'color'; color.value = '#c77dff';
+var wipe = createElement('button', 'Clear', panel), c = createElement('canvas', undefined, panel), down = false;
+c.width = c.height = 400;
+c.style.cssText = 'display:block;margin:8px auto;width:min(400px,92vw);background:#160a2b;border:2px solid #a855f7;border-radius:12px;touch-action:none';
+var pen = c.getContext('2d');
+function at(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 400 / r.width, (e.clientY - r.top) * 400 / r.height]; }
+c.onpointerdown = function (e) { down = true; c.setPointerCapture(e.pointerId); pen.beginPath(); pen.moveTo.apply(pen, at(e)); };
+c.onpointermove = function (e) { if (!down) return; pen.strokeStyle = color.value; pen.lineWidth = 5; pen.lineCap = 'round'; pen.lineTo.apply(pen, at(e)); pen.stroke(); };
+c.onpointerup = c.onpointercancel = function () { down = false; };
+wipe.onclick = function () { pen.clearRect(0, 0, 400, 400); };
+}
+};
+
+
+window.noraKit = { tools: tools, createElement: createElement, randomBelow: randomBelow, readStored: readStored, writeStored: writeStored, addLargeText: addLargeText, addButtonRow: addButtonRow, repeatWhileOpen: repeatWhileOpen, clearToolTimers: clearToolTimers };
+function openToolsMenu() {
+var panel = openToolScreen('Tools'), find = createElement('input', undefined, panel), list = createElement('div', undefined, panel);
+find.type = 'text'; find.placeholder = 'Find a tool...';
+createElement('p', 'Tap \u2606 to pin a tool to the top', panel);
+function draw() {
+var pins = readStored('noraPins', []), text = find.value.toLowerCase();
+var names = Object.keys(tools).filter(function (n) { return n.toLowerCase().indexOf(text) > -1; });
+names.sort(function (x, y) { return (pins.indexOf(y) > -1) - (pins.indexOf(x) > -1) || x.localeCompare(y); });
+list.textContent = '';
+var r = addButtonRow(list);
+names.forEach(function (name) {
+var pair = createElement('span', undefined, r), pinned = pins.indexOf(name) > -1;
+createElement('button', name, pair).onclick = function () { tools[name](openToolScreen(name)); };
+var star = createElement('button', pinned ? '\u2605' : '\u2606', pair);
+star.title = 'Pin ' + name;
+star.onclick = function () { writeStored('noraPins', pinned ? pins.filter(function (n) { return n !== name; }) : pins.concat(name)); draw(); };
+});
+if (!names.length) createElement('p', 'No tool called that.', list);
+}
+find.oninput = draw; draw();
+}
+var open = createElement('button', '\ud83e\uddf0 Tools'); open.id = 'mxOpen'; open.onclick = openToolsMenu;
+$('gpSearch').before(open);
+
+
+// 10 look settings
+var head = createElement('h3', 'More options'); $('nsFull').before(head);
+var lookResetters = [], root = document.documentElement;
+function setting(text, key, type, start, apply) {
+var label = createElement('label', text), input = createElement(type === 'select' ? 'select' : 'input', undefined, label);
+if (type === 'select') ['Default', 'Serif', 'Monospace', 'Comic'].forEach(function (n) { createElement('option', n, input); });
+else input.type = type;
+input.id = 'mx_' + key;
+var prop = type === 'checkbox' ? 'checked' : 'value';
+input[prop] = readStored('nora_' + key, start);
+input.onchange = input.oninput = function () { writeStored('nora_' + key, input[prop]); apply(input[prop]); };
+apply(input[prop]); $('nsFull').before(label);
+lookResetters.push(function () { input[prop] = start; writeStored('nora_' + key, start); apply(start); });
+}
+function toggle(cls) { return function (on) { root.classList.toggle(cls, on); }; }
+setting('Big text', 'large', 'checkbox', false, toggle('mx-large')); // 1
+setting('High contrast', 'contrast', 'checkbox', false, toggle('mx-contrast')); // 2
+setting('Square game boxes', 'square', 'checkbox', false, toggle('mx-square')); // 3
+setting('Extra spacing', 'roomy', 'checkbox', false, toggle('mx-roomy')); // 4
+setting('Screen dimmer', 'dim', 'range', 0, function (v) { $('mxDim').style.opacity = v / 160; }); // 5
+setting('Font', 'font', 'select', 'Default', function (v) { // 6
+document.body.style.fontFamily = { Serif: 'Georgia,serif', Monospace: 'monospace', Comic: '"Comic Sans MS",cursive' }[v] || '';
+});
+var trail = false, sparks = false, up = false, slash = true, last = 0;
+setting('Cursor trail', 'trail', 'checkbox', false, function (v) { trail = v; }); // 7
+setting('Click sparkles', 'sparks', 'checkbox', false, function (v) { sparks = v; }); // 8
+function showUp() { $('mxUp').style.display = up && window.scrollY > 300 ? 'block' : 'none'; }
+setting('Back to top arrow', 'up', 'checkbox', true, function (v) { up = v; showUp(); }); // 9
+setting('Press / to search', 'slash', 'checkbox', true, function (v) { slash = v; }); // 10
+window.addEventListener('scroll', showUp);
+$('mxUp').onclick = function () { window.scrollTo(0, 0); };
+function spawnSparkle(x, y, dx, dy) {
+var d = createElement('span', '\u2726', document.body); d.className = 'mx-dot';
+d.style.left = x + 'px'; d.style.top = y + 'px';
+setTimeout(function () { d.style.opacity = 0; d.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }, 20);
+setTimeout(function () { d.remove(); }, 650);
+}
+document.addEventListener('pointermove', function (e) { if (trail && Date.now() - last > 40) { last = Date.now(); spawnSparkle(e.clientX, e.clientY, 0, 15); } });
+document.addEventListener('pointerdown', function (e) {
+if (sparks) for (var i = 0; i < 8; i++) spawnSparkle(e.clientX, e.clientY, Math.cos(i * .785) * 35, Math.sin(i * .785) * 35);
+});
+window.addEventListener('keydown', function (e) {
+if (!slash || e.key !== '/' || e.defaultPrevented || box || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+e.preventDefault(); $('searchBar').focus();
+});
+$('nsReset').addEventListener('click', function () { lookResetters.forEach(function (f) { f(); }); });
+})();
+</script>
+<style>
+#nwHello { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:16px 12px 0; font-family:'Staatliches',sans-serif; font-size:1.8rem; letter-spacing:1px; text-align:center; }
+#nwHello input, #nwHello button { font-size:1rem; padding:8px 14px; }
+</style>
+<script>
+// welcome message with a nickname, saved only on this device
+(function () {
+var hello = document.createElement('div'), name = '';
+hello.id = 'nwHello';
+try { name = localStorage.getItem('noraName') || ''; } catch (e) {}
+function add(tag, text) { var el = document.createElement(tag); el.textContent = text || ''; hello.appendChild(el); return el; }
+function showGreeting(text) {
+hello.textContent = '';
+add('span', text);
+add('button', name ? 'Change name' : 'Add nickname').onclick = askNickname;
+}
+function askNickname() {
+hello.textContent = '';
+var form = add('form'), input = document.createElement('input'), ok = document.createElement('button');
+input.type = 'text'; input.maxLength = 20; input.placeholder = 'Your nickname'; input.value = name;
+ok.textContent = 'Save';
+form.append(input, ok);
+form.onsubmit = function (e) {
+e.preventDefault();
+name = input.value.trim();
+try { localStorage.setItem('noraName', name); } catch (err) {}
+showGreeting(name ? 'Hey ' + name + ', welcome!' : 'Welcome!');
+};
+}
+showGreeting(name ? 'Hey ' + name + ', welcome back!' : 'Welcome!');
+document.getElementById('favWrapper').before(hello);
+})();
+</script>
+<style>
+.nf-new { position:relative; }
+.nf-new::after { content:"NEW"; position:absolute; top:6px; left:6px; background:#e11d74; color:#fff; font:bold 12px sans-serif; padding:3px 7px; border-radius:999px; pointer-events:none; }
+#nfSpin { display:none; position:fixed; top:50%; left:50%; width:54px; height:54px; margin:-27px; border:6px solid #a855f7; border-top-color:transparent; border-radius:50%; animation:noraSpin .8s linear infinite; z-index:199000; pointer-events:none; }
+#nfNone, #nfGo { display:none; text-align:center; margin:12px auto; }
+#nfGo { width:max-content; max-width:92vw; padding:10px 20px; }
+#nfNight { display:none; position:fixed; inset:0; background:#ff8a00; opacity:.14; pointer-events:none; z-index:199998; }
+.nf-gray main { filter:grayscale(1); }
+.nf-night #nfNight { display:block; }
+.nf-circle .zone-item { border-radius:50% !important; }
+.nf-nonames .zone-container .zone-item button { display:none; }
+.nf-small .zone-item { zoom:.7 !important; }
+.nf-rainbow .zone-item { animation:nfHue 6s linear infinite; }
+.nf-logo .logo-text { animation:nfHue 4s linear infinite; }
+.nf-pulse .logo-text { display:inline-block; animation:nfPulse 1.6s ease-in-out infinite; }
+.nf-noclock #nxInfo, .nf-nohello #nwHello, .nf-nofoot footer, .nf-noyt #ytTab { display:none !important; }
+.nf-center summary { text-align:center; }
+.nf-bold body { font-weight:bold; }
+.nf-sticky header { position:sticky; top:0; z-index:5000; }
+.nf-tilt .zone-item:hover { transform:rotate(4deg) scale(1.05) !important; }
+.nf-dashed .zone-item { border-style:dashed !important; }
+.nf-wide body { letter-spacing:1px; }
+@keyframes nfHue { to { filter:hue-rotate(360deg); } }
+@keyframes nfPulse { 50% { transform:scale(1.08); } }
+</style>
+<div id="nfSpin"></div>
+<div id="nfNight"></div>
+<script>
+// 40 more: 8 game list features, 16 look options, 16 tools
+(function () {
+var toolKit = window.noraKit, $ = function (id) { return document.getElementById(id); };
+var createElement = toolKit.createElement, randomBelow = toolKit.randomBelow, readStored = toolKit.readStored, writeStored = toolKit.writeStored, addLargeText = toolKit.addLargeText;
+function getGameButtons() { return Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) { var n = b.textContent.trim(); return n && n[0] !== '['; }); }
+function nameOf(b) { return b.textContent.trim(); }
+function addGamesMenuButton(text, action) { var b = createElement('button', text); b.onclick = action; $('gpSearch').before(b); return b; }
+function flash(b, text) { var old = b.dataset.label || (b.dataset.label = b.textContent); b.textContent = text; setTimeout(function () { b.textContent = old; }, 2000); }
+
+
+// 1. continue playing
+var go = createElement('button', ''); go.id = 'nfGo'; $('favWrapper').before(go);
+function updateContinueButton() {
+var last = readStored('noraRecent', [])[0];
+go.style.display = last ? 'block' : 'none';
+go.textContent = '\u25b6 Continue playing: ' + last;
+}
+go.onclick = function () { var b = getGameButtons().find(function (g) { return nameOf(g) === readStored('noraRecent', [])[0]; }); if (b) b.click(); };
+document.addEventListener('click', function () { setTimeout(updateContinueButton, 0); });
+updateContinueButton();
+
+
+// 2. NEW badges and 3. game count
+var seen = readStored('noraSeen', null), fresh = null, count = createElement('span', '', $('allSummary'));
+function markNewGames() {
+var games = getGameButtons();
+count.textContent = games.length ? ' (' + games.length + ' games)' : '';
+if (!games.length) return;
+var names = games.map(nameOf);
+if (!fresh) fresh = seen ? names.filter(function (n) { return seen.indexOf(n) < 0; }) : [];
+games.forEach(function (b) { if (fresh.indexOf(nameOf(b)) > -1) b.closest('.zone-item').classList.add('nf-new'); });
+seen = names.concat((seen || []).filter(function (n) { return names.indexOf(n) < 0; }));
+writeStored('noraSeen', seen);
+}
+var wait;
+new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(markNewGames, 500); }).observe($('container'), { childList: true, subtree: true });
+markNewGames();
+
+
+// 4. message when a search finds nothing
+var none = createElement('div', 'No games match your search. '); none.id = 'nfNone';
+createElement('button', 'Request a game', none).onclick = function () { $('gpRequest').click(); };
+$('container').before(none);
+$('searchBar').addEventListener('input', function () {
+setTimeout(function () {
+var shown = getGameButtons().some(function (b) { return getComputedStyle(b.closest('.zone-item')).display !== 'none'; });
+none.style.display = $('searchBar').value && !shown ? 'block' : 'none';
+}, 300);
+});
+
+
+// 5. spinner while a game opens
+var spinTimer;
+function spin(on) { clearTimeout(spinTimer); $('nfSpin').style.display = on ? 'block' : 'none'; if (on) spinTimer = setTimeout(function () { spin(false); }, 4000); }
+document.addEventListener('click', function (e) {
+var tile = e.target.closest && e.target.closest('.zone-item');
+if (tile && tile.id !== 'myDiscordTile') spin(true);
+}, true);
+$('zoneFrame').addEventListener('load', function () { spin(false); });
+
+
+// 6, 7, 8. extra buttons in the games menu
+addGamesMenuButton('\u2728 Try something new', function () {
+var plays = readStored('noraPlays', {}), list = getGameButtons().filter(function (b) { return !plays[nameOf(b)]; });
+if (!list.length) return flash(this, 'No new games to try');
+$('gamesPanel').classList.remove('open'); list[randomBelow(list.length)].click();
+});
+addGamesMenuButton('\ud83d\udccb Copy my favorites', function () {
+var self = this, favs = readStored('noraFavs', []);
+if (!favs.length || !navigator.clipboard) return flash(self, favs.length ? 'Could not copy' : 'No favorites yet');
+navigator.clipboard.writeText(favs.join(', ')).then(function () { flash(self, 'Copied!'); }, function () { flash(self, 'Could not copy'); });
+});
+addGamesMenuButton('\u2b07 Jump to all games', function () { $('gamesPanel').classList.remove('open'); $('allZonesWrapper').scrollIntoView(); });
+
+
+// 16 look options
+createElement('h3', 'Even more looks', $('noraPanel')); $('nsFull').before($('noraPanel').lastChild);
+var lookResetters = [];
+[['Grayscale', 'gray'], ['Night light', 'night'], ['Circle game boxes', 'circle'], ['Hide game names', 'nonames'], ['Small game boxes', 'small'],
+['Rainbow boxes', 'rainbow'], ['Rainbow logo', 'logo'], ['Pulsing logo', 'pulse'], ['Hide clock', 'noclock'], ['Hide welcome', 'nohello'],
+['Hide footer', 'nofoot'], ['Hide YouTube tab', 'noyt'], ['Center headings', 'center'], ['Bold text', 'bold'], ['Sticky top bar', 'sticky'],
+['Tilt on hover', 'tilt']].forEach(function (o) {
+var label = createElement('label', o[0]), box = createElement('input', undefined, label);
+box.type = 'checkbox'; box.id = 'nf_' + o[1]; box.checked = readStored('nora_nf_' + o[1], false);
+function apply() { document.documentElement.classList.toggle('nf-' + o[1], box.checked); }
+box.onchange = function () { writeStored('nora_nf_' + o[1], box.checked); apply(); };
+apply(); $('nsFull').before(label);
+lookResetters.push(function () { box.checked = false; box.onchange(); });
+});
+$('nsReset').addEventListener('click', function () { lookResetters.forEach(function (f) { f(); }); });
+
+
+// 16 tools
+function addInput(panel, type, hint, value) { var i = createElement('input', undefined, panel); i.type = type; i.placeholder = hint; if (value !== undefined) i.value = value; return i; }
+function addTextArea(panel) { var t = createElement('textarea', undefined, panel); t.className = 'mx-text'; t.style.height = '22vh'; return t; }
+function clock(sec) { return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+// runs convert() on every keystroke
+function addLiveConverter(panel, convert) { var t = addTextArea(panel), out = createElement('p', '', panel); out.style.cssText = 'word-break:break-word;user-select:all;font-size:1.3rem'; t.oninput = function () { out.textContent = convert(t.value); }; }
+var morse = { a:'.-', b:'-...', c:'-.-.', d:'-..', e:'.', f:'..-.', g:'--.', h:'....', i:'..', j:'.---', k:'-.-', l:'.-..', m:'--', n:'-.', o:'---', p:'.--.', q:'--.-', r:'.-.', s:'...', t:'-', u:'..-', v:'...-', w:'.--', x:'-..-', y:'-.--', z:'--..', ' ':'/' };
+Object.assign(toolKit.tools, {
+'New Year Countdown': function (panel) {
+var out = addLargeText(panel, '');
+function draw() {
+var now = new Date(), end = new Date(now.getFullYear() + 1, 0, 1), left = Math.floor((end - now) / 1000);
+out.textContent = Math.floor(left / 86400) + 'd ' + Math.floor(left % 86400 / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm ' + left % 60 + 's until ' + end.getFullYear();
+}
+draw(); toolKit.repeatWhileOpen(draw, 1000);
+},
+'World Clock': function (panel) {
+var cities = [['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['London', 'Europe/London'], ['Paris', 'Europe/Paris'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
+var rows = cities.map(function () { return createElement('p', '', panel); });
+function draw() { cities.forEach(function (c, i) { rows[i].textContent = c[0] + ': ' + new Date().toLocaleTimeString([], { timeZone: c[1], weekday: 'short', hour: 'numeric', minute: '2-digit' }); }); }
+draw(); toolKit.repeatWhileOpen(draw, 1000);
+},
+'Focus Timer': function (panel) {
+var info = createElement('p', '25 minutes work, 5 minutes break', panel), out = addLargeText(panel, '25:00');
+createElement('button', 'Start', panel).onclick = function () {
+toolKit.clearToolTimers(); var work = true, end = Date.now() + 1500000; info.textContent = 'Work time';
+toolKit.repeatWhileOpen(function () {
+var left = Math.ceil((end - Date.now()) / 1000);
+if (left <= 0) { work = !work; left = work ? 1500 : 300; end = Date.now() + left * 1000; info.textContent = work ? 'Work time' : 'Break time'; }
+out.textContent = clock(left);
+}, 250);
+};
+},
+'Tip Calculator': function (panel) {
+var bill = addInput(panel, 'number', 'Bill'), tip = addInput(panel, 'number', 'Tip %', 18), people = addInput(panel, 'number', 'People', 1), out = addLargeText(panel, '');
+bill.oninput = tip.oninput = people.oninput = function () {
+var total = +bill.value * (1 + +tip.value / 100);
+out.textContent = bill.value ? 'Total ' + total.toFixed(2) + ', each ' + (total / Math.max(1, +people.value)).toFixed(2) : '';
+};
+},
+'Grade Average': function (panel) {
+createElement('p', 'Type your scores, separated by spaces', panel);
+addLiveConverter(panel, function (v) { var n = (v.match(/\d+(\.\d+)?/g) || []).map(Number); return n.length ? 'Average: ' + (n.reduce(function (a, b) { return a + b; }) / n.length).toFixed(1) : ''; });
+},
+'Times Table': function (panel) {
+var n = addInput(panel, 'number', 'Number', 7), out = createElement('div', '', panel);
+n.oninput = function () { out.textContent = ''; for (var i = 1; i <= 12; i++) createElement('p', n.value + ' \u00d7 ' + i + ' = ' + +(n.value * i).toFixed(4), out); };
+n.oninput();
+},
+'Prime Checker': function (panel) {
+var n = addInput(panel, 'number', 'Whole number'), out = addLargeText(panel, '');
+n.oninput = function () {
+var v = +n.value, prime = Number.isInteger(v) && v > 1 && v <= 1e12;
+for (var i = 2; prime && i * i <= v; i++) if (v % i === 0) prime = false;
+out.textContent = !n.value ? '' : v > 1e12 ? 'Too big' : prime ? 'Prime' : 'Not prime';
+};
+},
+'Roman Numerals': function (panel) {
+var n = addInput(panel, 'number', '1 to 3999'), out = addLargeText(panel, '');
+n.oninput = function () {
+var v = Math.floor(+n.value), text = '';
+if (v < 1 || v > 3999) { out.textContent = ''; return; }
+[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(function (p) { while (v >= p[0]) { v -= p[0]; text += p[1]; } });
+out.textContent = text;
+};
+},
+'Binary Converter': function (panel) {
+var d = addInput(panel, 'number', 'Number'), b = addInput(panel, 'text', 'Binary');
+d.oninput = function () { b.value = d.value ? Math.abs(Math.floor(+d.value)).toString(2) : ''; };
+b.oninput = function () { d.value = /^[01]+$/.test(b.value) ? parseInt(b.value, 2) : ''; };
+},
+'Morse Code': function (panel) { createElement('p', 'Type a message', panel); addLiveConverter(panel, function (v) { return v.toLowerCase().split('').map(function (c) { return morse[c] || ''; }).join(' '); }); },
+'Reverse Text': function (panel) { addLiveConverter(panel, function (v) { return Array.from(v).reverse().join(''); }); },
+'Emoji Copier': function (panel) {
+var info = createElement('p', 'Tap to copy', panel), r = toolKit.addButtonRow(panel);
+'😀 😂 😎 🥳 😭 😡 🤔 👍 👎 👏 🔥 💜 ⭐ ❄️ 🎮 🐍 🍕 🎉 👑 💀'.split(' ').forEach(function (e) {
+createElement('button', e, r).onclick = function () {
+if (navigator.clipboard) navigator.clipboard.writeText(e).then(function () { info.textContent = 'Copied ' + e; }, function () { info.textContent = 'Could not copy'; });
+};
+});
+},
+'Team Splitter': function (panel) {
+createElement('p', 'One name per line', panel); var t = addTextArea(panel), n = addInput(panel, 'number', 'Teams', 2), out;
+createElement('button', 'Split', panel).onclick = function () {
+var names = t.value.split('\n').filter(function (x) { return x.trim(); }), teams = Math.max(2, Math.floor(+n.value) || 2);
+for (var i = names.length - 1; i > 0; i--) { var j = randomBelow(i + 1), x = names[i]; names[i] = names[j]; names[j] = x; }
+out.textContent = '';
+for (var a = 0; a < Math.min(teams, names.length); a++) createElement('p', 'Team ' + (a + 1) + ': ' + names.filter(function (_, i) { return i % teams === a; }).join(', '), out);
+};
+out = createElement('div', '', panel);
+},
+'Scoreboard': function (panel) {
+['Team A', 'Team B'].forEach(function (team) {
+var name = addInput(createElement('p', '', panel), 'text', team, team), score = 0, out = addLargeText(panel, '0');
+[['+1', 1], ['-1', -1]].forEach(function (p) { createElement('button', p[0], panel).onclick = function () { score += p[1]; out.textContent = score; }; });
+});
+},
+'Flashcards': function (panel) {
+createElement('p', 'One card per line: question = answer', panel);
+var t = addTextArea(panel), out, card = null, shown = false; t.value = readStored('noraCards', '');
+t.oninput = function () { writeStored('noraCards', t.value); };
+createElement('button', 'Next card', panel).onclick = function () {
+var list = t.value.split('\n').filter(function (l) { return l.indexOf('=') > 0; });
+if (!list.length) { out.textContent = 'Add a card first'; return; }
+card = list[randomBelow(list.length)].split('='); shown = false; out.textContent = card[0].trim();
+};
+createElement('button', 'Show answer', panel).onclick = function () { if (card && !shown) { shown = true; out.textContent = card.slice(1).join('=').trim(); } };
+out = addLargeText(panel, '');
+},
+'Color Palette': function (panel) {
+var r;
+function draw() {
+r.textContent = '';
+var hue = randomBelow(360);
+[0, 30, 60, 180, 210].forEach(function (step) {
+var b = createElement('button', '', r), color = 'hsl(' + (hue + step) % 360 + ', 70%, 45%)';
+b.style.setProperty('background-color', color, 'important'); b.textContent = color;
+});
+}
+createElement('button', 'New palette', panel).onclick = draw; r = toolKit.addButtonRow(panel); draw();
+}
+});
+})();
+</script>
+<script>
+// search box at the top of Settings
+(function () {
+var panel = document.getElementById('noraPanel'), find = document.createElement('input');
+find.type = 'text'; find.id = 'nsFind'; find.placeholder = 'Find a setting...';
+find.style.cssText = 'width:100%;box-sizing:border-box;padding:9px';
+panel.querySelector('h2').after(find);
+find.oninput = function () {
+var text = find.value.trim().toLowerCase();
+Array.from(panel.children).forEach(function (el) {
+if (el === find || el.tagName === 'H2' || el.id === 'nsClose') return;
+el.style.display = !text || (el.tagName === 'LABEL' && el.firstChild.textContent.toLowerCase().indexOf(text) > -1) ||
+(el.tagName === 'BUTTON' && el.textContent.toLowerCase().indexOf(text) > -1) ? '' : 'none';
+});
+};
+})();
+</script>
+<style>
+#noraTab, #gamesTab, #ytTab { display:none !important; }
+body { padding-left:64px; box-sizing:border-box; }
+#noraDock { position:fixed; left:8px; top:50%; transform:translateY(-50%); z-index:150000; display:flex; flex-direction:column; gap:6px; padding:6px; background:#160a2b; border-radius:12px; }
+#noraDock button { width:44px; height:44px; padding:10px; border:0 !important; border-radius:10px !important; background:transparent !important; }
+#noraDock button.on { background:#5b21b6 !important; }
+#noraDock svg { width:24px; height:24px; fill:#fff; display:block; }
+/* every section fills the screen beside the bar */
+#gamesPanel, #noraPanel { left:64px !important; right:0 !important; width:auto !important; max-width:none !important; box-shadow:none !important; padding:24px max(16px, calc((100% - 624px) / 2)) !important; }
+#noraPanel:not(.open) { visibility:hidden; }
+#gamesPanel:not(.open) { visibility:hidden; }
+#ytBox, #snakeBox, .nx-box, #ndChat, #ndMusic { left:64px !important; }
+#ndChat { display:none; position:fixed; inset:0; z-index:100002; background:#12032b; text-align:center; padding:60px 16px; }
+#ndChat button { padding:12px 24px; font-size:1.1rem; }
+.nf-noyt #noraDock [data-s="yt"] { display:none; }
+</style>
+<div id="noraDock"></div>
+<div id="ndChat"><h2>Join our Discord</h2><p>Request games and hang out.</p><button id="ndJoin">Open Discord</button></div>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var dock = $('noraDock'), chat = $('ndChat');
+var sections = [
+['home', 'Home', '<path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/>'],
+['games', 'Games', '<path fill-rule="evenodd" d="M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6zm0 3v2H5v2h2v2h2v-2h2v-2H9V9zm9 1.500a1.500 1.500 0 1 0 .01 0zm2 3a1.500 1.500 0 1 0 .01 0z"/>'],
+['tools', 'Tools', '<path d="M21 6.500a5.500 5.500 0 0 1-7.400 5.200L6 20.500 3.500 18l8.800-7.600A5.500 5.500 0 0 1 19 3.300L15.500 7l1.500 1.500z"/>'],
+['yt', 'YouTube', '<path d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5 4v8l6-4z" fill-rule="evenodd"/>'],
+['chat', 'Discord', '<path d="M4 4h16v12H11l-5 4v-4H4z"/>'],
+['settings', 'Settings', '<path fill-rule="evenodd" d="M10 2h4l.5 3 2 1 2.8-1.200 2 3.400-2.300 1.900v2.200l2.300 1.900-2 3.400-2.800-1.200-2 1-.5 3h-4l-.5-3-2-1-2.800 1.200-2-3.400L5 12.300v-2.200L2.700 8.200l2-3.400L7.500 6l2-1zm2 7a3 3 0 1 0 .01 0z"/>']
+];
+function mark(name) { dock.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === name); }); }
+function closeAll() {
+$('snakeClose').click(); // also closes mini games and tools
+$('ytClose').click();
+$('gamesPanel').classList.remove('open');
+$('noraPanel').classList.remove('open');
+chat.style.display = 'none';
+}
+function show(name) {
+closeAll();
+if (window.closeZone && getComputedStyle($('zoneViewer')).display !== 'none') window.closeZone();
+if (name === 'home') window.scrollTo(0, 0);
+if (name === 'games') $('gamesTab').click();
+if (name === 'tools') $('mxOpen').click();
+if (name === 'yt') $('ytTab').click();
+if (name === 'chat') chat.style.display = 'block';
+if (name === 'settings') $('noraPanel').classList.add('open');
+mark(name);
+}
+sections.forEach(function (s) {
+var b = document.createElement('button');
+b.dataset.s = s[0]; b.title = s[1]; b.setAttribute('aria-label', s[1]);
+b.innerHTML = '<svg viewBox="0 0 24 24">' + s[2] + '</svg>';
+b.onclick = function () { show(s[0]); };
+dock.appendChild(b);
+});
+$('ndJoin').onclick = function () { window.open('https://discord.gg/UCeYRVYJr', '_blank', 'noopener'); };
+// close buttons inside a section send the highlight back to Home
+document.addEventListener('click', function (e) { var t = e.target.closest('button'); if (t && /^(Close)$/.test(t.textContent) && e.isTrusted) mark('home'); });
+mark('home');
+})();
+</script>
+<style id="noraNeon">
+html:root { background:#000 !important; }
+html:root::before { display:none; }
+html:root body, html:root body.dark-mode { background:transparent !important; padding-left:56px; }
+.nora-flake, #nxInfo, #nwHello { display:none !important; }
+html:root body header, html:root body footer, html:root body .popup, html:root body .popup-header, html:root body .zone-header, html:root body #zoneViewer { background:#050505 !important; box-shadow:none !important; }
+header > div:first-child, header .logo { display:none !important; }
+html:root body input:not([type=color]):not([type=range]):not([type=checkbox]), html:root body select, html:root body button, html:root body .zone-item, html:root body summary { background-color:#121212 !important; border-color:#1f3b4a !important; }
+html:root body .zone-item:hover { box-shadow:0 0 16px #00d8e8 !important; }
+#gamesPanel, #noraPanel, #ytBox, #snakeBox, .nx-box, #ndChat, #ndMusic { background:#000 !important; }
+#noraDock { left:0 !important; top:auto !important; bottom:0 !important; transform:none !important; background:#0a0a0a !important; border-radius:0 18px 0 0 !important; box-shadow:0 0 16px #00d8e8; }
+html:root body #noraDock button { background:transparent !important; }
+html:root body #noraDock button.on { background:#8a6d00 !important; }
+#neoHero { position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; font-family:sans-serif; }
+#neoDate { font-size:.85rem; color:#777; }
+#neoTime { font-size:clamp(2.6rem, 7vw, 4.2rem); font-weight:800; color:#00ff88; text-shadow:0 0 24px rgba(0,255,136,.45); }
+html:root body #neoHello { border:0 !important; background:transparent !important; font-size:1.15rem; }
+#neoForm { width:min(640px,90%); }
+html:root body #neoForm input { width:100%; box-sizing:border-box; padding:15px 26px; font-size:1rem; border:1px solid #00d8e8 !important; box-shadow:0 0 18px #00d8e8; }
+#neoTiles { display:flex; gap:12px; }
+html:root body #neoTiles button { width:78px; height:52px; border-radius:12px !important; font-size:.8rem; }
+.neo-dot { position:fixed; z-index:-1; border-radius:50%; background:#4a90d9; pointer-events:none; animation:neoDrift ease-in-out infinite alternate; }
+@keyframes neoDrift { to { transform:translate(20px,-40px); } }
+</style>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var main = document.querySelector('main'), hero = document.createElement('div');
+hero.id = 'neoHero';
+hero.innerHTML = '<div id="neoDate"></div><div id="neoTime"></div><button id="neoHello"></button>' +
+'<form id="neoForm"><input id="neoSearch" type="text" placeholder="Search the web or enter a URL..." aria-label="Search the web"></form>' +
+'<div id="neoTiles"><button data-go="games">Games</button><button data-go="yt">YouTube</button></div>';
+main.before(hero);
+main.prepend(document.querySelector('header')); // sort and tags sit above the game list
+function name() { try { return localStorage.getItem('noraName') || ''; } catch (e) { return ''; } }
+function tick() {
+var now = new Date(), h = now.getHours();
+$('neoDate').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+$('neoTime').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+$('neoHello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (name() ? ', ' + name() : '');
+}
+tick(); setInterval(tick, 1000);
+$('neoHello').onclick = function () {
+var n = prompt('Your nickname', name());
+if (n !== null) { try { localStorage.setItem('noraName', n.trim().slice(0, 20)); } catch (e) {} tick(); }
+};
+function go(s) { document.querySelector('#noraDock [data-s="' + s + '"]').click(); }
+hero.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
+$('neoForm').onsubmit = function (e) {
+e.preventDefault();
+var text = $('neoSearch').value.trim();
+if (!text) return;
+var isLink = /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text);
+var url = isLink ? (/^https?:/i.test(text) ? text : 'https://' + text) : 'https://www.google.com/search?safe=active&q=' + encodeURIComponent(text);
+window.open(url, '_blank', 'noopener');
+};
+for (var i = 0; i < 35; i++) {
+var d = document.createElement('span'), size = 4 + Math.random() * 30;
+d.className = 'neo-dot';
+d.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + Math.random() * 98 + 'vw;top:' + Math.random() * 96 + 'vh;opacity:' + (0.15 + Math.random() * 0.5) + ';animation-duration:' + (6 + Math.random() * 8) + 's';
+document.body.appendChild(d);
+}
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
