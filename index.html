@@ -1916,12 +1916,13 @@ $('ytClose').click();
 $('gamesPanel').classList.remove('open');
 $('noraPanel').classList.remove('open');
 chat.style.display = 'none';
+if ($('neoGames')) $('neoGames').style.display = 'none';
 }
 function show(name) {
 closeAll();
 if (window.closeZone && getComputedStyle($('zoneViewer')).display !== 'none') window.closeZone();
 if (name === 'home') window.scrollTo(0, 0);
-if (name === 'games') $('gamesTab').click();
+if (name === 'games') window.neoGames();
 if (name === 'tools') $('mxOpen').click();
 if (name === 'yt') $('ytTab').click();
 if (name === 'chat') chat.style.display = 'block';
@@ -1995,7 +1996,7 @@ var text = $('neoSearch').value.trim();
 if (!text) return;
 var isLink = /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text);
 var url = isLink ? (/^https?:/i.test(text) ? text : 'https://' + text) : 'https://www.google.com/search?safe=active&q=' + encodeURIComponent(text);
-window.open(url, '_blank', 'noopener');
+if (isLink) window.neoView(url); else window.open(url, '_blank', 'noopener');
 };
 for (var i = 0; i < 35; i++) {
 var d = document.createElement('span'), size = 4 + Math.random() * 30;
@@ -2003,6 +2004,104 @@ d.className = 'neo-dot';
 d.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + Math.random() * 98 + 'vw;top:' + Math.random() * 96 + 'vh;opacity:' + (0.15 + Math.random() * 0.5) + ';animation-duration:' + (6 + Math.random() * 8) + 's';
 document.body.appendChild(d);
 }
+})();
+</script>
+<style>
+#neoGames { display:none; position:fixed; inset:0; left:56px; z-index:100000; overflow-y:auto; background:#050505; padding:0 14px 24px; font-family:sans-serif; }
+#neoBar { position:sticky; top:0; z-index:2; display:flex; gap:10px; padding:8px 0 12px; background:#050505; }
+html:root body #neoBar button { flex:none; padding:8px 14px; border-radius:10px !important; }
+html:root body #neoBar input { flex:1; min-width:0; padding:10px 20px; border:1px solid #ffa600 !important; box-shadow:0 0 14px #ffa600; }
+#neoGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); grid-auto-rows:126px; grid-auto-flow:dense; gap:10px; }
+html:root body #neoGrid button { position:relative; overflow:hidden; padding:0; border:0 !important; border-radius:12px !important; background:#181c30 !important; }
+html:root body #neoGrid button.big { grid-column:span 2; grid-row:span 2; }
+#neoGrid img { width:100%; height:100%; object-fit:cover; display:block; }
+#neoGrid span { position:absolute; left:0; right:0; bottom:0; padding:22px 9px 8px; text-align:left; font-size:.75rem; font-weight:bold; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:linear-gradient(transparent, rgba(0,0,0,.85)); }
+</style>
+<div id="neoGames">
+<div id="neoBar"><button id="neoRandom">Random game</button><input id="neoFind" type="text" placeholder="Search games..." aria-label="Search games"><button id="neoMore">More</button></div>
+<div id="neoGrid"></div>
+</div>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var view = $('neoGames'), grid = $('neoGrid');
+function list() {
+return Array.from(document.querySelectorAll('#container .zone-item')).filter(function (t) {
+var b = t.querySelector('button'), n = b ? b.textContent.trim() : '';
+return n && n[0] !== '[' && !/suggest your games|\.gg\//i.test(n);
+});
+}
+function play(tile) { view.style.display = 'none'; tile.querySelector('button').click(); }
+function draw() {
+var find = $('neoFind').value.trim().toLowerCase(), games = list();
+grid.textContent = '';
+games.forEach(function (tile, i) {
+var name = tile.querySelector('button').textContent.trim();
+if (name.toLowerCase().indexOf(find) < 0) return;
+var card = document.createElement('button'), label = document.createElement('span'), from = tile.querySelector('img');
+if (!find && (i % 23 === 0 || i % 23 === 9 || i % 23 === 17)) card.className = 'big';
+if (from) {
+var img = document.createElement('img');
+img.loading = 'lazy'; img.alt = '';
+if (from.getAttribute('crossorigin') !== null) img.crossOrigin = from.getAttribute('crossorigin');
+img.src = from.dataset.src || from.src;
+card.appendChild(img);
+}
+label.textContent = name; card.title = name; card.appendChild(label);
+card.onclick = function () { play(tile); };
+grid.appendChild(card);
+});
+if (!grid.children.length) grid.textContent = games.length ? 'No games match.' : 'Games are still loading, try again.';
+}
+window.neoGames = function () { view.style.display = 'block'; view.scrollTop = 0; draw(); };
+$('neoFind').oninput = draw;
+$('neoRandom').onclick = function () { var g = list(); if (g.length) play(g[Math.floor(Math.random() * g.length)]); };
+$('neoMore').onclick = function () { $('gamesTab').click(); };
+new MutationObserver(function () { if (view.style.display === 'block') draw(); }).observe($('container'), { childList: true, subtree: true });
+})();
+</script>
+<style id="noraBottom">
+/* lists stay in the page (hidden) because the Games page reads from them */
+main, footer, #mxUp { display:none !important; }
+#neoCredit { position:fixed; right:12px; bottom:8px; font:11px sans-serif; color:#666; }
+</style>
+<script>
+(function () {
+var p = document.createElement('div');
+p.id = 'neoCredit'; p.textContent = 'Made by Zane. Built on DAKNUX and GN Math.';
+document.getElementById('neoHero').appendChild(p);
+p.style.position = 'absolute';
+})();
+</script>
+<style>
+#neoView { display:none; position:fixed; inset:0; left:56px; z-index:100002; flex-direction:column; background:#000; font-family:sans-serif; }
+#neoViewBar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 12px; color:#aaa; font-size:.8rem; }
+#neoViewBar span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+html:root body #neoViewBar button { padding:7px 14px; }
+#neoView iframe { flex:1; border:0; background:#fff; }
+</style>
+<div id="neoView">
+<div id="neoViewBar"><span id="neoViewUrl"></span><small>Blank page? That site does not allow this.</small><button id="neoViewTab">Open in new tab</button><button id="neoViewClose">Close</button></div>
+</div>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var view = $('neoView'), current = '';
+function close() { var f = view.querySelector('iframe'); if (f) f.remove(); view.style.display = 'none'; }
+window.neoView = function (url) {
+close(); current = url;
+var f = document.createElement('iframe');
+f.setAttribute('credentialless', '');
+f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+f.title = 'Web page'; f.src = url;
+$('neoViewUrl').textContent = url;
+view.appendChild(f); view.style.display = 'flex';
+};
+$('neoViewClose').onclick = close;
+$('neoViewTab').onclick = function () { window.open(current, '_blank', 'noopener'); };
+// the left bar and the panic key close the viewer too
+$('noraDock').addEventListener('click', close);
+$('snakeClose').addEventListener('click', close);
 })();
 </script>
 </body>
