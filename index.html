@@ -1,29 +1,15 @@
 <html lang="en">
 <head>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>NG</text></svg>">
-		<link rel="alternate" type="application/xml" title="sitemap" href="/sitemap.xml" />
-		<link rel="robots" type="text/plain" href="/robots.txt" />
-<script>
-window.coi = {
-shouldRegister: () => true,
-shouldDeregister: () => false,
-coepCredentialless: () => true,
-coepDegrade: () => false,
-quiet: false
-};
-</script>
-<script src="/coi-serviceworker.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nora Games</title>
 <meta name="title" content="Nora Games">
 <meta name="description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://daknux.github.io/">
 <meta property="og:title" content="Nora Games">
 <meta property="og:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:url" content="https://daknux.github.io/">
 <meta name="twitter:title" content="Nora Games">
 <meta name="twitter:description" content="Play unbl0cked games like Friday Night Funkin, Sprunki Retake, and 1v1.LOL RELOADED on Nora Games. Fast, free, no downloads, and perfect for school or home.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,7 +190,191 @@ font-family:'Staatliches',sans-serif; font-size:3rem; animation:noraGone .4s eas
 #noraTab, #gamesTab { padding:8px 6px; font-size:1.1rem; opacity:.85; }
 }
 </style>
-</head>
+
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<script defer src="/__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="dee45442662839dd48d91681335d3f67a6734d5a27a184da943b2947ba6be0d8" data-commit-sha="784ee06a964ce0765924f9d1d22afccb03016e20" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8weXdhYnRibWZhOW1hYWhqa3dncW03enBqcCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiJkZWU0NTQ0MjY2MjgzOWRkNDhkOTE2ODEzMzVkM2Y2N2E2NzM0ZDVhMjdhMTg0ZGE5NDNiMjk0N2JhNmJlMGQ4IiwiY29tbWl0X3NoYSI6Ijc4NGVlMDZhOTY0Y2UwNzY1OTI0ZjlkMWQyMmFmY2NiMDMwMTZlMjAiLCJleHAiOjE4MDEzNzg5MDd9.40A-jZVHleuYMsxDN5jVufX1LSsxbgxefr-0f5KwgoQ" data-autocapture="1" data-consent="1"></script><meta property="og:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/aaaD9yWeTPz7JHjGCZkuOaroSh6JDhdUcNgjqJbRuvg/lovp_0ywabtbmfa9maahjkwgqm7zpjp/fce9f5f6709e4fe316f52ee1bb4c58ac_1798786781006.png"><meta name="twitter:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/aaaD9yWeTPz7JHjGCZkuOaroSh6JDhdUcNgjqJbRuvg/lovp_0ywabtbmfa9maahjkwgqm7zpjp/fce9f5f6709e4fe316f52ee1bb4c58ac_1798786781006.png"></head>
 <body class=" dark-mode">
 <script>
 // ===== WHAT'S NEW =====
@@ -578,78 +748,175 @@ document.getElementById('popupBody').innerHTML =
 #ytBox form { display:flex; gap:8px; max-width:640px; margin:0 auto 12px; }
 #ytBox input { flex:1; min-width:0; padding:10px 14px; }
 #ytBox button { padding:9px 14px; }
-#ytPlayer iframe { width:min(800px,100%); aspect-ratio:16 / 9; border:0; }
-#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; max-width:900px; margin:12px auto; }
-#ytResults button { border-radius:12px !important; }
-#ytResults img { width:100%; border-radius:8px; }
+#ytPlayer iframe { width:min(960px,100%); aspect-ratio:16 / 9; border:0; border-radius:12px; }
+#ytPlayer h3 { max-width:960px; margin:10px auto 18px; text-align:left; }
+#ytTopics { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 16px; }
+html:root:root body #ytTopics button[aria-pressed="true"] { background:#00606a !important; border-color:#00d8e8 !important; }
+#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:18px 14px; max-width:1300px; margin:12px auto; }
+html:root:root body #ytResults button { align-self:start; padding:0 0 10px; border:0 !important; border-radius:12px !important; background:transparent !important; text-align:left; overflow:hidden; }
+html:root:root body #ytMore[hidden] { display:none !important; }
+#ytResults img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; border-radius:12px; background:#181c30; }
+#ytResults b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:9px 4px 4px; font-size:.92rem; line-height:1.35; }
+#ytResults small { display:block; margin:0 4px; color:#a9b4c0; font-weight:normal; }
 </style>
 <button id="ytTab" title="YouTube">&#9654;&#65039;</button>
 <div id="ytBox">
 <p><button id="ytClose">Close</button></p>
 <h2>YouTube</h2>
-<form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..."><button>Go</button></form>
-<p id="ytMsg"></p>
+<form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..." aria-label="Search YouTube" maxlength="200"><button>Go</button></form>
+<div id="ytTopics"><button type="button" data-topic="all">All</button><button type="button" data-topic="gaming">Gaming</button><button type="button" data-topic="music">Music</button><button type="button" data-topic="fun">Fun</button><button type="button" data-topic="science">Science</button><button type="button" data-topic="movies">Movies</button></div>
 <div id="ytPlayer"></div>
+<p id="ytMsg" role="status"></p>
 <div id="ytResults"></div>
+<p><button id="ytMore" type="button" hidden>More videos</button></p>
 </div>
 <script>
-// YouTube tab, using the no-cookie player
+// YouTube page, using the no-cookie player. Topics show VIDEOS; searches ask /api/videos.
 (function () {
-// Search needs your own free YouTube Data API key. Paste it between the quotes.
-var KEY = '';
 var $ = function (id) { return document.getElementById(id); };
-function play(id) {
+var VIDEOS = [ // id, title, channel, topic
+["MmB9b5njVbA", "Official Minecraft Trailer", "Minecraft", "gaming"],
+["0e3GPea1Tyg", "$456,000 Squid Game In Real Life!", "MrBeast", "fun"],
+["JXeJANDKwDc", "When This Number Hits 5200 - You Will be Dead", "Kurzgesagt – In a Nutshell", "science"],
+["TnGl01FkMMo", "The Super Mario Bros. Movie | Official Trailer", "Illumination", "movies"],
+["60ItHLz5WEA", "Alan Walker - Faded", "Alan Walker", "music"],
+["zw47_q9wbBE", "The Legend of Zelda: Breath of the Wild - Nintendo Switch Presentation 2017 Trailer", "Nintendo of America", "gaming"],
+["xoxhDk-hwuo", "Glitter Bomb 1.0 vs Porch Pirates", "Mark Rober", "fun"],
+["bHIhgxav9LY", "The Biggest Misconception About Electricity", "Veritasium", "science"],
+["aqz-KE-bpKQ", "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film", "Blender", "movies"],
+["K4DyBUG242c", "Cartoon, Jéja - On & On (feat. Daniel Levi) | Electronic Pop | NCS - Copyright Free Music", "NoCopyrightSounds", "music"],
+["cPJUBQd-PNM", "\"Revenge\" - A Minecraft Parody of Usher's DJ Got Us Fallin' In Love (Music Video)", "CaptainSparklez", "gaming"],
+["MtN1YnoL46Q", "The Duck Song", "forrestfire101", "fun"],
+["GoW8Tf7hTGA", "Star Size Comparison 2", "morn1415", "science"],
+["_cMxraX_5RE", "Sprite Fright - Blender Open Movie", "Blender Studio", "movies"],
+["dQw4w9WgXcQ", "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)", "Rick Astley", "music"],
+["5kcdRBHM7kM", "Super Mario Odyssey - Nintendo Switch Presentation 2017 Trailer", "Nintendo of America", "gaming"],
+["hFZFjoX2cGg", "Backyard Squirrel Maze 1.0- Ninja Warrior Course", "Mark Rober", "fun"],
+["HeQX2HjkcNo", "Math's Fundamental Flaw", "Veritasium", "science"],
+["WhWc3b3KhnY", "Spring - Blender Open Movie", "Blender Studio", "movies"],
+["L_jWHffIx5E", "Smash Mouth - All Star", "SmashMouth", "music"],
+["h7MYJghRWt0", "Die For You ft. Grabbitz // Official Music Video // VALORANT Champions 2021", "VALORANT", "gaming"],
+["J---aiyznGQ", "Keyboard Cat! - THE ORIGINAL!", "Keyboard Cat!", "fun"],
+["7DKv5H5Frt0", "After ten years, it's time to stop weekly videos.", "Tom Scott", "science"],
+["eRsGyueVLvQ", "Sintel - Open Movie by Blender Foundation", "Blender", "movies"],
+["9bZkp7q19f0", "PSY - GANGNAM STYLE(강남스타일) M/V", "officialpsy", "music"],
+["uHGShqcAHlQ", "The Legend of Zelda: Tears of the Kingdom – Official Trailer #3", "Nintendo of America", "gaming"],
+["dMH0bHeiRNg", "Evolution of Dance", "Judson Laipply", "fun"],
+["3LopI4YeC4I", "Why Being Delusional is a Superpower", "Veritasium", "science"],
+["R6MlUcmOul8", "Tears of Steel - Blender VFX Open Movie", "Blender", "movies"],
+["TW9d8vYrVFQ", "Elektronomia - Sky High | Progressive House | NCS - Copyright Free Music", "NoCopyrightSounds", "music"],
+["EwTZ2xpQwpA", "\"Chocolate Rain\" Original Song by Tay Zonday", "TayZonday", "fun"],
+["LXb3EKWsInQ", "COSTA RICA IN 4K 60fps HDR (ULTRA HD)", "Jacob + Katie Schwarz", "science"],
+["Y-rmzh0PI3c", "Cosmos Laundromat - First Cycle. Official Blender Foundation release.", "Blender", "movies"],
+["OPf0YbXqDm0", "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars", "MarkRonson", "music"],
+["jNQXAC9IVRw", "Me at the zoo", "jawed", "fun"],
+["1La4QzGeaaQ", "Peru 8K HDR 60FPS (FUHD)", "Jacob + Katie Schwarz", "science"],
+["JGwWNGJdvx8", "Ed Sheeran - Shape of You (Official Music Video)", "Ed Sheeran", "music"],
+["J2X5mJ3HDYE", "DEAF KEV - Invincible | Glitch Hop | NCS - Copyright Free Music", "NoCopyrightSounds", "music"],
+["fJ9rUzIMcZQ", "Queen – Bohemian Rhapsody (Official Video Remastered)", "Queen Official", "music"],
+["nfWlot6h_JM", "Taylor Swift - Shake It Off", "Taylor Swift", "music"],
+["n8X9_MgEdCg", "TheFatRat - Unity", "TheFatRat", "music"],
+["hT_nvWreIhg", "OneRepublic - Counting Stars", "OneRepublic", "music"],
+["kJQP7kiw5Fk", "Luis Fonsi - Despacito ft. Daddy Yankee", "LuisFonsi", "music"],
+["3nQNiWdeH2Q", "Janji - Heroes Tonight (feat. Johnning) | Progressive House | NCS - Copyright Free Music", "NoCopyrightSounds", "music"],
+["ru0K8uYEZWw", "Justin Timberlake - CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\") (Official Video)", "justintimberlake", "music"],
+["RgKAFK5djSk", "Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack", "Wiz Khalifa Music", "music"],
+["y6120QOlsfU", "Darude - Sandstorm", "Darude", "music"],
+["CevxZvSJLk8", "Katy Perry - Roar", "KatyPerry", "music"],
+["yJg-Y5byMMw", "Warriyo - Mortals (feat. Laura Brehm) | Future Trap | NCS - Copyright Free Music", "NoCopyrightSounds", "music"],
+["ZbZSe6N_BXs", "Pharrell Williams - Happy (Official Video)", "PharrellWilliams", "music"],
+["kXYiU_JCYtU", "Numb (Official Music Video) [4K UPGRADE] – Linkin Park", "Linkin Park", "music"],
+["YQHsXMglC9A", "Adele - Hello (Official Music Video)", "Adele", "music"],
+["pRpeEdMmmQ0", "Shakira - Waka Waka (This Time for Africa) (The Official 2010 FIFA World Cup™ Song)", "shakira", "music"],
+["2Vv-BfVoq4g", "Ed Sheeran - Perfect (Official Music Video)", "Ed Sheeran", "music"],
+["btPJPFnesV4", "Survivor - Eye Of The Tiger (Official HD Video)", "Survivor", "music"],
+["PT2_F-1esPk", "The Chainsmokers - Closer (Lyric) ft. Halsey", "Chainsmokers", "music"],
+["eVTXPUF4Oz4", "In The End [Official HD Music Video] - Linkin Park", "Linkin Park", "music"],
+["09R8_2nJtjg", "Maroon 5 - Sugar (Official Music Video)", "Maroon5", "music"],
+["34Na4j8AVgA", "The Weeknd - Starboy ft. Daft Punk (Official Video)", "TheWeeknd", "music"],
+["fWNaR-rxAic", "Carly Rae Jepsen - Call Me Maybe", "CarlyRaeJepsen", "music"],
+["PIh2xe4jnpk", "MAGIC! - Rude (Official Video)", "ournameismagic", "music"]
+];
+function play(id, title) {
 var frame = document.createElement('iframe');
-frame.setAttribute('credentialless', ''); // lets it load alongside coi-serviceworker
+frame.setAttribute('credentialless', ''); // needed because the page is cross-origin isolated
 frame.referrerPolicy = 'strict-origin-when-cross-origin';
 frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
 frame.allowFullscreen = true;
-frame.title = 'YouTube video';
+frame.title = title || 'YouTube video';
 frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
 $('ytPlayer').replaceChildren(frame);
+if (title) {
+var heading = document.createElement('h3');
+heading.textContent = title;
+$('ytPlayer').appendChild(heading);
+}
 $('ytBox').scrollTop = 0;
 }
 function videoId(text) {
 var m = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
 return m && m[1];
 }
-$('ytForm').onsubmit = function (e) {
-e.preventDefault();
-var text = $('ytSearch').value.trim(), id = videoId(text);
+function addCard(video) {
+var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('b'), channel = document.createElement('small');
+card.type = 'button';
+img.crossOrigin = 'anonymous';
+img.loading = 'lazy';
+img.src = 'https://i.ytimg.com/vi/' + video[0] + '/mqdefault.jpg';
+img.alt = '';
+name.textContent = video[1];
+channel.textContent = video[2];
+card.append(img, name, channel);
+card.onclick = function () { play(video[0], video[1]); };
+$('ytResults').appendChild(card);
+}
+var request = 0; // newest search; answers to older ones are dropped
+function markTopic(topic) {
+document.querySelectorAll('#ytTopics button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.topic === topic)); });
+}
+function show(topic) {
+request++;
 $('ytMsg').textContent = '';
+$('ytMore').hidden = true;
 $('ytResults').textContent = '';
-if (!text) return;
-if (id) return play(id);
-if (!KEY) {
-// no key yet: show the results on YouTube itself
+VIDEOS.forEach(function (v) { if (topic === 'all' || v[3] === topic) addCard(v); });
+markTopic(topic);
+}
+function search(text, page) {
+var mine = ++request;
+if (!page) { $('ytResults').textContent = ''; markTopic(null); }
+$('ytMore').hidden = true;
+$('ytMsg').textContent = page ? 'Loading more...' : 'Searching...';
+fetch('/api/videos?' + new URLSearchParams({ q: text, page: page || '' })).then(function (res) {
+if (!res.ok) throw new Error('Search failed');
+return res.json();
+}).then(function (data) {
+if (mine !== request) return;
+data.videos.forEach(function (v) { addCard([v.id, v.title, v.channel]); });
+$('ytMsg').textContent = $('ytResults').children.length ? 'Results for "' + text + '"' : 'No videos found for "' + text + '".';
+$('ytMore').hidden = !data.next || !data.videos.length;
+$('ytMore').onclick = function () { search(text, data.next); };
+}).catch(function () {
+if (mine !== request) return;
 var link = document.createElement('a');
 link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text);
 link.target = '_blank'; link.rel = 'noopener';
-link.textContent = 'See results on YouTube';
-$('ytMsg').replaceChildren(link, document.createTextNode(', then copy a video link and paste it here.'));
-return;
-}
-$('ytMsg').textContent = 'Searching...';
-fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=strict&maxResults=12&q=' +
-encodeURIComponent(text) + '&key=' + KEY)
-.then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-.then(function (data) {
-$('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
-data.items.forEach(function (item) {
-var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
-img.crossOrigin = 'anonymous';
-img.src = item.snippet.thumbnails.medium.url;
-img.alt = '';
-// titles arrive with HTML codes like &amp;
-name.textContent = new DOMParser().parseFromString(item.snippet.title, 'text/html').body.textContent;
-card.append(img, name);
-card.onclick = function () { play(item.id.videoId); };
-$('ytResults').appendChild(card);
+link.textContent = 'Search on YouTube';
+$('ytMsg').replaceChildren('Search isn\'t working right now. Try again later, or ', link, ' and paste a video link here.');
+if (page) { $('ytMore').hidden = false; $('ytMore').onclick = function () { search(text, page); }; }
 });
-})
-.catch(function () { $('ytMsg').textContent = 'Search did not work. Try again later or paste a video link.'; });
+}
+$('ytForm').onsubmit = function (e) {
+e.preventDefault();
+var text = $('ytSearch').value.trim(), id = videoId(text);
+if (id) return play(id);
+$('ytPlayer').textContent = '';
+if (text) search(text); else show('all');
 };
-$('ytTab').onclick = function () { $('ytBox').style.display = 'block'; };
+document.querySelectorAll('#ytTopics button').forEach(function (b) {
+b.onclick = function () { $('ytSearch').value = ''; $('ytPlayer').textContent = ''; show(b.dataset.topic); };
+});
+$('ytTab').onclick = function () { $('ytBox').style.display = 'block'; if (!$('ytResults').children.length) show('all'); };
 $('ytClose').onclick = function () { $('ytBox').style.display = 'none'; $('ytPlayer').textContent = ''; };
 })();
 </script>
@@ -2665,6 +2932,77 @@ choice('seconds', 'seconds', 'noraSeconds', [['on', 'Show'], ['off', 'Hide']]);
 choice('time zone', 'zone', 'noraZone', [['', 'My device'], ['America/New_York', 'Eastern (US)'], ['America/Chicago', 'Central (US)'], ['America/Denver', 'Mountain (US)'], ['America/Phoenix', 'Arizona'], ['America/Los_Angeles', 'Pacific (US)'], ['America/Anchorage', 'Alaska'], ['Pacific/Honolulu', 'Hawaii'], ['America/Sao_Paulo', 'Brazil (Sao Paulo)'], ['Europe/London', 'London'], ['Europe/Paris', 'Paris'], ['Africa/Cairo', 'Cairo'], ['Asia/Dubai', 'Dubai'], ['Asia/Kolkata', 'India'], ['Asia/Shanghai', 'China'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney'], ['Pacific/Auckland', 'New Zealand'], ['UTC', 'UTC']]);
 document.getElementById('nsReset').addEventListener('click', function () { resets.forEach(function (f) { f(); }); });
 })();
+</script>
+
+<aside
+	id="lovable-badge"
+	role="complementary"
+	dir="ltr"
+	lang="en"
+	aria-label="Edit with Lovable">
+	<a
+		id="lovable-badge-cta" 
+		target="_blank" 
+		href="https://lovable.dev/projects/lovp_0ywabtbmfa9maahjkwgqm7zpjp?utm_source=lovable-badge"
+		rel="noopener nofollow"
+		aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"/>
+      <stop offset=".394" stop-color="#FE3F21"/>
+      <stop offset=".608" stop-color="#F858BC"/>
+      <stop offset=".929" stop-color="#575ECF"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+</span>
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button 
+		id="lovable-badge-close"
+		aria-label="Dismiss"
+		title="Dismiss"
+		type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
+		</svg>
+	</button>
+</aside>
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
 </script>
 </body>
 </html>
