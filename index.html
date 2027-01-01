@@ -566,83 +566,151 @@ document.getElementById('popupBody').innerHTML =
 </script>
 <style>
 #ytTab { position:fixed; left:0; top:28%; z-index:100000; border-radius:0 14px 14px 0 !important; padding:14px 10px; font-size:1.4rem; }
-#ytBox { display:none; position:fixed; inset:0; z-index:100002; overflow-y:auto; background:#12032b; padding:12px; text-align:center; font-family:sans-serif; }
+#ytBox { display:none; position:fixed; inset:0; z-index:100002; overflow-y:auto; background:#0f0f0f; color:#fff; padding:12px 16px; text-align:center; font-family:Roboto,Arial,sans-serif; }
 #ytBox form { display:flex; gap:8px; max-width:640px; margin:0 auto 12px; }
-#ytBox input { flex:1; min-width:0; padding:10px 14px; }
-#ytBox button { padding:9px 14px; }
-#ytPlayer iframe { width:min(800px,100%); aspect-ratio:16 / 9; border:0; }
-#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; max-width:900px; margin:12px auto; }
-#ytResults button { border-radius:12px !important; }
-#ytResults img { width:100%; border-radius:8px; }
+#ytBox input { flex:1; min-width:0; padding:10px 18px; border-radius:999px !important; }
+#ytBox button { padding:9px 16px; border-radius:999px !important; }
+#ytPlayer iframe { width:min(1100px,100%); aspect-ratio:16 / 9; border:0; border-radius:12px; }
+#ytResults { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:32px 16px; max-width:1600px; margin:16px auto; text-align:left; }
+.yt-card { cursor:pointer; }
+.yt-thumb { position:relative; }
+.yt-thumb img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; border-radius:12px; }
+.yt-time { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.8); border-radius:4px; padding:1px 5px; font-size:.75rem; font-weight:700; }
+.yt-info { display:flex; gap:12px; margin-top:12px; }
+.yt-face { flex:none; width:36px; height:36px; border-radius:50%; background:#5b21b6; display:grid; place-items:center; font-weight:700; }
+.yt-name { font-weight:600; line-height:1.35; }
+.yt-sub { opacity:.65; font-size:.85rem; margin-top:4px; }
 </style>
 <button id="ytTab" title="YouTube">&#9654;&#65039;</button>
 <div id="ytBox">
-<p><button id="ytClose">Close</button></p>
-<h2>YouTube</h2>
+<p style="text-align:right;margin:0"><button id="ytClose">Close</button></p>
+<h2 id="ytHomeBtn" style="cursor:pointer">YouTube</h2>
 <form id="ytForm"><input id="ytSearch" type="text" placeholder="Search, or paste a video link..."><button>Go</button></form>
 <p id="ytMsg"></p>
 <div id="ytPlayer"></div>
 <div id="ytResults"></div>
 </div>
 <script>
-// YouTube tab, using the no-cookie player
+// YouTube tab: home page, search and the no-cookie player
 (function () {
-// Search needs your own free YouTube Data API key. Paste it between the quotes.
+// A free YouTube Data API key fills the home page and search. Paste it between the quotes.
 var KEY = '';
+// Videos that always show on the home page when there is no key. Add more IDs here.
+var PICKS = ['DqKyRmVy0ao'];
+var API = 'https://www.googleapis.com/youtube/v3/';
 var $ = function (id) { return document.getElementById(id); };
-function play(id) {
+function el(tag, cls, text, parent) { var e = document.createElement(tag); e.className = cls; e.textContent = text || ''; if (parent) parent.appendChild(e); return e; }
+function history() { try { return JSON.parse(localStorage.getItem('noraYt')) || []; } catch (e) { return []; } }
+function remember(v) {
+var list = [v].concat(history().filter(function (o) { return o.id !== v.id; })).slice(0, 24);
+try { localStorage.setItem('noraYt', JSON.stringify(list)); } catch (e) {}
+}
+function title(v) {
+return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v.id))
+.then(function (r) { return r.json(); })
+.then(function (d) { v.title = d.title; v.channel = d.author_name; return v; })
+.catch(function () { return v; });
+}
+function card(v) {
+var c = el('div', 'yt-card', '', $('ytResults'));
+c.tabIndex = 0; c.setAttribute('role', 'button');
+var thumb = el('div', 'yt-thumb', '', c), img = el('img', '', '', thumb);
+img.crossOrigin = 'anonymous'; img.alt = '';
+img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+if (v.time) el('span', 'yt-time', v.time, thumb);
+var info = el('div', 'yt-info', '', c), face = el('div', 'yt-face', '', info), text = el('div', '', '', info);
+var name = el('div', 'yt-name', '', text), sub = el('div', 'yt-sub', '', text);
+function fill() {
+name.textContent = v.title || 'YouTube video';
+face.textContent = (v.channel || 'Y').charAt(0).toUpperCase();
+sub.textContent = [v.channel, v.extra].filter(Boolean).join(' \u00b7 ');
+}
+fill();
+if (!v.title) title(v).then(fill);
+c.onclick = function () { play(v.id, 0, v); };
+c.onkeydown = function (e) { if (e.key === 'Enter') c.click(); };
+}
+function play(id, start, v) {
 var frame = document.createElement('iframe');
 frame.setAttribute('credentialless', ''); // lets it load alongside coi-serviceworker
 frame.referrerPolicy = 'strict-origin-when-cross-origin';
 frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
 frame.allowFullscreen = true;
 frame.title = 'YouTube video';
-frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playlist=' + id + '&autoplay=1&iv_load_policy=3&loop=1&start=' + (start || '');
 $('ytPlayer').replaceChildren(frame);
 $('ytBox').scrollTop = 0;
+v = v || { id: id };
+if (v.title) remember(v); else title(v).then(remember);
 }
 function videoId(text) {
 var m = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
 return m && m[1];
 }
-$('ytForm').onsubmit = function (e) {
-e.preventDefault();
-var text = $('ytSearch').value.trim(), id = videoId(text);
-$('ytMsg').textContent = '';
-$('ytResults').textContent = '';
-if (!text) return;
-if (id) return play(id);
-if (!KEY) {
-// no key yet: show the results on YouTube itself
-var link = document.createElement('a');
-link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text);
-link.target = '_blank'; link.rel = 'noopener';
-link.textContent = 'See results on YouTube';
-$('ytMsg').replaceChildren(link, document.createTextNode(', then copy a video link and paste it here.'));
-return;
+function playLink(text) {
+var id = videoId(text), t = text.match(/[?&](?:t|start)=(\d+)/);
+if (id) play(id, t && t[1]);
+return !!id;
 }
-$('ytMsg').textContent = 'Searching...';
-fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=strict&maxResults=12&q=' +
-encodeURIComponent(text) + '&key=' + KEY)
-.then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-.then(function (data) {
-$('ytMsg').textContent = data.items.length ? '' : 'No videos found.';
-data.items.forEach(function (item) {
-var card = document.createElement('button'), img = document.createElement('img'), name = document.createElement('div');
-img.crossOrigin = 'anonymous';
-img.src = item.snippet.thumbnails.medium.url;
-img.alt = '';
-// titles arrive with HTML codes like &amp;
-name.textContent = new DOMParser().parseFromString(item.snippet.title, 'text/html').body.textContent;
-card.append(img, name);
-card.onclick = function () { play(item.id.videoId); };
-$('ytResults').appendChild(card);
+function length(iso) {
+var m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso) || [];
+var h = +m[1] || 0, min = +m[2] || 0, s = ('0' + (+m[3] || 0)).slice(-2);
+return h ? h + ':' + ('0' + min).slice(-2) + ':' + s : min + ':' + s;
+}
+function ago(date) {
+var days = Math.floor((Date.now() - new Date(date)) / 864e5);
+return days < 1 ? 'today' : days < 30 ? days + 'd ago' : days < 365 ? Math.floor(days / 30) + 'mo ago' : Math.floor(days / 365) + 'y ago';
+}
+function get(path) { return fetch(API + path + '&key=' + KEY).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); }
+// turns a list of video IDs or a chart into cards with length, views and age
+var turn = 0;
+function load(query) {
+var mine = ++turn;
+$('ytMsg').textContent = 'Loading...';
+var ready = query ? get('search?part=id&type=video&videoEmbeddable=true&safeSearch=strict&maxResults=24&q=' + encodeURIComponent(query))
+.then(function (d) { return 'id=' + d.items.map(function (i) { return i.id.videoId; }).join(','); }) : Promise.resolve('chart=mostPopular&regionCode=US&maxResults=24');
+ready.then(function (which) { return get('videos?part=snippet,contentDetails,statistics&' + which); })
+.then(function (d) {
+if (mine !== turn) return;
+$('ytMsg').textContent = d.items.length ? '' : 'No videos found.';
+$('ytResults').textContent = '';
+d.items.forEach(function (i) {
+if ((i.contentDetails.contentRating || {}).ytRating === 'ytAgeRestricted') return;
+var views = new Intl.NumberFormat('en', { notation: 'compact' }).format(i.statistics.viewCount || 0);
+card({ id: i.id, title: i.snippet.title, channel: i.snippet.channelTitle, time: length(i.contentDetails.duration), extra: views + ' views \u00b7 ' + ago(i.snippet.publishedAt) });
 });
 })
-.catch(function () { $('ytMsg').textContent = 'Search did not work. Try again later or paste a video link.'; });
+.catch(function () { if (mine === turn) $('ytMsg').textContent = 'Videos did not load. Check the key or paste a video link.'; });
+}
+function home() {
+turn++;
+$('ytPlayer').textContent = ''; $('ytResults').textContent = ''; $('ytMsg').textContent = '';
+if (KEY) return load('');
+var seen = history(), ids = seen.map(function (v) { return v.id; });
+seen.concat(PICKS.filter(function (id) { return ids.indexOf(id) < 0; }).map(function (id) { return { id: id }; })).forEach(card);
+}
+$('ytForm').onsubmit = function (e) {
+e.preventDefault();
+var text = $('ytSearch').value.trim();
+$('ytMsg').textContent = '';
+if (!text) return home();
+if (playLink(text)) return;
+$('ytResults').textContent = ''; $('ytPlayer').textContent = '';
+if (KEY) return load(text);
+var link = el('a', '', 'See results on YouTube');
+link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text);
+link.target = '_blank'; link.rel = 'noopener';
+$('ytMsg').replaceChildren(link, document.createTextNode(', then copy a video link and paste it here.'));
 };
-$('ytTab').onclick = function () { $('ytBox').style.display = 'block'; };
+$('ytHomeBtn').onclick = function () { $('ytSearch').value = ''; home(); };
+$('ytTab').onclick = function () { $('ytBox').style.display = 'block'; if (!$('ytPlayer').firstChild) home(); };
 $('ytClose').onclick = function () { $('ytBox').style.display = 'none'; $('ytPlayer').textContent = ''; };
+// lets the front page search box open video links here
+window.noraYouTube = function (url) {
+if (!videoId(url)) return false;
+document.querySelector('#noraDock [data-s="yt"]').click();
+return playLink(url);
+};
 })();
 </script>
 <script>
@@ -2015,8 +2083,8 @@ e.preventDefault();
 var text = $('neoSearch').value.trim();
 if (!text) return;
 var isLink = /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text);
-var url = isLink ? (/^https?:/i.test(text) ? text : 'https://' + text) : 'https://www.google.com/search?safe=active&q=' + encodeURIComponent(text);
-if (isLink) window.neoView(url); else window.open(url, '_blank', 'noopener');
+var url = isLink ? (/^https?:/i.test(text) ? text : 'https://' + text) : (window.noraEngine || 'https://www.google.com/search?safe=active&q=') + encodeURIComponent(text);
+if (isLink) { if (!(window.noraYouTube && window.noraYouTube(url))) window.neoView(url); } else window.open(url, '_blank', 'noopener');
 };
 for (var i = 0; i < 35; i++) {
 var d = document.createElement('span'), size = 4 + Math.random() * 30;
@@ -2409,6 +2477,85 @@ check();
 
 // to test it, add #fireworks to the end of the site address and reload
 if (location.hash === '#fireworks') show();
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+html:root:root body #noraPanel { padding:28px max(16px,calc((100% - 1120px)/2)) !important; font-family:Poppins,sans-serif !important; color:#fff; text-align:left; }
+#noraPanel > h2 { font-size:2.2rem; margin:0; }
+.sc-sub, .sc-card > p { color:rgba(255,255,255,.7); margin:2px 0 14px; }
+.sc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:16px; margin:16px 0; }
+.sc-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:20px; }
+.sc-card h3 { margin:0; font-size:1.3rem; }
+html:root:root body #noraPanel .sc-card button:not([data-theme]), html:root:root body #nsClose { width:auto !important; margin:4px 6px 4px 0 !important; padding:9px 16px; background:rgba(255,255,255,.1) !important; border:1px solid rgba(255,255,255,.2) !important; border-radius:8px !important; color:#fff !important; }
+html:root:root body #noraPanel .sc-card button[data-theme] { width:auto; margin:4px 4px 4px 0; }
+html:root:root body #noraPanel select, html:root:root body #noraPanel input[type=url], html:root:root body #nsFind { background:rgba(0,0,0,.35) !important; color:#fff !important; border:1px solid rgba(255,255,255,.2) !important; border-radius:8px !important; padding:10px; }
+html:root:root body #noraPanel input[type=checkbox] { appearance:none; -webkit-appearance:none; flex:none; width:46px; height:26px; margin:0; position:relative; cursor:pointer; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.2); border-radius:99px; }
+html:root:root body #noraPanel input[type=checkbox]::after { content:''; position:absolute; top:4px; left:4px; width:16px; height:16px; border-radius:50%; background:#aaa; transition:left .2s; }
+html:root:root body #noraPanel input[type=checkbox]:checked { background:#5b21b6; }
+html:root:root body #noraPanel input[type=checkbox]:checked::after { left:24px; background:#fff; }
+#noraPanel option { background:#000; color:#fff; }
+</style>
+<script>
+// card layout for Settings
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var p = $('noraPanel'), find = $('nsFind'), close = $('nsClose');
+function make(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+var title = p.querySelector('h2'); title.textContent = 'settings';
+var sub = make('div', 'customize Nora Games, your own way.'); sub.className = 'sc-sub'; title.after(sub);
+var grid = make('div'); grid.className = 'sc-grid'; p.insertBefore(grid, close);
+function top(el) { while (el && el.parentNode !== p) el = el.parentNode; return el; }
+function card(name, desc, items) {
+var c = make('div', '', grid); c.className = 'sc-card';
+make('h3', name, c); make('p', desc, c);
+var body = make('div', '', c); body.className = 'sc-body';
+items.forEach(function (x) { var el = typeof x === 'string' ? top($(x)) : x; if (el) body.appendChild(el); });
+return body;
+}
+function saved(key, start) { try { var v = localStorage.getItem(key); return v === null ? start : v; } catch (e) { return start; } }
+function save(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
+
+var anti = make('input'); anti.type = 'checkbox'; anti.checked = saved('nora_anti', '') === 'on';
+var antiRow = make('label', 'enable anti close'); antiRow.appendChild(anti);
+anti.onchange = function () { save('nora_anti', anti.checked ? 'on' : ''); };
+window.addEventListener('beforeunload', function (e) { if (anti.checked) { e.preventDefault(); e.returnValue = ''; } });
+
+var urls = { Google: 'https://www.google.com/search?safe=active&q=', DuckDuckGo: 'https://duckduckgo.com/?kp=1&q=', Bing: 'https://www.bing.com/search?adlt=strict&q=' };
+var engine = make('select'); Object.keys(urls).forEach(function (n) { make('option', n, engine); });
+engine.value = urls[saved('nora_engine', 'Google')] ? saved('nora_engine', 'Google') : 'Google';
+engine.onchange = function () { window.noraEngine = urls[engine.value]; save('nora_engine', engine.value); };
+engine.onchange();
+var engineRow = make('label', 'search engine'); engineRow.appendChild(engine);
+
+card('themes', 'change the site colors', [top(p.querySelector('[data-theme]')), 'nsColor', top(p.querySelector('[data-color]'))]);
+card('background', 'use your own picture', ['nsBg', 'nsBgMsg', 'nsBgClear']);
+card('effects', 'snow, rain, trails and more', ['nsEffect', 'nsAmount', 'nsSpeed', 'nsFx', 'mx_trail', 'mx_sparks', 'nf_tilt']);
+card('game boxes', 'how the games look', ['nsSize', 'nsFeat', 'nf_circle', 'nf_nonames', 'nf_small', 'nf_rainbow', 'mx_square']);
+card('text', 'make it easier to read', ['mx_font', 'mx_large', 'nf_bold', 'mx_contrast', 'nf_center', 'mx_roomy']);
+card('screen', 'color and brightness', ['mx_dim', 'nf_gray', 'nf_night', 'nf_logo', 'nf_pulse']);
+card('layout', 'show or hide things', ['nf_noclock', 'nf_nohello', 'nf_nofoot', 'nf_noyt', 'nf_sticky', 'mx_up', 'mx_slash']);
+card('anti close', 'ask before this tab closes or reloads', [antiRow]);
+card('search engine', 'choose your search engine', [engineRow]);
+card('panic key', 'press it to jump back home', ['nsPanic']);
+var actions = card('quick actions', 'handy buttons', ['nsFull', 'nsTop', 'nsReset']);
+var rest = Array.from(p.children).filter(function (el) { return [title, sub, find, grid, close].indexOf(el) < 0 && el.tagName !== 'H3'; });
+if (rest.length) card('other', 'everything else', rest);
+p.querySelectorAll(':scope > h3').forEach(function (h) { h.remove(); });
+grid.appendChild(actions.parentNode);
+$('nsReset').addEventListener('click', function () { anti.checked = false; anti.onchange(); engine.value = 'Google'; engine.onchange(); });
+
+find.oninput = function () {
+var t = find.value.trim().toLowerCase();
+Array.from(grid.children).forEach(function (c) {
+var all = !t || c.querySelector('h3').textContent.indexOf(t) > -1, any = all;
+Array.from(c.querySelector('.sc-body').children).forEach(function (r) {
+var show = all || r.textContent.toLowerCase().indexOf(t) > -1;
+r.style.display = show ? '' : 'none'; any = any || show;
+});
+c.style.display = any ? '' : 'none';
+});
+};
 })();
 </script>
 </body>
