@@ -1746,12 +1746,9 @@ function clock(sec) { return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice
 function addLiveConverter(panel, convert) { var t = addTextArea(panel), out = createElement('p', '', panel); out.style.cssText = 'word-break:break-word;user-select:all;font-size:1.3rem'; t.oninput = function () { out.textContent = convert(t.value); }; }
 var morse = { a:'.-', b:'-...', c:'-.-.', d:'-..', e:'.', f:'..-.', g:'--.', h:'....', i:'..', j:'.---', k:'-.-', l:'.-..', m:'--', n:'-.', o:'---', p:'.--.', q:'--.-', r:'.-.', s:'...', t:'-', u:'..-', v:'...-', w:'.--', x:'-..-', y:'-.--', z:'--..', ' ':'/' };
 Object.assign(toolKit.tools, {
-'New Year Countdown': function (panel) {
+'Holiday Countdown': function (panel) {
 var out = addLargeText(panel, '');
-function draw() {
-var now = new Date(), end = new Date(now.getFullYear() + 1, 0, 1), left = Math.floor((end - now) / 1000);
-out.textContent = Math.floor(left / 86400) + 'd ' + Math.floor(left % 86400 / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm ' + left % 60 + 's until ' + end.getFullYear();
-}
+function draw() { out.textContent = window.noraNextHoliday(); }
 draw(); toolKit.repeatWhileOpen(draw, 1000);
 },
 'World Clock': function (panel) {
@@ -2203,7 +2200,7 @@ html:root:root .nx-box .mx-wrap > span > button + button { position:absolute; to
 </style>
 <script>
 (function () {
-var icons = { 'Binary Converter':'💻', 'Calculator':'🧮', 'Calendar':'📅', 'Coin Flip':'🪙', 'Color Palette':'🎨', 'Color Picker':'🖌️', 'Countdown':'⏳', 'Days Until':'📆', 'Dice Roller':'🎲', 'Drawing Pad':'✏️', 'Emoji Copier':'😀', 'Flashcards':'🃏', 'Focus Timer':'🎯', 'Grade Average':'💯', 'Magic 8 Ball':'🎱', 'Morse Code':'📡', 'Name Picker':'🙋', 'New Year Countdown':'🎉', 'Notepad':'📝', 'Password Maker':'🔑', 'Percent Calculator':'％', 'Prime Checker':'🔢', 'Random Number':'❓', 'Reverse Text':'🔁', 'Roman Numerals':'🏛️', 'Scoreboard':'🏆', 'Stopwatch':'⏱️', 'Tally Counter':'➕', 'Team Splitter':'👥', 'Text Case':'🔤', 'Times Table':'✖️', 'Tip Calculator':'💵', 'To-Do List':'✅', 'Unit Converter':'📏', 'Word Counter':'📚', 'World Clock':'🌍' };
+var icons = { 'Binary Converter':'💻', 'Calculator':'🧮', 'Calendar':'📅', 'Coin Flip':'🪙', 'Color Palette':'🎨', 'Color Picker':'🖌️', 'Countdown':'⏳', 'Days Until':'📆', 'Dice Roller':'🎲', 'Drawing Pad':'✏️', 'Emoji Copier':'😀', 'Flashcards':'🃏', 'Focus Timer':'🎯', 'Grade Average':'💯', 'Magic 8 Ball':'🎱', 'Morse Code':'📡', 'Name Picker':'🙋', 'Holiday Countdown':'🎉', 'Notepad':'📝', 'Password Maker':'🔑', 'Percent Calculator':'％', 'Prime Checker':'🔢', 'Random Number':'❓', 'Reverse Text':'🔁', 'Roman Numerals':'🏛️', 'Scoreboard':'🏆', 'Stopwatch':'⏱️', 'Tally Counter':'➕', 'Team Splitter':'👥', 'Text Case':'🔤', 'Times Table':'✖️', 'Tip Calculator':'💵', 'To-Do List':'✅', 'Unit Converter':'📏', 'Word Counter':'📚', 'World Clock':'🌍' };
 function paint() {
 document.querySelectorAll('.nx-box .mx-wrap > span > button:first-child:not([data-icon])').forEach(function (b) {
 var name = b.textContent, hue = 0;
@@ -2230,14 +2227,14 @@ b.onclick = function () { window.open('https://discord.gg/UCeYRVYJr', '_blank', 
 document.getElementById('neoTiles').after(b);
 })();
 </script>
-<style id="noraNewYear">
-#neoNewYear { font-size:1.4rem; font-weight:bold; font-variant-numeric:tabular-nums; text-shadow:0 0 14px currentColor; }
-.nf-noclock #neoNewYear { display:none; }
+<style id="noraHoliday">
+#neoHoliday { font-size:1.4rem; font-weight:bold; font-variant-numeric:tabular-nums; text-shadow:0 0 14px currentColor; }
+.nf-noclock #neoHoliday { display:none; }
 </style>
 <script>
 (function () {
 var out = document.createElement('div');
-out.id = 'neoNewYear';
+out.id = 'neoHoliday';
 document.getElementById('neoTime').after(out);
 function easter(y) {
 var a = y % 19, b = Math.floor(y / 100), c = y % 100;
@@ -2246,19 +2243,27 @@ var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
 var n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
 return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
 }
+// the count-th weekday of a month (month 0 is January, weekday 1 is Monday)
+function nth(y, month, weekday, count) {
+return new Date(y, month, 1 + (weekday - new Date(y, month, 1).getDay() + 7) % 7 + (count - 1) * 7);
+}
 function holidays(y) {
 var thanks = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; // 4th Thursday of November
 return [
-['New Year', new Date(y, 0, 1), '\ud83c\udf86', '#ffd84d'],
+['Martin Luther King Jr. Day', nth(y, 0, 1, 3), '\u270a', '#ffd84d'],
 ["Valentine's Day", new Date(y, 1, 14), '\ud83d\udc9d', '#ff6fa5'],
+["Presidents' Day", nth(y, 1, 1, 3), '\ud83c\udfdb\ufe0f', '#9fd0ff'],
 ["St. Patrick's Day", new Date(y, 2, 17), '\u2618\ufe0f', '#3ddc6a'],
 ['Easter', easter(y), '\ud83d\udc30', '#c9a6ff'],
+['Memorial Day', new Date(y, 4, 31 - (new Date(y, 4, 31).getDay() + 6) % 7), '\ud83c\udf96\ufe0f', '#ff9a9a'],
 ['Fourth of July', new Date(y, 6, 4), '\ud83c\uddfa\ud83c\uddf8', '#6fb1ff'],
+['Labor Day', nth(y, 8, 1, 1), '\ud83d\udee0\ufe0f', '#ffc15a'],
 ['Halloween', new Date(y, 9, 31), '\ud83c\udf83', '#ff8c1a'],
 ['Thanksgiving', new Date(y, 10, thanks), '\ud83e\udd83', '#e0a060'],
 ['Christmas', new Date(y, 11, 25), '\ud83c\udf84', '#ff5a5a']
 ];
 }
+window.noraNextHoliday = function () { draw(); return out.textContent; };
 function draw() {
 var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 var h = holidays(now.getFullYear()).concat(holidays(now.getFullYear() + 1)).find(function (x) { return x[1] >= today; });
@@ -2342,7 +2347,7 @@ random(choices)();
 .neo-dot:nth-of-type(n+9) { display:none; }
 .neo-dot { opacity:.25 !important; }
 #neoHero { gap:14px; }
-#neoNewYear { font-size:1rem; text-shadow:none; }
+#neoHoliday { font-size:1rem; text-shadow:none; }
 #neoStreak { padding:0; font-size:.95rem; background:none; box-shadow:none; color:#ffa64d; }
 html:root:root body #neoFun #neoDaily { flex-direction:row; width:auto; max-width:92vw; gap:12px; margin-top:18px; padding:8px 18px 8px 8px; }
 #neoDaily img { width:52px; }
@@ -2358,57 +2363,6 @@ var pick = document.getElementById('nsEffect');
 pick.value = 'none'; pick.dispatchEvent(new Event('change'));
 localStorage.setItem('noraCalm', '1');
 } catch (e) {}
-})();
-</script>
-<!-- New Year fireworks: paste all of this just above </body> in index.html -->
-<script>
-(function () {
-function show() {
-var c = document.createElement('canvas'), pen = c.getContext('2d');
-c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:300000;pointer-events:none';
-document.body.appendChild(c);
-var bits = [], start = Date.now(), nextBurst = 0;
-function frame() {
-var w = window.innerWidth, h = window.innerHeight, age = Date.now() - start;
-if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-pen.clearRect(0, 0, w, h);
-// a new burst every half second for 30 seconds
-if (age < 30000 && age > nextBurst) {
-nextBurst = age + 500;
-var x = w * (0.15 + Math.random() * 0.7), y = h * (0.15 + Math.random() * 0.4), hue = Math.random() * 360;
-for (var i = 0; i < 70; i++) {
-var a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 5;
-bits.push({ x: x, y: y, dx: Math.cos(a) * s, dy: Math.sin(a) * s, life: 1, color: 'hsl(' + hue + ',100%,65%)' });
-}
-}
-bits = bits.filter(function (b) { return b.life > 0; });
-bits.forEach(function (b) {
-b.x += b.dx; b.y += b.dy; b.dy += 0.05; b.dx *= 0.98; b.life -= 0.012;
-pen.globalAlpha = Math.max(0, b.life);
-pen.fillStyle = b.color;
-pen.fillRect(b.x, b.y, 3, 3);
-});
-pen.globalAlpha = 1;
-pen.fillStyle = '#ffd84d';
-pen.textAlign = 'center';
-pen.font = 'bold ' + Math.min(64, w / 11) + 'px sans-serif';
-pen.fillText('Happy New Year!', w / 2, h * 0.12);
-if (age < 30000 || bits.length) requestAnimationFrame(frame); else c.remove();
-}
-frame();
-}
-
-// goes off at midnight, or when someone opens the site on January 1
-var done = false;
-function check() {
-var d = new Date();
-if (!done && d.getMonth() === 0 && d.getDate() === 1) { done = true; show(); }
-}
-setInterval(check, 500);
-check();
-
-// to test it, add #fireworks to the end of the site address and reload
-if (location.hash === '#fireworks') show();
 })();
 </script>
 <style>
