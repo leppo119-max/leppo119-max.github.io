@@ -2490,6 +2490,145 @@ c.style.display = any ? '' : 'none';
 };
 })();
 </script>
+<style>
+#nmBox { display:none; position:fixed; top:0; right:0; bottom:0; left:64px; z-index:100002; flex-direction:column; background:var(--neo-bg,#000); color:#fff; font-family:Poppins,sans-serif; }
+#nmScroll { flex:1; overflow-y:auto; padding:24px 16px; }
+#nmBox h1 { text-align:center; font-size:3rem; margin:0 0 20px; }
+#nmForm { display:flex; max-width:560px; margin:auto; }
+html:root:root body #nmBox #nmSearch { flex:1; min-width:0; padding:13px 16px; color:#fff !important; background:rgba(255,255,255,.1) !important; border:0 !important; border-radius:12px !important; }
+html:root:root body #nmBox button { background:transparent !important; border:0 !important; color:#fff !important; cursor:pointer; padding:8px 10px; width:auto; }
+html:root:root body #nmBox .on { color:#b794ff !important; font-weight:700; }
+#nmTabs { text-align:center; margin:14px 0; }
+#nmMsg { text-align:center; opacity:.7; }
+.nm-row { display:flex; align-items:center; gap:10px; max-width:1000px; margin:auto; padding:8px; border-radius:10px; cursor:pointer; }
+.nm-row:hover { background:rgba(255,255,255,.08); }
+.nm-row img, #nmArt { width:42px; height:42px; border-radius:6px; flex:none; object-fit:cover; }
+.nm-text { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.nm-text small { display:block; opacity:.6; }
+#nmBar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:10px 16px; background:rgba(0,0,0,.45); }
+#nmNow { display:flex; align-items:center; gap:10px; flex:1 1 180px; min-width:0; }
+#nmMid { flex:2 1 260px; text-align:center; }
+#nmSeek { width:100%; }
+#nmVol { width:90px; }
+</style>
+<div id="nmBox">
+<div id="nmScroll">
+<h1>Music</h1>
+<form id="nmForm"><input id="nmSearch" type="text" placeholder="Search songs..."></form>
+<div id="nmTabs"><button data-v="discover">discover</button><button data-v="liked">liked songs</button><button data-v="queue">queue</button><button data-v="history">history</button></div>
+<p id="nmMsg"></p>
+<div id="nmList"></div>
+</div>
+<div id="nmBar">
+<div id="nmNow"><img id="nmArt" alt="" hidden><div class="nm-text" id="nmTitle">Nothing playing</div></div>
+<div id="nmMid"><button id="nmLike" title="Like">&#9825;</button><button id="nmPrev" title="Previous">&#9198;&#65038;</button><button id="nmPlay" title="Play or pause">&#9654;&#65038;</button><button id="nmNext" title="Next">&#9197;&#65038;</button><button id="nmLoop" title="Repeat song">&#8635;</button><input id="nmSeek" type="range" min="0" max="1000" value="0" aria-label="Song position"></div>
+<input id="nmVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+</div>
+</div>
+<script>
+// Music page, using the free Audius catalog
+(function () {
+var KEY = ''; // optional free key from api.audius.co/plans
+var API = 'https://api.audius.co/v1/tracks/';
+var auth = 'app_name=NoraGames' + (KEY ? '&api_key=' + KEY : '');
+var $ = function (id) { return document.getElementById(id); };
+var audio = new Audio(), found = [], queue = [], now = null, view = 'discover', turn = 0;
+function read(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function has(list, t) { return list.some(function (o) { return o.id === t.id; }); }
+function time(s) { return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); }
+function heart(t) { return t && has(read('noraLiked'), t) ? '\u2665' : '\u2661'; }
+function like(t) {
+var list = read('noraLiked');
+write('noraLiked', has(list, t) ? list.filter(function (o) { return o.id !== t.id; }) : [t].concat(list));
+$('nmLike').textContent = heart(now); draw();
+}
+function label(box, t) {
+box.textContent = t.title;
+var s = document.createElement('small'); s.textContent = t.artist; box.appendChild(s);
+}
+function draw() {
+var list = view === 'liked' ? read('noraLiked') : view === 'history' ? read('noraPlayed') : view === 'queue' ? queue : found;
+$('nmList').textContent = '';
+document.querySelectorAll('#nmTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === view); });
+$('nmMsg').textContent = list.length ? '' : 'Nothing here yet.';
+list.forEach(function (t) {
+var row = document.createElement('div'); row.className = 'nm-row';
+var img = document.createElement('img'); img.crossOrigin = 'anonymous'; img.alt = ''; if (t.art) img.src = t.art;
+var text = document.createElement('div'); text.className = 'nm-text' + (now && now.id === t.id ? ' on' : ''); label(text, t);
+var len = document.createElement('small'); len.textContent = time(t.length);
+row.append(img, text, len);
+[[heart(t), 'Like', function () { like(t); }], ['+', 'Add to queue', function () { if (!has(queue, t)) queue.push(t); draw(); }]].forEach(function (a) {
+var b = document.createElement('button'); b.textContent = a[0]; b.title = a[1];
+b.onclick = function (e) { e.stopPropagation(); a[2](); };
+row.appendChild(b);
+});
+row.onclick = function () { if (view !== 'queue') queue = list.slice(); play(t); };
+$('nmList').appendChild(row);
+});
+}
+function load(path) {
+var mine = ++turn;
+view = 'discover'; found = []; draw(); $('nmMsg').textContent = 'Loading...';
+fetch(API + path + auth)
+.then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+.then(function (d) {
+if (mine !== turn) return;
+found = (d.data || []).filter(function (t) { return t.is_streamable !== false; }).map(function (t) {
+return { id: t.id, title: t.title, artist: t.user.name, length: t.duration, art: (t.artwork || {})['150x150'] };
+});
+draw();
+})
+.catch(function () { if (mine === turn) $('nmMsg').textContent = 'Music did not load. Try again.'; });
+}
+function play(t) {
+now = t;
+audio.src = API + t.id + '/stream?' + auth;
+audio.play().catch(function () {});
+label($('nmTitle'), t);
+$('nmArt').hidden = !t.art;
+if (t.art) { $('nmArt').crossOrigin = 'anonymous'; $('nmArt').src = t.art; }
+$('nmLike').textContent = heart(t);
+write('noraPlayed', [t].concat(read('noraPlayed').filter(function (o) { return o.id !== t.id; })).slice(0, 50));
+draw();
+}
+function step(n) {
+if (!queue.length) return;
+var i = queue.findIndex(function (o) { return now && o.id === now.id; });
+play(queue[(i + n + queue.length) % queue.length]);
+}
+$('nmPlay').onclick = function () { if (!now) return step(1); if (audio.paused) audio.play(); else audio.pause(); };
+$('nmPrev').onclick = function () { step(-1); };
+$('nmNext').onclick = function () { step(1); };
+$('nmLike').onclick = function () { if (now) like(now); };
+$('nmLoop').onclick = function () { audio.loop = !audio.loop; this.classList.toggle('on', audio.loop); };
+$('nmVol').oninput = function () { audio.volume = +this.value; };
+$('nmSeek').oninput = function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; };
+audio.ontimeupdate = function () { if (audio.duration) $('nmSeek').value = audio.currentTime / audio.duration * 1000; };
+audio.onplay = function () { $('nmPlay').textContent = '\u23f8\ufe0e'; };
+audio.onpause = function () { $('nmPlay').textContent = '\u25b6\ufe0e'; };
+audio.onended = function () { step(1); };
+audio.onerror = function () { $('nmMsg').textContent = 'That song would not play. Try another one.'; };
+$('nmForm').onsubmit = function (e) {
+e.preventDefault();
+var q = $('nmSearch').value.trim();
+load(q ? 'search?query=' + encodeURIComponent(q) + '&' : 'trending?');
+};
+document.querySelectorAll('#nmTabs button').forEach(function (b) { b.onclick = function () { view = b.dataset.v; draw(); }; });
+// side bar button; leaving for another page hides Music but the song keeps playing
+var dock = $('noraDock'), btn = document.createElement('button');
+btn.dataset.s = 'music'; btn.title = 'Music'; btn.setAttribute('aria-label', 'Music');
+btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 4l11-2v15a3 3 0 1 1-2-2.8V6.4L11 7.700V19a3 3 0 1 1-2-2.8z"/></svg>';
+dock.insertBefore(btn, dock.querySelector('[data-s="settings"]'));
+$('ytClose').addEventListener('click', function () { $('nmBox').style.display = 'none'; btn.classList.remove('on'); });
+btn.onclick = function () {
+dock.querySelector('[data-s="home"]').click();
+dock.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === btn); });
+$('nmBox').style.display = 'flex';
+if (!found.length) load('trending?');
+};
+})();
+</script>
 </body>
 </html>
 
