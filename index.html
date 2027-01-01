@@ -2511,6 +2511,12 @@ html:root:root body #nmBox .on { color:#b794ff !important; font-weight:700; }
 #nmSeek { width:100%; }
 #nmVol { width:90px; }
 </style>
+<style>
+#nmVideo { display:none; position:fixed; right:12px; bottom:110px; width:356px; max-width:calc(100vw - 90px); height:200px; z-index:100003; background:#000; }
+#nmVideo iframe { width:100%; height:100%; border:0; }
+html:root:root body #nmStop { position:absolute; right:0; top:-30px; width:auto; padding:4px 10px; background:#000 !important; color:#fff !important; border:0 !important; }
+</style>
+<div id="nmVideo"><button id="nmStop" title="Stop">&#10005;</button><div id="nmFrame" style="height:100%"></div></div>
 <div id="nmBox">
 <div id="nmScroll">
 <h1>Music</h1>
@@ -2529,6 +2535,52 @@ html:root:root body #nmBox .on { color:#b794ff !important; font-weight:700; }
 // Music page, using the free Audius catalog
 (function () {
 var KEY = ''; // optional free key from api.audius.co/plans
+// Paste a free YouTube Data API key here to search nearly every song. Without one, Audius is used.
+var YTKEY = '';
+var yt = null, waiting = null;
+function icon(playing) { $('nmPlay').textContent = playing ? '\u23f8\ufe0e' : '\u25b6\ufe0e'; }
+function get(path) { return fetch('https://www.googleapis.com/youtube/v3/' + path + '&key=' + YTKEY).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); }
+function ytSongs(q) {
+var which = q ? get('search?part=id&type=video&videoCategoryId=10&videoEmbeddable=true&safeSearch=strict&maxResults=25&q=' + encodeURIComponent(q))
+.then(function (d) { return 'id=' + d.items.map(function (i) { return i.id.videoId; }).join(','); }) : Promise.resolve('chart=mostPopular&videoCategoryId=10&regionCode=US&maxResults=25');
+return which.then(function (w) { return get('videos?part=snippet,contentDetails&' + w); }).then(function (d) {
+return d.items.map(function (i) {
+var m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(i.contentDetails.duration) || [];
+return { id: 'yt:' + i.id, title: i.snippet.title, artist: i.snippet.channelTitle, length: (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0), art: i.snippet.thumbnails.default.url };
+});
+});
+}
+function ytStop() {
+if (yt) yt.destroy();
+yt = null; waiting = null;
+$('nmFrame').textContent = ''; $('nmVideo').style.display = 'none';
+}
+function ytAttach() {
+var f = waiting; waiting = null;
+if (!f || !f.isConnected) return;
+yt = new YT.Player(f, { events: {
+onReady: function (e) { e.target.setVolume($('nmVol').value * 100); },
+onStateChange: function (e) {
+if (e.data === 0) { if (audio.loop) e.target.playVideo(); else step(1); }
+if (e.data === 1 || e.data === 2) icon(e.data === 1);
+} } });
+}
+function ytPlay(id) {
+ytStop();
+var f = document.createElement('iframe');
+f.setAttribute('credentialless', '');
+f.referrerPolicy = 'strict-origin-when-cross-origin';
+f.allow = 'autoplay; encrypted-media';
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&enablejsapi=1&playsinline=1';
+$('nmFrame').appendChild(f); $('nmVideo').style.display = 'block';
+waiting = f;
+if (window.YT && YT.Player) return ytAttach();
+window.onYouTubeIframeAPIReady = ytAttach;
+if (!$('nmApi')) { var sc = document.createElement('script'); sc.id = 'nmApi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+}
+setInterval(function () {
+if (yt && yt.getDuration && yt.getDuration()) $('nmSeek').value = yt.getCurrentTime() / yt.getDuration() * 1000;
+}, 500);
 var API = 'https://api.audius.co/v1/tracks/';
 var auth = 'app_name=NoraGames' + (KEY ? '&api_key=' + KEY : '');
 var $ = function (id) { return document.getElementById(id); };
@@ -2570,6 +2622,13 @@ $('nmList').appendChild(row);
 function load(path) {
 var mine = ++turn;
 view = 'discover'; found = []; draw(); $('nmMsg').textContent = 'Loading...';
+if (YTKEY) {
+var q = /query=([^&]*)/.exec(path);
+ytSongs(q ? decodeURIComponent(q[1]) : '')
+.then(function (list) { if (mine === turn) { found = list; draw(); } })
+.catch(function () { if (mine === turn) $('nmMsg').textContent = 'YouTube did not load. Check the key or try again tomorrow.'; });
+return;
+}
 fetch(API + path + auth)
 .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
 .then(function (d) {
@@ -2583,8 +2642,8 @@ draw();
 }
 function play(t) {
 now = t;
-audio.src = API + t.id + '/stream?' + auth;
-audio.play().catch(function () {});
+if (t.id.indexOf('yt:') === 0) { audio.pause(); audio.removeAttribute('src'); ytPlay(t.id.slice(3)); }
+else { ytStop(); audio.src = API + t.id + '/stream?' + auth; audio.play().catch(function () {}); }
 label($('nmTitle'), t);
 $('nmArt').hidden = !t.art;
 if (t.art) { $('nmArt').crossOrigin = 'anonymous'; $('nmArt').src = t.art; }
@@ -2597,13 +2656,18 @@ if (!queue.length) return;
 var i = queue.findIndex(function (o) { return now && o.id === now.id; });
 play(queue[(i + n + queue.length) % queue.length]);
 }
-$('nmPlay').onclick = function () { if (!now) return step(1); if (audio.paused) audio.play(); else audio.pause(); };
+$('nmPlay').onclick = function () {
+if (!now) return step(1);
+if (now.id.indexOf('yt:') === 0) { if (!yt) return play(now); if (yt.getPlayerState && yt.getPlayerState() === 1) yt.pauseVideo(); else if (yt.playVideo) yt.playVideo(); return; }
+if (audio.paused) audio.play(); else audio.pause();
+};
+$('nmStop').onclick = function () { ytStop(); icon(false); };
 $('nmPrev').onclick = function () { step(-1); };
 $('nmNext').onclick = function () { step(1); };
 $('nmLike').onclick = function () { if (now) like(now); };
 $('nmLoop').onclick = function () { audio.loop = !audio.loop; this.classList.toggle('on', audio.loop); };
-$('nmVol').oninput = function () { audio.volume = +this.value; };
-$('nmSeek').oninput = function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; };
+$('nmVol').oninput = function () { audio.volume = +this.value; if (yt && yt.setVolume) yt.setVolume(this.value * 100); };
+$('nmSeek').oninput = function () { if (yt && yt.seekTo) return yt.seekTo(this.value / 1000 * yt.getDuration(), true); if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; };
 audio.ontimeupdate = function () { if (audio.duration) $('nmSeek').value = audio.currentTime / audio.duration * 1000; };
 audio.onplay = function () { $('nmPlay').textContent = '\u23f8\ufe0e'; };
 audio.onpause = function () { $('nmPlay').textContent = '\u25b6\ufe0e'; };
