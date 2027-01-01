@@ -223,6 +223,16 @@ window.NORA_NEWS = [
 ];
 </script>
 <div id="noraLoader">NORA GAMES<div></div></div>
+<style>
+.nl-dots div { border:0; animation:none; width:auto; height:auto; } .nl-dots div::after { content:'. . .'; animation:nlBlink 1s infinite; }
+.nl-bar div { width:220px; height:12px; border:2px solid #a855f7; border-radius:9px; animation:none; background:linear-gradient(#a855f7,#a855f7) no-repeat; animation:nlFill 1.3s forwards; }
+.nl-flake div { border:0; width:auto; height:auto; border-radius:0; } .nl-flake div::after { content:'\2744'; display:block; }
+@keyframes nlBlink { 50% { opacity:.2; } }
+@keyframes nlFill { from { background-size:0 100%; } to { background-size:100% 100%; } }
+</style>
+<script>
+try { document.getElementById('noraLoader').className = 'nl-' + (localStorage.getItem('noraLoad') || 'spin'); } catch (e) {}
+</script>
 <header>
 <div style="width:100%;text-align:center;padding:6px 0;font-family:'Staatliches',sans-serif;font-size:1.3rem;letter-spacing:1px;color:#ffffff;">Made by Zane</div>
 <div class="header-content">
@@ -401,8 +411,6 @@ padding:16px; background:#160a2b; color:#fff; box-shadow:-6px 0 24px rgba(0,0,0,
 <button data-theme="#2a0a5e snow">Nora Purple</button>
 <button data-theme="#0a2a66 snow">Winter</button>
 <button data-theme="#12032b stars">Galaxy</button>
-<button data-theme="#3a1a05 leaves">Halloween</button>
-<button data-theme="#5c0a35 hearts">Valentine</button>
 </div>
 <label>Site color <input type="color" id="nsColor" value="#2a0a5e"></label>
 <div>
@@ -1975,9 +1983,18 @@ main.before(hero);
 main.prepend(document.querySelector('header')); // sort and tags sit above the game list
 function tick() {
 var now = new Date();
-$('neoDate').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
-$('neoTime').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+var set = window.noraClock || {};
+var date = { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' };
+var time = { hour: 'numeric', minute: '2-digit' };
+if (set.seconds !== 'off') time.second = '2-digit';
+if (set.hours === '12') time.hourCycle = 'h12';
+if (set.hours === '24' || set.hours === 'mil') time.hourCycle = 'h23';
+if (set.zone) date.timeZone = time.timeZone = set.zone;
+$('neoDate').textContent = now.toLocaleDateString([], date);
+var shown = now.toLocaleTimeString(set.hours === 'mil' ? 'en-GB' : [], time);
+$('neoTime').textContent = set.hours === 'mil' ? shown.replace(':', '') : shown;
 }
+window.noraTick = tick;
 tick(); setInterval(tick, 1000);
 var quotes = [
 'HELLO MY CUTIE PIE',
@@ -2268,6 +2285,7 @@ function draw() {
 var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 var h = holidays(now.getFullYear()).concat(holidays(now.getFullYear() + 1)).find(function (x) { return x[1] >= today; });
 out.style.color = h[3];
+window.noraHolidayName = h[0];
 if (h[1].getTime() === today.getTime()) { out.textContent = h[2] + ' Happy ' + h[0] + '!'; return; }
 var left = Math.ceil((h[1] - now) / 1000), days = Math.floor(left / 86400);
 out.textContent = h[2] + ' ' + (days ? days + 'd ' : '') + Math.floor(left % 86400 / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm ' + left % 60 + 's until ' + h[0];
@@ -2407,12 +2425,6 @@ var antiRow = make('label', 'enable anti close'); antiRow.appendChild(anti);
 anti.onchange = function () { save('nora_anti', anti.checked ? 'on' : ''); };
 window.addEventListener('beforeunload', function (e) { if (anti.checked) { e.preventDefault(); e.returnValue = ''; } });
 
-var urls = { Google: 'https://www.google.com/search?safe=active&q=', DuckDuckGo: 'https://duckduckgo.com/?kp=1&q=', Bing: 'https://www.bing.com/search?adlt=strict&q=' };
-var engine = make('select'); Object.keys(urls).forEach(function (n) { make('option', n, engine); });
-engine.value = urls[saved('nora_engine', 'Google')] ? saved('nora_engine', 'Google') : 'Google';
-engine.onchange = function () { window.noraEngine = urls[engine.value]; save('nora_engine', engine.value); };
-engine.onchange();
-var engineRow = make('label', 'search engine'); engineRow.appendChild(engine);
 
 card('themes', 'change the site colors', [top(p.querySelector('[data-theme]')), 'nsColor', top(p.querySelector('[data-color]'))]);
 card('background', 'use your own picture', ['nsBg', 'nsBgMsg', 'nsBgClear']);
@@ -2422,14 +2434,13 @@ card('text', 'make it easier to read', ['mx_font', 'mx_large', 'nf_bold', 'mx_co
 card('screen', 'color and brightness', ['mx_dim', 'nf_gray', 'nf_night', 'nf_logo', 'nf_pulse']);
 card('layout', 'show or hide things', ['nf_noclock', 'nf_nohello', 'nf_nofoot', 'nf_noyt', 'nf_sticky', 'mx_up', 'mx_slash']);
 card('anti close', 'ask before this tab closes or reloads', [antiRow]);
-card('search engine', 'choose your search engine', [engineRow]);
 card('panic key', 'press it to jump back home', ['nsPanic']);
 var actions = card('quick actions', 'handy buttons', ['nsFull', 'nsTop', 'nsReset']);
 var rest = Array.from(p.children).filter(function (el) { return [title, sub, find, grid, close].indexOf(el) < 0 && el.tagName !== 'H3'; });
 if (rest.length) card('other', 'everything else', rest);
 p.querySelectorAll(':scope > h3').forEach(function (h) { h.remove(); });
 grid.appendChild(actions.parentNode);
-$('nsReset').addEventListener('click', function () { anti.checked = false; anti.onchange(); engine.value = 'Google'; engine.onchange(); });
+$('nsReset').addEventListener('click', function () { anti.checked = false; anti.onchange(); });
 
 find.oninput = function () {
 var t = find.value.trim().toLowerCase();
@@ -2442,6 +2453,217 @@ r.style.display = show ? '' : 'none'; any = any || show;
 c.style.display = any ? '' : 'none';
 });
 };
+})();
+</script>
+<style>
+html:root:root body #noraPanel .sc-card button[data-holiday] { background:linear-gradient(160deg, var(--holiday), #5b3a8c) !important; border:1px solid rgba(255,255,255,.25) !important; border-radius:999px !important; }
+.nora-holiday { position:fixed; top:-40px; z-index:199999; pointer-events:none; font-size:22px; animation:noraFall linear infinite; }
+</style>
+<script>
+// holiday theme: a switch in Settings that matches the colors to the next holiday
+(function () {
+// name: [background color, things that fall]
+var looks = {
+'Martin Luther King Jr. Day': ['#1c1740', ['\u270a', '\ud83d\udd4a\ufe0f']],
+"Valentine's Day": ['#3d0a24', ['\ud83d\udc96', '\ud83c\udf39']],
+"Presidents' Day": ['#0b1a3a', ['\u2b50', '\ud83c\uddfa\ud83c\uddf8']],
+"St. Patrick's Day": ['#06301a', ['\u2618\ufe0f', '\ud83c\udf40']],
+'Easter': ['#2b1d4a', ['\ud83d\udc30', '\ud83e\udd5a', '\ud83c\udf37']],
+'Memorial Day': ['#14213d', ['\ud83c\uddfa\ud83c\uddf8', '\u2b50']],
+'Fourth of July': ['#0a1440', ['\ud83c\uddfa\ud83c\uddf8', '\ud83c\udf86']],
+'Labor Day': ['#33230a', ['\ud83d\udee0\ufe0f', '\u2b50']],
+'Halloween': ['#2b1200', ['\ud83c\udf83', '\ud83d\udc7b', '\ud83e\udd87']],
+'Thanksgiving': ['#2e1a0a', ['\ud83e\udd83', '\ud83c\udf42']],
+'Christmas': ['#0d2b1a', ['\ud83c\udf84', '\u2744\ufe0f', '\ud83c\udf81']]
+};
+var style = document.createElement('style'), shown = '', picked = '';
+document.head.appendChild(style);
+var label = document.createElement('label'), box = document.createElement('input');
+label.textContent = 'holiday theme';
+box.type = 'checkbox';
+label.appendChild(box);
+var card = Array.from(document.querySelectorAll('#noraPanel .sc-card')).find(function (c) { return c.querySelector('h3').textContent === 'themes'; });
+card.querySelector('.sc-body').appendChild(label);
+try { box.checked = localStorage.getItem('noraHolidayTheme') === 'on'; picked = localStorage.getItem('noraHolidayPick') || ''; } catch (e) {}
+function apply() {
+var name = box.checked ? window.noraHolidayName : picked;
+if (name === shown) return;
+shown = name;
+document.querySelectorAll('.nora-holiday').forEach(function (f) { f.remove(); });
+var look = looks[name];
+style.textContent = look ? 'html:root:root { --neo-bg:' + look[0] + ' !important; }' : '';
+if (!look) return;
+for (var i = 0; i < 16; i++) {
+var f = document.createElement('div');
+f.className = 'nora-holiday';
+f.textContent = look[1][i % look[1].length];
+f.style.left = Math.random() * 96 + 'vw';
+f.style.animationDuration = 7 + Math.random() * 8 + 's';
+f.style.animationDelay = -Math.random() * 12 + 's';
+document.body.appendChild(f);
+}
+}
+function change() {
+try { localStorage.setItem('noraHolidayTheme', box.checked ? 'on' : ''); } catch (e) {}
+apply();
+}
+box.onchange = function () { if (box.checked) pick(''); change(); };
+// one button per holiday, in the same row as the other themes
+var row = document.querySelector('#noraPanel [data-theme]').parentNode;
+function pick(name) {
+picked = name;
+try { localStorage.setItem('noraHolidayPick', name); } catch (e) {}
+apply();
+}
+Object.keys(looks).forEach(function (name) {
+var b = document.createElement('button');
+b.type = 'button';
+b.textContent = name;
+b.setAttribute('data-holiday', name);
+b.style.setProperty('--holiday', looks[name][0]);
+b.onclick = function () {
+var effect = document.getElementById('nsEffect');
+document.getElementById('nsBgClear').click();
+effect.value = 'none'; effect.dispatchEvent(new Event('change'));
+box.checked = false; change();
+pick(name);
+};
+row.appendChild(b);
+});
+// choosing a regular theme or color turns the holiday look off
+function leave() { box.checked = false; picked = ''; change(); pick(''); }
+document.querySelectorAll('[data-theme], [data-color]').forEach(function (b) { b.addEventListener('click', leave); });
+document.getElementById('nsColor').addEventListener('input', leave);
+document.getElementById('nsReset').addEventListener('click', function () { box.checked = false; change(); pick(''); });
+apply();
+setInterval(apply, 60000);
+})();
+</script>
+<style>
+#neoLogo { font-family:'Staatliches',sans-serif; font-size:3.4rem; }
+#neoLogo span { display:inline-block; white-space:pre; }
+.al-glow { animation:alGlow 2s ease-in-out infinite; }
+.al-rainbow { color:#ff6fa5; animation:alHue 4s linear infinite; }
+.al-bounce { animation:alJump 1.2s ease-in-out infinite; }
+.al-wave span { animation:alJump 1.4s ease-in-out infinite; animation-delay:calc(var(--i) * .08s); }
+@keyframes alGlow { 50% { text-shadow:0 0 12px #c77dff, 0 0 30px #a855f7; } }
+@keyframes alHue { to { filter:hue-rotate(360deg); } }
+@keyframes alJump { 50% { transform:translateY(-10px); } }
+.nl-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+</style>
+<script>
+// extra looks: cursor, day and night, click sounds, loading screen, logo
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+function read(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function make(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+var card = make('div', '', document.querySelector('#noraPanel .sc-grid')); card.className = 'sc-card';
+make('h3', 'more looks', card); make('p', 'cursor, sounds, loading screen and more', card);
+var body = make('div', '', card); body.className = 'sc-body';
+function row(text) { var r = make('label', text, body); r.className = 'nl-row'; return r; }
+function choice(text, key, options, start, use) {
+var sel = make('select', '', row(text));
+Object.keys(options).forEach(function (v) { make('option', options[v], sel).value = v; });
+sel.value = read(key, start);
+sel.onchange = function () { write(key, sel.value); use(sel.value); };
+use(sel.value);
+return function () { sel.value = start; sel.onchange(); };
+}
+function check(text, key, use) {
+var r = row(text), box = make('input', '', r); box.type = 'checkbox'; box.checked = read(key, '') === 'on';
+box.onchange = function () { write(key, box.checked ? 'on' : ''); use(box.checked); };
+return box;
+}
+
+// 19. custom cursor
+var cursor = make('style', '', document.head);
+var shapes = { star: '\u2b50', heart: '\ud83d\udc9c', snow: '\u2744\ufe0f', fire: '\ud83d\udd25', rocket: '\ud83d\ude80', gamepad: '\ud83c\udfae', snake: '\ud83d\udc0d', pizza: '\ud83c\udf55', ghost: '\ud83d\udc7b', pumpkin: '\ud83c\udf83', bolt: '\u26a1', rainbow: '\ud83c\udf08', crown: '\ud83d\udc51', gem: '\ud83d\udc8e', cat: '\ud83d\udc31', dog: '\ud83d\udc36', alien: '\ud83d\udc7d', ball: '\u26bd' };
+var resetCursor = choice('cursor', 'noraCursor', { none: 'Normal', star: 'Star', heart: 'Heart', snow: 'Snowflake', fire: 'Fire', rocket: 'Rocket', gamepad: 'Game controller', snake: 'Snake', pizza: 'Pizza', ghost: 'Ghost', pumpkin: 'Pumpkin', bolt: 'Lightning', rainbow: 'Rainbow', crown: 'Crown', gem: 'Diamond', cat: 'Cat', dog: 'Dog', alien: 'Alien', ball: 'Soccer ball' }, 'none', function (v) {
+var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text x='0' y='26' font-size='26'>" + shapes[v] + '</text></svg>';
+cursor.textContent = shapes[v] ? 'html, html * { cursor:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 16 16, auto !important; }' : '';
+});
+
+// day and night colors
+var paint = make('style', '', document.head);
+var day = check('day and night colors', 'noraDayNight', function (on) {
+if (on) {
+$('nsBgClear').click();
+$('nsColor').value = '#2a0a5e'; $('nsColor').dispatchEvent(new Event('input')); // also turns holiday looks off
+day.checked = true; write('noraDayNight', 'on');
+}
+refresh();
+});
+function refresh() {
+var hour = new Date().getHours();
+var look = hour >= 7 && hour < 19 ? '#1d4e89,#3a7ca5' : '#02030a,#151040';
+paint.textContent = day.checked ? 'html:root:root { --neo-bg:linear-gradient(160deg,' + look + ') fixed !important; }' : '';
+}
+function stop() { day.checked = false; write('noraDayNight', ''); refresh(); }
+// picking any other color, theme or background turns it off
+$('noraPanel').addEventListener('click', function (e) {
+if (e.target.closest('[data-theme], [data-color], [data-holiday]')) stop();
+}, true);
+$('noraPanel').addEventListener('change', function (e) {
+var t = e.target, label = t.closest('label');
+if (t.id === 'nsColor' || t.id === 'nsBg' || (label && label.textContent === 'holiday theme' && t.checked)) stop();
+}, true);
+refresh(); setInterval(refresh, 60000);
+try { localStorage.removeItem('noraMine'); localStorage.removeItem('noraMineOn'); } catch (e) {}
+
+// 22. click sounds
+var audio = null, sounds = check('click sounds', 'noraClicks', function () {});
+document.addEventListener('click', function (e) {
+if (!sounds.checked || !e.target.closest('button, a, select, input, .zone-item, summary')) return;
+try {
+audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+audio.resume();
+var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+o.frequency.value = 620; g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.08);
+} catch (err) {}
+}, true);
+
+// 23. loading screens (shown the next time the page opens)
+var resetLoad = choice('loading screen', 'noraLoad', { spin: 'Spinner', dots: 'Dots', bar: 'Loading bar', flake: 'Snowflake' }, 'spin', function () {});
+
+// 24. animated logo on the home page
+var logo = make('div'); logo.id = 'neoLogo';
+'NORA GAMES'.split('').forEach(function (c, i) { make('span', c, logo).style.setProperty('--i', i); });
+$('neoHero').prepend(logo);
+var resetLogo = choice('animated logo', 'noraLogo', { glow: 'Glow', rainbow: 'Rainbow', bounce: 'Bounce', wave: 'Wave', off: 'No animation' }, 'glow', function (v) { logo.className = 'al-' + v; });
+
+$('nsReset').addEventListener('click', function () {
+resetCursor(); resetLoad(); resetLogo(); stop();
+sounds.checked = false; sounds.onchange();
+});
+})();
+</script>
+<script>
+// clock settings: 12 or 24 hour, seconds, and time zone
+(function () {
+function read(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function make(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+var card = make('div', '', document.querySelector('#noraPanel .sc-grid')); card.className = 'sc-card';
+make('h3', 'clock', card); make('p', 'choose how the home page clock looks', card);
+var body = make('div', '', card); body.className = 'sc-body';
+window.noraClock = {};
+var resets = [];
+function choice(text, name, key, options) {
+var row = make('label', text, body); row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0';
+var sel = make('select', '', row);
+options.forEach(function (o) { make('option', o[1], sel).value = o[0]; });
+sel.value = read(key, options[0][0]);
+if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+sel.onchange = function () { window.noraClock[name] = sel.value; write(key, sel.value); window.noraTick(); };
+sel.onchange();
+resets.push(function () { sel.selectedIndex = 0; sel.onchange(); });
+}
+choice('hour format', 'hours', 'noraHours', [['', 'Automatic'], ['12', '12-hour'], ['24', '24-hour'], ['mil', 'Military']]);
+choice('seconds', 'seconds', 'noraSeconds', [['on', 'Show'], ['off', 'Hide']]);
+choice('time zone', 'zone', 'noraZone', [['', 'My device'], ['America/New_York', 'Eastern (US)'], ['America/Chicago', 'Central (US)'], ['America/Denver', 'Mountain (US)'], ['America/Phoenix', 'Arizona'], ['America/Los_Angeles', 'Pacific (US)'], ['America/Anchorage', 'Alaska'], ['Pacific/Honolulu', 'Hawaii'], ['America/Sao_Paulo', 'Brazil (Sao Paulo)'], ['Europe/London', 'London'], ['Europe/Paris', 'Paris'], ['Africa/Cairo', 'Cairo'], ['Asia/Dubai', 'Dubai'], ['Asia/Kolkata', 'India'], ['Asia/Shanghai', 'China'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney'], ['Pacific/Auckland', 'New Zealand'], ['UTC', 'UTC']]);
+document.getElementById('nsReset').addEventListener('click', function () { resets.forEach(function (f) { f(); }); });
 })();
 </script>
 </body>
