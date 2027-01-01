@@ -2249,6 +2249,73 @@ out.textContent = h[2] + ' ' + (days ? days + 'd ' : '') + Math.floor(left % 864
 draw(); setInterval(draw, 1000);
 })();
 </script>
+<style id="noraFun">
+html:root:root body #neoFun #neoDaily { display:flex; flex-direction:column; align-items:center; gap:4px; width:180px; padding:10px; }
+#neoDaily img { width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:8px; }
+#neoFun { flex-direction:column; align-items:center; }
+#neoFun { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+html:root:root body #neoFun button { padding:10px 18px; border-radius:10px !important; }
+</style>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var row = document.createElement('div');
+row.id = 'neoFun';
+$('neoDiscord').after(row);
+function add(text) { var b = document.createElement('button'); b.textContent = text; row.appendChild(b); return b; }
+var daily = add(''), surprise = add('\ud83c\udfb2 Surprise me');
+function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function games() {
+return Array.from(document.querySelectorAll('#container .zone-item button')).filter(function (b) {
+var n = b.textContent.trim(); return n && n[0] !== '[' && !/suggest your games|\.gg\//i.test(n);
+});
+}
+function random(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+// game of the day: the same pick all day, new one at midnight
+function pick() {
+var list = games(), now = new Date();
+if (!list.length) return null;
+var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+return list[(day * 7919) % list.length];
+}
+var shown = null;
+function label() {
+var g = pick(), name = g ? g.textContent.trim() : '';
+if (name === shown) return;
+shown = name;
+var head = document.createElement('small'), title = document.createElement('b'), from = g && g.closest('.zone-item').querySelector('img');
+head.textContent = '\u2b50 Game of the day';
+title.textContent = name || 'Loading...';
+daily.textContent = '';
+if (from) {
+var img = document.createElement('img');
+img.alt = '';
+if (from.getAttribute('crossorigin') !== null) img.crossOrigin = from.getAttribute('crossorigin');
+img.src = from.dataset.src || from.src;
+daily.appendChild(img);
+}
+daily.append(head, title);
+}
+daily.onclick = function () { var g = pick(); if (g) g.click(); };
+daily.id = 'neoDaily';
+label(); setInterval(label, 2000);
+
+surprise.onclick = function () {
+var choices = [], list = games();
+if (list.length) choices.push(function () { random(list).click(); });
+choices.push(function () { $(random(['gpSnake', 'nxPlay2048', 'nxMemoryMatch', 'nxReactionTest'])).click(); });
+choices.push(function () {
+var name = random(Object.keys(window.noraKit.tools));
+$('mxOpen').click();
+var b = Array.from(document.querySelectorAll('.nx-box .mx-wrap > span > button:first-child')).find(function (x) { return x.textContent === name; });
+if (b) b.click();
+});
+random(choices)();
+};
+
+})();
+</script>
 </body>
 </html>
 
