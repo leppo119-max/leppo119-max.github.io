@@ -230,6 +230,11 @@ window.NORA_NEWS = [
 @keyframes nlBlink { 50% { opacity:.2; } }
 @keyframes nlFill { from { background-size:0 100%; } to { background-size:100% 100%; } }
 </style>
+<style>html:root:root:root #noraLoader{background:linear-gradient(160deg,#1d1f23,#30343a) !important;color:#d5d8de !important;text-shadow:none !important}
+html:root:root:root #noraLoader div{border-color:#4a4f58 !important;border-top-color:#a5adb9 !important;box-shadow:none !important}
+html:root:root:root #noraLoader.nl-bar div{background:linear-gradient(#a5adb9,#a5adb9) no-repeat !important;border-color:#a5adb9 !important}
+html:root:root:root #noraLoader.nl-dots div,html:root:root:root #noraLoader.nl-flake div{border:0 !important}</style>
+
 <script>
 try { document.getElementById('noraLoader').className = 'nl-' + (localStorage.getItem('noraLoad') || 'spin'); } catch (e) {}
 </script>
@@ -2066,10 +2071,48 @@ var b = t.querySelector('button'), n = b ? b.textContent.trim() : '';
 return t.style.display !== 'none' && n && n[0] !== '[' && !/suggest your games|\.gg\//i.test(n);
 });
 }
+// games hosted in the "games" folder next to this page
+var mine = [], myGames = `
+-3|cl-3
+-b|cl-b
+1|cl1
+10 Minutes Till Dawn|cl10minutestildawn
+10-103 Null Kevin|clnullkevin
+12 Mini Battles|cl12minibattles
+1v1.lol|cl1v1maybeidk
+2048|cl2048
+2048 Cupcakes|cl2048cupcakes
+2-3-4 Player Games|cl234playergame
+20 Small Mazes|cl20smallmazes
+2Doom|cl2doomy
+2D Shooting|cl2Dshooting
+3Dash|cl3dashy
+3Dash Editor|cl3dash
+3D Pinball Space Cadet|cl3dpinballspacecadet
+4th And Goal|cl4thandgoal
+500 Caliber Contractz|cl500calibercontractz
+8 Ball Classic|cl8ballclassic
+9007199254740992|cl9007199254740992
+99 Balls|cl99balls
+99 Nights In The Forest|cl99nightsitf
+`.trim().split('\n').map(function (line) { return line.split('|'); });
+myGames.forEach(function (g, i) {
+var url = 'games/' + g[1] + '.html';
+// only show a game once its file has been uploaded
+fetch(url, { method: 'HEAD' }).then(function (r) {
+if (!r.ok) return;
+var tile = document.createElement('div'), b = document.createElement('button');
+b.textContent = g[0];
+b.onclick = function () { window.open(url, '_blank'); };
+tile.appendChild(b);
+mine[i] = tile;
+if (view.style.display === 'block') draw();
+}).catch(function () {});
+});
 function readFavs() { try { return JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) { return []; } }
 function play(tile) { view.style.display = 'none'; tile.querySelector('button').click(); }
 function draw() {
-var find = $('neoFind').value.trim().toLowerCase(), games = list(), favs = readFavs(), shown = 0;
+var find = $('neoFind').value.trim().toLowerCase(), games = list().concat($('filterOptions').value === 'none' ? mine.filter(Boolean) : []), favs = readFavs(), shown = 0;
 var starred = function (t) { return favs.indexOf(t.querySelector('button').textContent.trim()) > -1; };
 games.sort(function (a, b) { return starred(b) - starred(a); });
 grid.textContent = '';
@@ -2109,7 +2152,7 @@ if (!grid.children.length) grid.textContent = games.length ? 'No games match.' :
 }
 window.neoGames = function () { view.style.display = 'block'; view.scrollTop = 0; draw(); };
 $('neoFind').oninput = draw;
-$('neoRandom').onclick = function () { var g = list(); if (g.length) play(g[Math.floor(Math.random() * g.length)]); };
+$('neoRandom').onclick = function () { var g = list().concat(mine.filter(Boolean)); if (g.length) play(g[Math.floor(Math.random() * g.length)]); };
 $('neoMore').onclick = function () { $('gamesTab').click(); };
 new MutationObserver(function () { if (view.style.display === 'block') draw(); }).observe($('container'), { childList: true, subtree: true });
 })();
@@ -2724,6 +2767,161 @@ var buttons = card.querySelectorAll('button');
 buttons[0].onclick = function () { window.saveData(); };
 buttons[1].onclick = function () { $('importData').click(); };
 document.querySelector('#noraPanel .sc-grid').appendChild(card);
+})();
+</script>
+<style id="skin">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{--ac:#a294c9;--bg:linear-gradient(160deg,#1f1d28,#282432 55%,#2a2233)}
+html:root:root{background:var(--neo-bg,var(--bg)) fixed !important}
+html:root:root.sk-on{background:var(--bg) fixed !important}
+html:root:root.sk-on #noraPanel,html:root:root.sk-on #gamesPanel,html:root:root.sk-on #ytBox,html:root:root.sk-on .nx-box,html:root:root.sk-on #ndChat,html:root:root.sk-on #neoGames,html:root:root.sk-on #neoBar{background:var(--bg) fixed !important}
+html:root:root:root body{font-family:Inter,sans-serif;padding-left:88px !important}
+html:root:root body::after{content:'';position:fixed;inset:4px 12px 4px 88px;border:1px solid #ffffff17;border-radius:24px;pointer-events:none;z-index:100003}
+html:root:root #noraDock{left:6px !important;top:4px !important;bottom:4px !important;transform:none !important;width:70px;box-sizing:border-box;justify-content:center;align-items:center;gap:8px;background:#0000001f !important;border:1px solid #ffffff17;border-radius:22px !important;box-shadow:none !important;transition:transform .2s}
+html:root:root:root body #noraDock button{width:48px;height:48px;padding:13px;border-radius:14px !important;background:transparent !important;box-shadow:none !important;opacity:.75}
+html:root:root:root body #noraDock button.on{background:var(--ac) !important;box-shadow:0 0 18px var(--ac) !important;opacity:1}
+#noraDock svg{width:22px;height:22px}
+#noraDock [data-s="settings"]{position:absolute;bottom:14px}
+#gamesPanel,#noraPanel,#ytBox,#snakeBox,.nx-box,#ndChat,#ndMusic,html:root #neoGames{left:88px !important}
+html:root:root #neoLogo{font-family:Inter,sans-serif;font-size:clamp(3rem,7vw,5rem);font-weight:800;letter-spacing:-2px;color:#d9d3ea}
+html:root:root #neoTime{font-size:2rem;color:#b9b4c6;text-shadow:none}
+html:root:root:root body #neoForm input{border:1px solid #ffffff1f !important;box-shadow:none;border-radius:12px !important;background:#ffffff0a !important}
+html:root:root:root body #neoTiles button,html:root:root:root body #neoBar button,html:root:root:root body #neoBar select,html:root:root:root body #neoBar input,html:root:root:root body #neoDiscord{border:1px solid #ffffff1a !important;box-shadow:none !important;background:#ffffff0d !important;border-radius:12px !important}
+html:root body #neoDiscord{right:auto;left:calc(50% + 40px);transform:translateX(-50%);bottom:16px}
+#neoBar{max-width:760px;margin:0 auto;padding-top:20px !important}
+html:root #neoGrid{max-width:1420px;margin:0 auto;grid-auto-rows:190px;gap:20px}
+html:root:root:root body #neoGrid button{background:#ffffff0a !important;border:1px solid #ffffff17 !important;border-radius:14px !important;box-shadow:none !important}
+html:root #neoGrid img{box-sizing:border-box;height:calc(100% - 44px);padding:18px 18px 0;border-radius:24px;object-fit:cover}
+html:root #neoGrid span{text-align:center;background:none;font-size:.9rem;padding:0 8px 16px}
+html:root:root:root body .sc-card{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:18px}
+html:root:root:root body #noraPanel input[type=checkbox]:checked{background:var(--ac)}
+.sk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+html:root:root:root body #noraPanel .sc-card .sk-pick button{width:100% !important;margin:0 !important;padding:10px !important;border:2px solid #ffffff1a !important;border-radius:14px !important}
+html:root:root:root body #noraPanel .sc-card .sk-pick button.on{border-color:var(--ac) !important}
+.sk-pick i{display:block;height:44px;border-radius:8px;margin-bottom:8px}
+html:root.sk-slide body{padding-left:0 !important}
+html:root.sk-slide body::after{left:12px}
+html:root.sk-slide #noraDock{transform:translateX(-68px) !important}
+html:root.sk-slide #noraDock:hover,html:root.sk-slide #noraDock:focus-within{transform:none !important}
+html.sk-slide #gamesPanel,html.sk-slide #noraPanel,html.sk-slide #ytBox,html.sk-slide #snakeBox,html.sk-slide .nx-box,html.sk-slide #ndChat,html.sk-slide #ndMusic,html:root.sk-slide #neoGames{left:12px !important}
+@media (max-width:600px){html:root:root #noraDock{width:56px}html:root:root:root body{padding-left:68px !important}#gamesPanel,#noraPanel,#ytBox,#snakeBox,.nx-box,#ndChat,#ndMusic,html:root #neoGames{left:68px !important}html:root body::after{display:none}}
+html:root.sk-bottom body{padding-left:0 !important;padding-bottom:80px}
+html:root.sk-bottom body::after{display:none}
+html:root:root.sk-bottom #noraDock{top:auto !important;left:50% !important;bottom:8px !important;transform:translateX(-50%) !important;width:auto;height:66px;flex-direction:row;padding:8px}
+.sk-bottom #noraDock [data-s="settings"]{position:static}
+html.sk-bottom #gamesPanel,html.sk-bottom #noraPanel,html.sk-bottom #ytBox,html.sk-bottom #snakeBox,html.sk-bottom .nx-box,html.sk-bottom #ndChat,html.sk-bottom #ndMusic,html:root.sk-bottom #neoGames{left:0 !important;padding-bottom:90px !important}
+.sk-bottom #neoDiscord{display:none !important}
+</style>
+<script>
+(function(){
+var root=document.documentElement,grid=document.querySelector('#noraPanel .sc-grid');
+function read(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function write(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function card(title){var c=document.createElement('div');c.className='sc-card';c.innerHTML='<h3>'+title+'</h3><div class="sk-pick" style="margin-top:12px"></div>';grid.prepend(c);return c.lastChild}
+function button(box,html,key,fn){var b=document.createElement('button');b.type='button';b.innerHTML=html;b.dataset.k=key;b.onclick=function(){fn(key)};box.appendChild(b)}
+function mark(box,k){Array.from(box.children).forEach(function(b){b.classList.toggle('on',b.dataset.k===k)})}
+var themes={Dusk:['#1f1d28','#2d2439','#a294c9'],Harbor:['#17212b','#233344','#7fa6c9'],Moss:['#1a211c','#2a382d','#8fb58f'],Ember:['#221a17','#3d2a20','#d19a70'],Cocoa:['#211c1d','#382d2f','#c29b91'],Fog:['#1d1f23','#30343a','#a5adb9'],Plum:['#231a27','#38233a','#bd8fbc'],Sage:['#192022','#263436','#8cb8b0']};
+var layouts={side:'Side panel',slide:'Slide-out',bottom:'Bottom dock'};
+var layoutBox=card('sidebar layout'),themeBox=card('choose theme');
+function theme(n){var t=themes[n];root.classList.toggle('sk-on',!!t&&!read('noraBg','')&&read('noraDayNight','')!=='on');
+var c=t||themes.Dusk;root.style.setProperty('--ac',c[2]);root.style.setProperty('--bg','linear-gradient(160deg,'+c[0]+','+c[1]+')');write('noraSkin',t?n:'old');mark(themeBox,n)}
+function layout(k){root.classList.toggle('sk-slide',k==='slide');root.classList.toggle('sk-bottom',k==='bottom');write('noraLayout',k);mark(layoutBox,k)}
+Object.keys(themes).forEach(function(n){var t=themes[n];button(themeBox,'<i style="background:linear-gradient(160deg,'+t[0]+','+t[1]+')"></i>'+n,n,theme)});
+Object.keys(layouts).forEach(function(k){button(layoutBox,layouts[k],k,layout)});
+theme(read('noraSkin','Dusk'));layout(read('noraLayout','side'));
+var p=document.getElementById('noraPanel');
+function old(e){if(e.target.closest('[data-color],[data-holiday],[data-theme],#nsColor,#nsBg,#nsBgClear'))theme('old')}
+p.addEventListener('click',old,true);p.addEventListener('change',old,true);
+document.getElementById('nsReset').addEventListener('click',function(){theme('Dusk');layout('side')});
+})();
+</script>
+<style>
+html:root:not(.sk-extra) #neoHero>:not(#neoLogo):not(#skSub):not(#neoDiscord){display:none !important}
+html:root:root #neoLogo{animation:none;background:linear-gradient(90deg,#a294c9,#ebe8f3);-webkit-background-clip:text;background-clip:text;color:transparent}
+#neoLogo span{animation:none !important}
+#skSub{font-size:1.5rem;letter-spacing:2px;color:#a9a4b3;font-family:Inter,sans-serif}
+html:root:root:root body #neoDiscord{background:transparent !important;border:0 !important;color:#a9a4b3 !important}
+html:root #noraDock svg{fill:none !important;stroke:#d5d2de;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(function(){
+var icons={home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',games:'<rect x="3" y="15" width="18" height="6" rx="2"/><circle cx="12" cy="5" r="3"/><path d="M12 8v7M7 15v-2"/>',tools:'<path d="M15 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-5-5l9-9"/>',yt:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M10 3h4l.5 2.5 2 1.2 2.4-.8 2 3.500-1.900 1.600v2l1.900 1.600-2 3.500-2.400-.8-2 1.200L14 21h-4l-.5-2.500-2-1.200-2.400.8-2-3.500L5 13v-2L3.100 9.400l2-3.500 2.400.8 2-1.200z"/>'};
+Object.keys(icons).forEach(function(k){var s=document.querySelector('#noraDock [data-s="'+k+'"] svg');if(s)s.innerHTML=icons[k]});
+var sub=document.createElement('div');sub.id='skSub';sub.textContent='made by Zane';
+
+var grid=document.querySelector('#noraPanel .sc-grid'),c=document.createElement('div');c.className='sc-card';
+c.innerHTML='<h3>home page</h3><label style="display:flex;justify-content:space-between;margin-top:12px">show clock, search and buttons<input type="checkbox"></label>';grid.appendChild(c);
+var box=c.querySelector('input');
+function set(on){box.checked=on;document.documentElement.classList.toggle('sk-extra',on);try{localStorage.setItem('noraExtra',on?'on':'')}catch(e){}}
+var v='';try{v=localStorage.getItem('noraExtra')}catch(e){}
+set(v==='on');box.onchange=function(){set(box.checked)};
+document.getElementById('nsReset').addEventListener('click',function(){set(false)});
+})();
+</script>
+<style>.neo-dot{display:none !important}html:root:root:root body #neoDiscord{position:fixed !important;left:calc(50% + 40px) !important;right:auto !important;bottom:20px !important;transform:translateX(-50%) !important}</style>
+<style>
+#skCount{text-align:center;color:#a9a4b3;font-size:1.15rem;padding:20px 0 4px}
+html:root:root #neoBar{position:static;max-width:600px;margin:0 auto;padding:16px 0 28px !important;background:transparent !important;flex-wrap:wrap;justify-content:center}
+html:root:root:root body #neoBar input{height:52px;box-sizing:border-box}
+html:root:root:root body #neoBar #skRefresh{width:52px;height:52px;padding:0;font-size:1.5rem;order:1}
+html:root:not(.sk-extra) #neoBar>:not(#neoFind):not(#skRefresh){display:none !important}
+html:root:root #neoGrid{grid-template-columns:repeat(auto-fill,minmax(calc(210px * var(--sk-size,1)),1fr)) !important;grid-auto-rows:196px}
+html:root:root #neoGrid button.big{grid-column:auto;grid-row:auto}
+html:root:root #neoGrid span{white-space:normal}
+html:root:root:root body #noraPanel{text-align:center}
+html:root:root:root body #noraPanel>h2{text-transform:capitalize;font:800 3rem Inter,sans-serif;color:#cfc7e6}
+html:root:root body #noraPanel .sc-grid{grid-template-columns:1fr;max-width:1200px;margin:24px auto;gap:30px;text-align:left}
+html:root:root:root body #noraPanel .sc-card{padding:30px;border-radius:22px;font-family:Inter,sans-serif}
+.sc-card h3{text-transform:capitalize;font-weight:400}
+html:root:root:root body #noraPanel .sk-pick{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.sk-pick i{height:80px !important}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},bar=$('neoBar'),grid=$('neoGrid');
+var count=document.createElement('div');count.id='skCount';bar.before(count);
+var r=document.createElement('button');r.id='skRefresh';r.type='button';r.title='Refresh games';r.textContent='\u21bb';r.onclick=function(){if(window.listZones)window.listZones()};bar.appendChild(r);
+function tally(){var n=document.querySelectorAll('#container .zone-item').length;count.textContent=n?'Loaded '+n+' games.':'Loading games...'}
+var box=$('container');if(box)new MutationObserver(tally).observe(box,{childList:true,subtree:true});tally();
+var s=$('nsSize');function size(){document.documentElement.style.setProperty('--sk-size',s.value/100)}
+s.addEventListener('input',size);$('nsReset').addEventListener('click',size);size();
+var l=document.querySelector('#noraPanel input[type=checkbox]');
+Array.from(document.querySelectorAll('.sc-card label')).forEach(function(x){if(x.firstChild.textContent==='show clock, search and buttons')x.firstChild.textContent='show extra buttons, clock and filters'});
+})();
+</script>
+<style>html:root #neoGrid{padding:0 22px 24px}</style>
+<div id="skCredit">Made by Zane/Fern<br>Games from GN Math and Darknux</div>
+<style>#skCredit{position:fixed;right:28px;bottom:18px;z-index:100004;text-align:right;font:13px/1.5 Inter,sans-serif;color:#a9a4b3;pointer-events:none}html.sk-bottom #skCredit{bottom:82px}
+body:has(#zoneViewer[style*="block"]) #skCredit{display:none}</style>
+<style>
+#skTitle{margin:0;padding:44px 0 0;text-align:center;font:800 3rem Inter,sans-serif;color:#cbc2e0}
+html:root #skCount{padding:14px 0}
+html:root:root #neoBar{padding-top:4px !important}
+html:root:root #neoGrid{grid-template-columns:repeat(auto-fill,minmax(calc(200px * var(--sk-size,1)),calc(216px * var(--sk-size,1)))) !important;justify-content:center;gap:20px}
+html:root #neoGrid img{position:absolute;left:20px;top:20px;width:calc(100% - 40px);height:120px;padding:0;border-radius:8px}
+html:root #neoGrid span{top:0;bottom:auto;padding:22px 10px;font-size:1rem}
+html:root #neoGrid img+span{top:148px;padding-top:6px}
+html:root:root:root body #neoGrid button:hover{border-color:var(--ac) !important;box-shadow:0 0 16px #a294c966 !important}
+#noraDock [data-s="settings"]::before{content:'';position:absolute;left:6px;right:6px;top:-12px;border-top:1px solid #ffffff1f}
+</style>
+<script>
+(function(){var h=document.createElement('h1');h.id='skTitle';h.textContent='Games';document.getElementById('skCount').before(h);})();
+</script>
+<style>html:root:root:root body #neoGrid{grid-auto-rows:196px !important}</style>
+<style>
+#neoGames.sk-fav #neoGrid button:not(:has(.neo-star[title^="Remove"])){display:none !important}
+#skNone{display:none;text-align:center;color:#a9a4b3}
+#neoGames.sk-fav #neoGrid:not(:has(.neo-star[title^="Remove"]))+#skNone{display:block}
+</style>
+<script>
+(function(){
+var dock=document.getElementById('noraDock'),view=document.getElementById('neoGames'),title=document.getElementById('skTitle'),games=dock.querySelector('[data-s="games"]');
+var none=document.createElement('div');none.id='skNone';none.textContent='No favorites yet. Tap the \u2606 on a game to add it.';document.getElementById('neoGrid').after(none);
+var b=document.createElement('button');b.type='button';b.dataset.s='fav';b.title='Favorites';b.setAttribute('aria-label','Favorites');
+b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
+games.after(b);
+dock.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t!==b){view.classList.remove('sk-fav');title.textContent='Games'}});
+b.onclick=function(){games.click();view.classList.add('sk-fav');title.textContent='Favorites';games.classList.remove('on');b.classList.add('on')};
 })();
 </script>
 </body>
