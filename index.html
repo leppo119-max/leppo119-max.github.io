@@ -523,6 +523,7 @@ var $ = function (id) { return document.getElementById(id); };
 var favs = [];
 try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
 function renderGameList() {
+try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
 var find = $('gpSearch').value.toLowerCase(), seen = {}, games = [];
 $('gpList').textContent = '';
 document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
@@ -2062,17 +2063,21 @@ var view = $('neoGames'), grid = $('neoGrid');
 function list() {
 return Array.from(document.querySelectorAll('#container .zone-item')).filter(function (t) {
 var b = t.querySelector('button'), n = b ? b.textContent.trim() : '';
-return n && n[0] !== '[' && !/suggest your games|\.gg\//i.test(n);
+return t.style.display !== 'none' && n && n[0] !== '[' && !/suggest your games|\.gg\//i.test(n);
 });
 }
+function readFavs() { try { return JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) { return []; } }
 function play(tile) { view.style.display = 'none'; tile.querySelector('button').click(); }
 function draw() {
-var find = $('neoFind').value.trim().toLowerCase(), games = list();
+var find = $('neoFind').value.trim().toLowerCase(), games = list(), favs = readFavs(), shown = 0;
+var starred = function (t) { return favs.indexOf(t.querySelector('button').textContent.trim()) > -1; };
+games.sort(function (a, b) { return starred(b) - starred(a); });
 grid.textContent = '';
-games.forEach(function (tile, i) {
+games.forEach(function (tile) {
 var name = tile.querySelector('button').textContent.trim();
 if (name.toLowerCase().indexOf(find) < 0) return;
 var card = document.createElement('button'), label = document.createElement('span'), from = tile.querySelector('img');
+var i = shown++;
 if (!find && (i % 23 === 0 || i % 23 === 9 || i % 23 === 17)) card.className = 'big';
 if (from) {
 var img = document.createElement('img');
@@ -2083,6 +2088,21 @@ card.appendChild(img);
 }
 label.textContent = name; card.title = name; card.appendChild(label);
 card.onclick = function () { play(tile); };
+var star = document.createElement('i'), on = favs.indexOf(name) > -1;
+star.className = 'neo-star';
+star.textContent = on ? '\u2605' : '\u2606';
+star.title = (on ? 'Remove from favorites: ' : 'Add to favorites: ') + name;
+star.setAttribute('role', 'button'); star.setAttribute('aria-label', star.title); star.tabIndex = 0;
+function toggle(e) {
+e.preventDefault(); e.stopPropagation();
+var now = readFavs();
+now = now.indexOf(name) > -1 ? now.filter(function (n) { return n !== name; }) : now.concat(name);
+try { localStorage.setItem('noraFavs', JSON.stringify(now)); } catch (err) {}
+var top = view.scrollTop; draw(); view.scrollTop = top;
+}
+star.onclick = toggle;
+star.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); };
+card.appendChild(star);
 grid.appendChild(card);
 });
 if (!grid.children.length) grid.textContent = games.length ? 'No games match.' : 'Games are still loading, try again.';
@@ -2664,6 +2684,46 @@ choice('hour format', 'hours', 'noraHours', [['', 'Automatic'], ['12', '12-hour'
 choice('seconds', 'seconds', 'noraSeconds', [['on', 'Show'], ['off', 'Hide']]);
 choice('time zone', 'zone', 'noraZone', [['', 'My device'], ['America/New_York', 'Eastern (US)'], ['America/Chicago', 'Central (US)'], ['America/Denver', 'Mountain (US)'], ['America/Phoenix', 'Arizona'], ['America/Los_Angeles', 'Pacific (US)'], ['America/Anchorage', 'Alaska'], ['Pacific/Honolulu', 'Hawaii'], ['America/Sao_Paulo', 'Brazil (Sao Paulo)'], ['Europe/London', 'London'], ['Europe/Paris', 'Paris'], ['Africa/Cairo', 'Cairo'], ['Asia/Dubai', 'Dubai'], ['Asia/Kolkata', 'India'], ['Asia/Shanghai', 'China'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney'], ['Pacific/Auckland', 'New Zealand'], ['UTC', 'UTC']]);
 document.getElementById('nsReset').addEventListener('click', function () { resets.forEach(function (f) { f(); }); });
+})();
+</script>
+<style>
+html:root #neoGrid i.neo-star { position:absolute; top:6px; right:6px; width:32px; height:32px; line-height:32px; border-radius:50%; background:rgba(0,0,0,.65); color:#ffd84d; font-style:normal; font-size:20px; text-align:center; }
+html:root.nf-circle #neoGrid i.neo-star { right:calc(50% - 16px); }
+#neoBar { flex-wrap:wrap; }
+html:root body #neoBar select { padding:8px 10px; border-radius:10px !important; max-width:45vw; }
+#neoHero #nfGo { margin:0; }
+</style>
+<script>
+// bring hidden features onto the visible pages
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+
+// Continue playing, on the home screen
+$('neoStreak').after($('nfGo'));
+
+// sort and tag filters, on the Games page
+var sort = $('sortOptions'), tag = $('filterOptions');
+sort.setAttribute('aria-label', 'Sort games'); tag.setAttribute('aria-label', 'Filter by tag');
+$('neoMore').before(sort, tag);
+function redraw() { if ($('neoGames').style.display === 'block') window.neoGames(); }
+[sort, tag].forEach(function (el) { el.addEventListener('change', function () { setTimeout(redraw, 100); }); });
+// the home page picks games from the same list, so clear the tag on leaving
+function clearTag() {
+if (tag.value === 'none') return;
+tag.value = 'none';
+if (window.filterZones2) window.filterZones2();
+}
+$('noraDock').addEventListener('click', clearTag);
+$('neoGrid').addEventListener('click', function (e) { if (!e.target.closest('.neo-star') && e.target.closest('button')) clearTag(); });
+
+// export and import, in Settings
+var card = document.createElement('div');
+card.className = 'sc-card';
+card.innerHTML = '<h3>backup</h3><p>save your favorites and scores to a file, or load one</p><div class="sc-body"><button type="button">Export data</button><button type="button">Import data</button></div>';
+var buttons = card.querySelectorAll('button');
+buttons[0].onclick = function () { window.saveData(); };
+buttons[1].onclick = function () { $('importData').click(); };
+document.querySelector('#noraPanel .sc-grid').appendChild(card);
 })();
 </script>
 </body>
