@@ -374,7 +374,7 @@ font-family:'Staatliches',sans-serif; font-size:3rem; animation:noraGone .4s eas
 		}
 	}
 </style>
-<script defer src="/__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="dee45442662839dd48d91681335d3f67a6734d5a27a184da943b2947ba6be0d8" data-commit-sha="784ee06a964ce0765924f9d1d22afccb03016e20" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8weXdhYnRibWZhOW1hYWhqa3dncW03enBqcCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiJkZWU0NTQ0MjY2MjgzOWRkNDhkOTE2ODEzMzVkM2Y2N2E2NzM0ZDVhMjdhMTg0ZGE5NDNiMjk0N2JhNmJlMGQ4IiwiY29tbWl0X3NoYSI6Ijc4NGVlMDZhOTY0Y2UwNzY1OTI0ZjlkMWQyMmFmY2NiMDMwMTZlMjAiLCJleHAiOjE4MDEzNzg5MDd9.40A-jZVHleuYMsxDN5jVufX1LSsxbgxefr-0f5KwgoQ" data-autocapture="1" data-consent="1"></script><meta property="og:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/aaaD9yWeTPz7JHjGCZkuOaroSh6JDhdUcNgjqJbRuvg/lovp_0ywabtbmfa9maahjkwgqm7zpjp/fce9f5f6709e4fe316f52ee1bb4c58ac_1798786781006.png"><meta name="twitter:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/aaaD9yWeTPz7JHjGCZkuOaroSh6JDhdUcNgjqJbRuvg/lovp_0ywabtbmfa9maahjkwgqm7zpjp/fce9f5f6709e4fe316f52ee1bb4c58ac_1798786781006.png"></head>
+<script defer src="/__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="56703717a9ca7b89d846e2e738780570948e804947be1b5c9edad4d32879296c" data-commit-sha="2bdb0a56e2c6e565c294ba5f3d6b53b4a2c7e2d7" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8weXdhYnRibWZhOW1hYWhqa3dncW03enBqcCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiI1NjcwMzcxN2E5Y2E3Yjg5ZDg0NmUyZTczODc4MDU3MDk0OGU4MDQ5NDdiZTFiNWM5ZWRhZDRkMzI4NzkyOTZjIiwiY29tbWl0X3NoYSI6IjJiZGIwYTU2ZTJjNmU1NjVjMjk0YmE1ZjNkNmI1M2I0YTJjN2UyZDciLCJleHAiOjE4MDEzNzk0ODB9.QVTipu7oWpPIzGAa4h1ghGuXMYZxRiy8W_5XB4X90lw" data-autocapture="1" data-consent="1"></script><meta property="og:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/xsSLdAI90u8ylTo6GaWZ7jeWj9bPwWWUtlmjz-MvnVQ/lovp_0ywabtbmfa9maahjkwgqm7zpjp/92d019d5ebbab811a48d0d5516264586_1798787426258.png"><meta name="twitter:image" content="https://coding-sidekick-studio.lovable.app/__l5e/og-image/xsSLdAI90u8ylTo6GaWZ7jeWj9bPwWWUtlmjz-MvnVQ/lovp_0ywabtbmfa9maahjkwgqm7zpjp/92d019d5ebbab811a48d0d5516264586_1798787426258.png"></head>
 <body class=" dark-mode">
 <script>
 // ===== WHAT'S NEW =====
@@ -693,6 +693,7 @@ var $ = function (id) { return document.getElementById(id); };
 var favs = [];
 try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {}
 function renderGameList() {
+try { favs = JSON.parse(localStorage.getItem('noraFavs')) || []; } catch (e) {} // an account may have changed them
 var find = $('gpSearch').value.toLowerCase(), seen = {}, games = [];
 $('gpList').textContent = '';
 document.querySelectorAll('#container .zone-item, #featuredZones .zone-item').forEach(function (tile) {
@@ -713,6 +714,7 @@ star.style.cssText = 'width:44px;flex:none';
 star.onclick = function () {
 favs = game.fav ? favs.filter(function (n) { return n !== game.name; }) : favs.concat(game.name);
 try { localStorage.setItem('noraFavs', JSON.stringify(favs)); } catch (e) {}
+document.dispatchEvent(new Event('nora-star'));
 renderGameList();
 };
 play.textContent = game.name;
@@ -725,6 +727,7 @@ if (!games.length) $('gpList').textContent = 'No games found yet.';
 $('gamesTab').onclick = function () { renderGameList(); $('gamesPanel').classList.toggle('open'); };
 $('gpClose').onclick = function () { $('gamesPanel').classList.remove('open'); };
 $('gpSearch').oninput = renderGameList;
+document.addEventListener('nora-favs', function () { if ($('gamesPanel').classList.contains('open')) renderGameList(); });
 })();
 </script>
 <script>
@@ -1035,6 +1038,7 @@ new MutationObserver(renderFavorites).observe(document.getElementById(id), { chi
 });
 // update right after a star is tapped
 document.getElementById('gpList').addEventListener('click', function () { setTimeout(renderFavorites, 0); });
+document.addEventListener('nora-favs', renderFavorites);
 renderFavorites();
 })();
 </script>
@@ -2372,6 +2376,56 @@ var p = document.createElement('div');
 p.id = 'neoCredit'; p.textContent = 'Made by Zane. Built on DAKNUX and GN Math.';
 document.getElementById('neoHero').appendChild(p);
 p.style.position = 'absolute';
+})();
+</script>
+<style>
+html:root body #neoAccount { position:absolute; top:14px; right:16px; padding:9px 18px; border:1px solid #00d8e8; border-radius:999px; background:#121212; color:#fff; font:bold .85rem sans-serif; text-decoration:none; }
+html:root body #neoAccount:hover, html:root body #neoAccount:focus-visible { box-shadow:0 0 16px #00d8e8; }
+</style>
+<script src="/account-client.js"></script>
+<script>
+// account favorites: logging in happens on /auth; this keeps starred games with the account
+(function () {
+var link = document.createElement('a');
+link.id = 'neoAccount'; link.href = '/auth'; link.textContent = 'Log in / Sign up';
+document.getElementById('neoHero').appendChild(link);
+if (!window.supabase) return; // the site works without accounts
+var db = window.supabase.createClient('https://c--e7209d46-2efe-4946-afec-9b6be7930069-prod.lovable.cloud', 'sb_publishable_c2Q0NrhUDLtLDUkmM61VVQ_yc2pvsNm', { auth: { detectSessionInUrl: false } });
+function read(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function without(list, other) { return list.filter(function (n) { return other.indexOf(n) < 0; }); }
+function check(res) { if (res.error) throw res.error; return res.data; }
+// noraFavsSynced remembers what the account had last time, so changes made on
+// this device since then can be told apart from changes made on another one.
+async function syncFavorites() {
+var session = check(await db.auth.getSession()).session;
+link.textContent = session ? 'My account' : 'Log in / Sign up';
+if (!session) return;
+var user = session.user.id, last = read('noraFavsSynced', null), local = read('noraFavs', []);
+if (last && last.user !== user) { last = null; local = []; write('noraFavs', local); } // another person's favorites
+var before = last ? last.names : [], added = without(local, before), removed = without(before, local);
+if (added.length) check(await db.from('favorites').upsert(added.map(function (n) { return { user_id: user, game_name: n }; }), { onConflict: 'user_id,game_name', ignoreDuplicates: true }));
+for (var i = 0; i < removed.length; i += 50) check(await db.from('favorites').delete().eq('user_id', user).in('game_name', removed.slice(i, i + 50)));
+var names = check(await db.from('favorites').select('game_name').eq('user_id', user).order('created_at').order('game_name')).map(function (r) { return r.game_name; });
+// keep stars tapped while this was running
+var now = read('noraFavs', []);
+var merged = without(names, without(local, now)).concat(without(without(now, local), names));
+write('noraFavsSynced', { user: user, names: names });
+write('noraFavs', merged);
+document.dispatchEvent(new Event('nora-favs'));
+}
+var running = false, again = false;
+function sync() {
+if (running) { again = true; return; }
+running = true;
+syncFavorites().catch(function (e) { console.warn('Could not save favorites to the account', e); }).finally(function () {
+running = false;
+if (again) { again = false; sync(); }
+});
+}
+document.addEventListener('nora-star', sync);
+window.addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
+sync();
 })();
 </script>
 <style>
