@@ -2209,6 +2209,46 @@ b.onclick = function () { window.open('https://discord.gg/UCeYRVYJr', '_blank', 
 document.getElementById('neoTiles').after(b);
 })();
 </script>
+<style id="noraNewYear">
+#neoNewYear { font-size:1.4rem; font-weight:bold; font-variant-numeric:tabular-nums; text-shadow:0 0 14px currentColor; }
+.nf-noclock #neoNewYear { display:none; }
+</style>
+<script>
+(function () {
+var out = document.createElement('div');
+out.id = 'neoNewYear';
+document.getElementById('neoTime').after(out);
+function easter(y) {
+var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+var h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+var n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+}
+function holidays(y) {
+var thanks = 22 + (11 - new Date(y, 10, 1).getDay()) % 7; // 4th Thursday of November
+return [
+['New Year', new Date(y, 0, 1), '\ud83c\udf86', '#ffd84d'],
+["Valentine's Day", new Date(y, 1, 14), '\ud83d\udc9d', '#ff6fa5'],
+["St. Patrick's Day", new Date(y, 2, 17), '\u2618\ufe0f', '#3ddc6a'],
+['Easter', easter(y), '\ud83d\udc30', '#c9a6ff'],
+['Fourth of July', new Date(y, 6, 4), '\ud83c\uddfa\ud83c\uddf8', '#6fb1ff'],
+['Halloween', new Date(y, 9, 31), '\ud83c\udf83', '#ff8c1a'],
+['Thanksgiving', new Date(y, 10, thanks), '\ud83e\udd83', '#e0a060'],
+['Christmas', new Date(y, 11, 25), '\ud83c\udf84', '#ff5a5a']
+];
+}
+function draw() {
+var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+var h = holidays(now.getFullYear()).concat(holidays(now.getFullYear() + 1)).find(function (x) { return x[1] >= today; });
+out.style.color = h[3];
+if (h[1].getTime() === today.getTime()) { out.textContent = h[2] + ' Happy ' + h[0] + '!'; return; }
+var left = Math.ceil((h[1] - now) / 1000), days = Math.floor(left / 86400);
+out.textContent = h[2] + ' ' + (days ? days + 'd ' : '') + Math.floor(left % 86400 / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm ' + left % 60 + 's until ' + h[0];
+}
+draw(); setInterval(draw, 1000);
+})();
+</script>
 </body>
 </html>
 
