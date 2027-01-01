@@ -1958,7 +1958,7 @@ html:root body #noraDock button.on { background:#8a6d00 !important; }
 #neoHero { position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; font-family:sans-serif; }
 #neoDate { font-size:.85rem; color:#777; }
 #neoTime { font-size:clamp(2.6rem, 7vw, 4.2rem); font-weight:800; color:#00ff88; text-shadow:0 0 24px rgba(0,255,136,.45); }
-html:root body #neoHello { border:0 !important; background:transparent !important; font-size:1.15rem; }
+html:root body #neoHello { border:0 !important; background:transparent !important; font-size:1.15rem; min-height:1.6em; cursor:default; transition:opacity .6s; }
 #neoForm { width:min(640px,90%); }
 html:root body #neoForm input { width:100%; box-sizing:border-box; padding:15px 26px; font-size:1rem; border:1px solid #00d8e8 !important; box-shadow:0 0 18px #00d8e8; }
 #neoTiles { display:flex; gap:12px; }
@@ -1976,18 +1976,38 @@ hero.innerHTML = '<div id="neoDate"></div><div id="neoTime"></div><button id="ne
 '<div id="neoTiles"><button data-go="games">Games</button><button data-go="yt">YouTube</button></div>';
 main.before(hero);
 main.prepend(document.querySelector('header')); // sort and tags sit above the game list
-function name() { try { return localStorage.getItem('noraName') || ''; } catch (e) { return ''; } }
 function tick() {
-var now = new Date(), h = now.getHours();
+var now = new Date();
 $('neoDate').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
 $('neoTime').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-$('neoHello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (name() ? ', ' + name() : '');
 }
 tick(); setInterval(tick, 1000);
-$('neoHello').onclick = function () {
-var n = prompt('Your nickname', name());
-if (n !== null) { try { localStorage.setItem('noraName', n.trim().slice(0, 20)); } catch (e) {} tick(); }
-};
+var quotes = [
+'HELLO MY CUTIE PIE',
+'THIS IS SIGMA',
+'TUNG TUNG TUNG SAHUR',
+'GAMES LOAD SLOW? JUST WAIT OR KEEP RELOADING',
+'JOIN THE DISCORD IF YOU WANT MORE LINKS',
+'I LOVE VIBECODING',
+'WE HAVE A TAG FOR FPS GAMES',
+'THE SOURCE USED BY GN-MATH FOR GAMES',
+'BREAD MAKES YOU FAT',
+'SUNBURN IS FOREVER',
+'GG FREAKIN EASY'
+];
+var last = -1;
+function nextQuote() {
+var i;
+do { i = Math.floor(Math.random() * quotes.length); } while (i === last);
+last = i;
+$('neoHello').textContent = quotes[i];
+$('neoHello').style.opacity = 1;
+}
+nextQuote();
+setInterval(function () {
+$('neoHello').style.opacity = 0; // disappear
+setTimeout(nextQuote, 600); // reappear with a new one
+}, 5000);
 function go(s) { document.querySelector('#noraDock [data-s="' + s + '"]').click(); }
 hero.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
 $('neoForm').onsubmit = function (e) {
