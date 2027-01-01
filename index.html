@@ -2197,6 +2197,7 @@ new MutationObserver(paint).observe(document.body, { childList: true, subtree: t
 </script>
 <style id="noraDiscordHome">
 html:root:root body #noraDock [data-s="chat"] { display:none !important; }
+html:root:root body #neoDiscord { position:fixed; right:0; bottom:32px; margin:0; padding:10px 14px; border-radius:12px 0 0 12px !important; background:#0a0a0a !important; color:#fff !important; font-weight:bold; box-shadow:0 0 12px #00d8e8; }
 html:root:root body #neoDiscord { display:flex; align-items:center; gap:10px; padding:10px 20px; font-weight:bold; border:0 !important; border-radius:10px !important; background:#000 !important; box-shadow:0 0 18px #00d8e8; }
 #neoDiscord svg { width:18px; height:18px; fill:#fff; }
 </style>
@@ -2314,6 +2315,29 @@ if (b) b.click();
 random(choices)();
 };
 
+})();
+</script>
+<style id="noraCalm">
+#neoTiles, #neoFun button:not(#neoDaily) { display:none !important; } /* the left bar already has these */
+.neo-dot:nth-of-type(n+9) { display:none; }
+.neo-dot { opacity:.25 !important; }
+#neoHero { gap:14px; }
+#neoNewYear { font-size:1rem; text-shadow:none; }
+#neoStreak { padding:0; font-size:.95rem; background:none; box-shadow:none; color:#ffa64d; }
+html:root:root body #neoFun #neoDaily { flex-direction:row; width:auto; max-width:92vw; gap:12px; margin-top:18px; padding:8px 18px 8px 8px; }
+#neoDaily img { width:52px; }
+#neoDaily small { display:none; }
+#neoDaily::after { content:"\2b50  Today"; font-size:.75rem; color:#888; }
+</style>
+<script>
+// snow off once; it can be turned back on in Settings
+(function () {
+try {
+if (localStorage.getItem('noraCalm')) return;
+var pick = document.getElementById('nsEffect');
+pick.value = 'none'; pick.dispatchEvent(new Event('change'));
+localStorage.setItem('noraCalm', '1');
+} catch (e) {}
 })();
 </script>
 </body>
